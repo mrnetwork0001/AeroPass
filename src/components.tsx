@@ -1,0 +1,611 @@
+import React from "react";
+import {
+  Circle,
+  Column,
+  Heading,
+  Line,
+  Path,
+  Polygon,
+  Rect,
+  Row,
+  Span,
+  Svg,
+  Table,
+  TableCell,
+  TableRow,
+  Text,
+} from "@hyper-elements/react";
+import { COLORS, FONTS } from "./theme";
+import { FLIGHT_DOSSIER, type ComputedWaypoint } from "./data";
+
+/**
+ * Swiss-grid numbered section divider used across Email, Page, Document, and Canvas.
+ */
+export function SectionHeader({
+  num,
+  title,
+  rightTag,
+  accentColor = COLORS.ink,
+}: {
+  num: string;
+  title: string;
+  rightTag?: string;
+  accentColor?: string;
+}) {
+  return (
+    <Column
+      style={{
+        border: { top: { width: 2, style: "solid", color: COLORS.ink } },
+        padding: [10, 0, 4, 0],
+      }}
+    >
+      <Row stackOnMobile={false} style={{ alignItems: "center" }}>
+        <Column style={{ flex: 2 }}>
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 1.2,
+              textTransform: "uppercase",
+              color: COLORS.ink,
+            }}
+          >
+            <Span style={{ color: accentColor, fontWeight: 600 }}>[{num}]</Span> {title}
+          </Text>
+        </Column>
+        {rightTag ? (
+          <Column style={{ flex: 1 }}>
+            <Text
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: 1,
+                color: COLORS.muted,
+                textAlign: "right",
+              }}
+            >
+              {rightTag}
+            </Text>
+          </Column>
+        ) : null}
+      </Row>
+    </Column>
+  );
+}
+
+/**
+ * Compact key-value telemetry cell for Swiss grid tables and cards.
+ */
+export function TelemetryMetric({
+  label,
+  value,
+  subvalue,
+  highlight = false,
+  dark = false,
+}: {
+  label: string;
+  value: string;
+  subvalue?: string;
+  highlight?: boolean;
+  dark?: boolean;
+}) {
+  const labelColor = dark ? "#94A3B8" : COLORS.muted;
+  const valueColor = highlight ? COLORS.orange : dark ? COLORS.white : COLORS.ink;
+  const subColor = dark ? "#CBD5E1" : COLORS.inkSecondary;
+
+  return (
+    <Column style={{ gap: 3 }}>
+      <Text
+        style={{
+          fontFamily: FONTS.mono,
+          fontSize: 10,
+          fontWeight: 600,
+          letterSpacing: 1,
+          textTransform: "uppercase",
+          color: labelColor,
+        }}
+      >
+        {label}
+      </Text>
+      <Text
+        style={{
+          fontFamily: FONTS.heading,
+          fontSize: 20,
+          fontWeight: 900,
+          lineHeight: 1.15,
+          color: valueColor,
+        }}
+      >
+        {value}
+      </Text>
+      {subvalue ? (
+        <Text
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: 11,
+            color: subColor,
+          }}
+        >
+          {subvalue}
+        </Text>
+      ) : null}
+    </Column>
+  );
+}
+
+/**
+ * Helvetia Airlines Swiss Masthead with PNR & Star Gold Status Badge.
+ */
+export function AirlineMasthead({
+  documentCode,
+  subtitle,
+}: {
+  documentCode: string;
+  subtitle: string;
+}) {
+  const d = FLIGHT_DOSSIER;
+  return (
+    <Column
+      style={{
+        backgroundColor: COLORS.ink,
+        color: COLORS.white,
+        padding: [18, 24],
+        gap: 12,
+      }}
+    >
+      <Row stackOnMobile={false} style={{ alignItems: "center" }}>
+        <Column style={{ flex: 2, gap: 2 }}>
+          <Text
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: 18,
+              fontWeight: 900,
+              letterSpacing: 1.5,
+              color: COLORS.white,
+            }}
+          >
+            <Span
+              style={{
+                backgroundColor: COLORS.orange,
+                color: COLORS.white,
+                fontFamily: FONTS.mono,
+                fontWeight: 600,
+              }}
+            >
+              {" + "}
+            </Span>{" "}
+            {d.airline.name} · {d.flight.number}
+          </Text>
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 11,
+              color: "#94A3B8",
+              letterSpacing: 0.8,
+            }}
+          >
+            {subtitle} · {d.flight.aircraftType} ({d.flight.registration})
+          </Text>
+        </Column>
+        <Column style={{ flex: 1, alignItems: "end", gap: 2 }}>
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 11,
+              fontWeight: 600,
+              color: COLORS.orange,
+              letterSpacing: 1,
+              textAlign: "right",
+            }}
+          >
+            {documentCode}
+          </Text>
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 12,
+              fontWeight: 600,
+              color: COLORS.white,
+              textAlign: "right",
+            }}
+          >
+            PNR: {d.pnr} · SEQ {d.sequenceNumber}
+          </Text>
+        </Column>
+      </Row>
+    </Column>
+  );
+}
+
+/**
+ * High-contrast Gate Reassignment Banner (E42 to E18) used across formats.
+ */
+export function GateChangeBanner() {
+  const d = FLIGHT_DOSSIER;
+  return (
+    <Column
+      style={{
+        backgroundColor: COLORS.orange,
+        color: COLORS.white,
+        padding: [16, 22],
+        border: { width: 2, style: "solid", color: COLORS.ink },
+        gap: 6,
+      }}
+    >
+      <Row stackOnMobile={false} style={{ alignItems: "center", gap: 12 }}>
+        <Column style={{ flex: 3, gap: 2 }}>
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 1.2,
+              color: COLORS.white,
+            }}
+          >
+            OPERATIONAL DISPATCH · {d.gateDispatch.status}
+          </Text>
+          <Heading
+            level={2}
+            style={{
+              fontSize: 22,
+              fontWeight: 900,
+              color: COLORS.white,
+            }}
+          >
+            GATE REASSIGNED: <Span style={{ textDecoration: "line-through" }}>{d.gateDispatch.previousGate}</Span>{" "}
+            TO {d.gateDispatch.assignedGate} ({d.gateDispatch.concourse})
+          </Heading>
+        </Column>
+        <Column
+          style={{
+            flex: 1,
+            backgroundColor: COLORS.ink,
+            padding: [8, 12],
+            alignItems: "center",
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 10,
+              color: "#CBD5E1",
+              letterSpacing: 1,
+            }}
+          >
+            BOARDING OPENS
+          </Text>
+          <Text
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 15,
+              fontWeight: 600,
+              color: COLORS.white,
+            }}
+          >
+            {d.gateDispatch.boardingOpensLocal}
+          </Text>
+        </Column>
+      </Row>
+      <Text
+        style={{
+          fontFamily: FONTS.body,
+          fontSize: 12,
+          color: COLORS.white,
+        }}
+      >
+        Reason: {d.gateDispatch.reason}. Automated Skymetro transit from Main Terminal takes{" "}
+        <Span style={{ fontWeight: 700 }}>{d.gateDispatch.skymetroTransitMinutes} min</Span> +{" "}
+        <Span style={{ fontWeight: 700 }}>{d.gateDispatch.walkMinutes} min walk ({d.gateDispatch.walkFromSkymetroMeters}m)</Span>.
+      </Text>
+    </Column>
+  );
+}
+
+/**
+ * Pure Vector Polar Great-Circle Route Map (<Svg>) for Page, Document, and Canvas.
+ * Plots ZRH to HEL to BAREN to NOVYA to TIKSI to COMET to HND with coordinate graticules,
+ * landmass dot matrix, direct chord vs polar geodesic arc, and altitude markers.
+ */
+export function PolarGeodesicSvgMap({
+  width = 860,
+  height = 250,
+  dark = false,
+}: {
+  width?: number;
+  height?: number;
+  dark?: boolean;
+}) {
+  const bg = dark ? "#0D1117" : "#F8F6EE";
+  const gridColor = dark ? "#1E293B" : "#DFDBD0";
+  const landDotColor = dark ? "#334155" : "#C6C0B0";
+  const directLineColor = dark ? "#475569" : "#94A3B8";
+  const arcColor = COLORS.orange;
+  const nodeFill = dark ? "#0D1117" : "#FFFFFF";
+  const ink = dark ? "#FFFFFF" : COLORS.ink;
+
+  // Map projection helper: lon [0..155] to x [48..812], lat [30..80] to y [215..30]
+  const project = (lat: number, lon: number) => {
+    const x = Math.round(48 + ((lon - 0) / 150) * 764);
+    const y = Math.round(218 - ((lat - 28) / 54) * 184);
+    return { x, y };
+  };
+
+  const wps = FLIGHT_DOSSIER.computedWaypoints;
+  const pts = wps.map((w) => ({ ...w, ...project(w.lat, w.lon) }));
+
+  // Build SVG path through projected polar waypoints
+  const pathD = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+    .join(" ");
+
+  // Background Eurasia/Arctic landmass dot-matrix coordinates (lat, lon pairs)
+  const landmassCoords: Array<[number, number]> = [
+    [48, 5], [50, 10], [52, 15], [54, 20], [58, 12], [62, 15], [65, 20], [68, 18],
+    [55, 30], [58, 38], [62, 35], [66, 38], [69, 34], [52, 45], [56, 52], [60, 55],
+    [64, 58], [68, 55], [72, 55], [75, 62], [55, 68], [60, 72], [65, 75], [70, 78],
+    [73, 82], [58, 86], [63, 92], [68, 96], [72, 102], [75, 106], [54, 105], [60, 112],
+    [65, 118], [70, 122], [62, 128], [67, 134], [71, 136], [58, 138], [52, 140],
+    [44, 142], [39, 140], [36, 138], [34, 135],
+  ];
+
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+
+  return (
+    <Svg width={width} height={height} viewBox="0 0 860 250" title="Polar Geodesic Corridor ZRH to HND">
+      <Rect x={0} y={0} width={860} height={250} style={{ fill: bg, stroke: ink, strokeWidth: 2 }} />
+
+      {/* Horizontal latitude graticules (40N, 55N, 66.5N Arctic Circle, 75N) */}
+      {[45, 92, 140, 188].map((gy, idx) => (
+        <Line
+          key={`h-${idx}`}
+          x1={20}
+          y1={gy}
+          x2={840}
+          y2={gy}
+          style={{ stroke: idx === 1 ? COLORS.cobalt : gridColor, strokeWidth: idx === 1 ? 1.5 : 1, opacity: idx === 1 ? 0.45 : 0.8 }}
+        />
+      ))}
+
+      {/* Vertical longitude meridian graticules */}
+      {[80, 190, 300, 410, 520, 630, 740].map((gx, idx) => (
+        <Line
+          key={`v-${idx}`}
+          x1={gx}
+          y1={16}
+          x2={gx}
+          y2={234}
+          style={{ stroke: gridColor, strokeWidth: 1 }}
+        />
+      ))}
+
+      {/* Eurasia & Arctic Circle reference landmass dot matrix */}
+      {landmassCoords.map(([lat, lon], idx) => {
+        const p = project(lat, lon);
+        return (
+          <Circle
+            key={`land-${idx}`}
+            cx={p.x}
+            cy={p.y}
+            r={2.5}
+            style={{ fill: landDotColor, opacity: 0.75 }}
+          />
+        );
+      })}
+
+      {/* Direct flat-map rhumb chord ZRH to HND (reference line) */}
+      <Line
+        x1={first.x}
+        y1={first.y}
+        x2={last.x}
+        y2={last.y}
+        style={{ stroke: directLineColor, strokeWidth: 1.5, opacity: 0.55 }}
+      />
+
+      {/* Area fill under the Polar Great-Circle Corridor */}
+      <Path
+        d={`${pathD} L ${last.x} 225 L ${first.x} 225 Z`}
+        style={{ fill: COLORS.orange, opacity: dark ? 0.14 : 0.1 }}
+      />
+
+      {/* Active Polar Geodesic Route Path Segments */}
+      {pts.slice(1).map((p, idx) => {
+        const prev = pts[idx];
+        return (
+          <Line
+            key={`seg-${p.code}`}
+            x1={prev.x}
+            y1={prev.y}
+            x2={p.x}
+            y2={p.y}
+            style={{ stroke: arcColor, strokeWidth: 3.5 }}
+          />
+        );
+      })}
+
+      {/* Waypoint nodes and vertical drop-lines */}
+      {pts.map((p, idx) => {
+        const isEndpoint = idx === 0 || idx === pts.length - 1;
+        const isPeakArctic = p.code === "NOVYA";
+        return (
+          <React.Fragment key={p.code}>
+            <Line
+              x1={p.x}
+              y1={p.y}
+              x2={p.x}
+              y2={225}
+              style={{ stroke: isPeakArctic ? COLORS.cobalt : directLineColor, strokeWidth: 1, opacity: 0.5 }}
+            />
+            <Circle
+              cx={p.x}
+              cy={p.y}
+              r={isEndpoint ? 7 : 5}
+              style={{
+                fill: isEndpoint ? COLORS.orange : nodeFill,
+                stroke: isPeakArctic ? COLORS.cobalt : arcColor,
+                strokeWidth: 2.5,
+              }}
+            />
+          </React.Fragment>
+        );
+      })}
+
+      {/* Aircraft position marker near Arctic Entry */}
+      <Polygon
+        points={`${pts[2].x - 7},${pts[2].y - 16} ${pts[2].x + 9},${pts[2].y - 12} ${pts[2].x - 5},${pts[2].y - 6}`}
+        style={{ fill: COLORS.cobalt }}
+      />
+    </Svg>
+  );
+}
+
+/**
+ * Deterministic 21x21 IATA BCBP 2D Aztec Barcode rendered purely with <Svg> <Rect> modules.
+ */
+export function AztecBarcodeSvg({
+  size = 126,
+  dark = false,
+}: {
+  size?: number;
+  dark?: boolean;
+}) {
+  const matrix = FLIGHT_DOSSIER.barcodeMatrix;
+  const n = matrix.length; // 21
+  const cell = size / n;
+  const fg = dark ? COLORS.white : COLORS.ink;
+  const bg = dark ? COLORS.ink : COLORS.white;
+
+  const rects: React.ReactNode[] = [];
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (matrix[r][c]) {
+        rects.push(
+          <Rect
+            key={`${r}-${c}`}
+            x={c * cell}
+            y={r * cell}
+            width={cell}
+            height={cell}
+            style={{ fill: fg }}
+          />
+        );
+      }
+    }
+  }
+
+  return (
+    <Svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      title="IATA BCBP 2D Aztec Boarding Pass Matrix"
+    >
+      <Rect x={0} y={0} width={size} height={size} style={{ fill: bg }} />
+      {rects}
+    </Svg>
+  );
+}
+
+/**
+ * Email-safe (Zero-SVG) Segmented Polar Route Progress Table for Classic Outlook & Gmail.
+ */
+export function EmailPolarWaypointTable({ waypoints }: { waypoints: ComputedWaypoint[] }) {
+  return (
+    <Table
+      style={{
+        width: "100%",
+        borderCollapse: "collapse",
+        cellPadding: [8, 8],
+        border: { width: 2, style: "solid", color: COLORS.ink },
+      }}
+    >
+      <TableRow header style={{ backgroundColor: COLORS.ink, color: COLORS.white }}>
+        <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white }}>
+          FIX / WAYPOINT
+        </TableCell>
+        <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white }}>
+          SECTOR / FIR
+        </TableCell>
+        <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white, textAlign: "right" }}>
+          FLIGHT LVL
+        </TableCell>
+        <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white, textAlign: "right" }}>
+          GS (WIND)
+        </TableCell>
+        <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white, textAlign: "right" }}>
+          DIST / ETA
+        </TableCell>
+      </TableRow>
+      {waypoints.map((wp, idx) => {
+        const isArctic = wp.lat >= 66.5;
+        return (
+          <TableRow
+            key={wp.code}
+            style={{
+              backgroundColor: idx % 2 === 0 ? COLORS.surface : "#F8F6EE",
+            }}
+          >
+            <TableCell
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 11,
+                fontWeight: 700,
+                border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
+              }}
+            >
+              {wp.code}{" "}
+              {isArctic ? (
+                <Span style={{ color: COLORS.cobalt, fontSize: 10 }}>[ARCTIC]</Span>
+              ) : null}
+            </TableCell>
+            <TableCell
+              style={{
+                fontFamily: FONTS.body,
+                fontSize: 11,
+                color: COLORS.inkSecondary,
+                border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
+              }}
+            >
+              {wp.name}
+            </TableCell>
+            <TableCell
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 11,
+                textAlign: "right",
+                border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
+              }}
+            >
+              FL{wp.flightLevel}
+            </TableCell>
+            <TableCell
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 11,
+                textAlign: "right",
+                color: COLORS.emerald,
+                fontWeight: 700,
+                border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
+              }}
+            >
+              {wp.groundSpeedKt} kt (+{wp.windComponentKt})
+            </TableCell>
+            <TableCell
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 11,
+                textAlign: "right",
+                border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
+              }}
+            >
+              {wp.cumulativeKm} km · {wp.crossingTimeUtc}
+            </TableCell>
+          </TableRow>
+        );
+      })}
+    </Table>
+  );
+}

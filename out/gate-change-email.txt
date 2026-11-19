@@ -1,0 +1,102 @@
++ HELVETIA AIRLINES · LX 160
+
+STAR ALLIANCE · POLAR CORRIDOR DISPATCH · AIRBUS A350-900 (HB-JMA)
+
+OPS-BULLETIN // GATE-CHG
+
+PNR: HK9X4M · SEQ 014
+
+OPERATIONAL DISPATCH · GATE CHANGED · BOARDING SOON
+
+GATE REASSIGNED: E42 TO E18 (DOCK E (MIDFIELD))
+
+BOARDING OPENS
+
+12:15 CET
+
+Reason: Inbound A350 widebody stand reallocation for faster de-icing clearance at Dock E. Automated Skymetro transit from Main Terminal takes 3 min + 2 min walk (180m).
+
+[01] BOARDING PASS & CABIN ASSIGNMENT
+
+TICKET 086-2491084721
+
+ORIGIN · LSZH
+
+ZRH
+
+Zurich
+
+DEP 13:00 CET
+
+10146 KM
+
+───►
+
+11h 57m (-18m)
+
+DESTINATION · RJTT
+
+HND
+
+Tokyo Haneda
+
+ARR 08:57 JST (+1)
+
+PASSENGER | NEW GATE | BOARDING | SEAT / CABIN
+DR. ELENA VANCE
+STAR GOLD · SENATOR | E18 (E42) | 12:15 CET
+GROUP 1 | 04A
+BUSINESS STUDIO
+
+STAR GOLD LOUNGE & TRANSIT ADVISORY
+
+Your lounge (ALPINE SENATOR LOUNGE · DOCK E (LEVEL 3)) is a 2-minute walk (180m) from reassigned Gate E18. Priority boarding for GROUP 1 closes at 12:45 CET.
+
+Download Boarding Dossier (https://aeropass.helvetia.example/passes/HK9X4M/wallet)
+
+View Dock E Terminal Map (https://aeropass.helvetia.example/map/zrh-dock-e)
+
+[02] COMPUTED POLAR CORRIDOR TELEMETRY
+
+AZIMUTH 37.8° NE
+
+POLAR ROUTE DIST
+
+10,146 km
+
+5,478 NM (7 fixes)
+
+JET-STREAM TAILWIND
+
++33 kt
+
+Peak GS 548 kt at FL390
+
+NET CO2 (15% SAF)
+
+1366 kg
+
+-241 kg SAF credit
+
+FIX / WAYPOINT | SECTOR / FIR | FLIGHT LVL | GS (WIND) | DIST / ETA
+ZRH | Zurich Kloten Departure | FL180 | 402 kt (+12) | 0 km · 12:00 UTC
+HEL | Helsinki Vantaa High Sector | FL350 | 516 kt (+28) | 1779 km · 13:52 UTC
+BAREN [ARCTIC] | Barents Polar Corridor Entry | FL370 | 534 kt (+42) | 3250 km · 15:21 UTC
+NOVYA [ARCTIC] | Novaya Zemlya Arctic High | FL390 | 548 kt (+54) | 4117 km · 16:12 UTC
+TIKSI [ARCTIC] | Laptev / Lena Delta Waypoint | FL390 | 538 kt (+48) | 6039 km · 18:08 UTC
+COMET | Sakhalin / Hokkaido Transition | FL410 | 522 kt (+36) | 8883 km · 21:04 UTC
+HND | Tokyo Bay RNAV 34L Approach | FL40 | 248 kt (+8) | 10146 km · 23:49 UTC
+
+[03] CHECKED BAGGAGE & ULD CONTAINER MANIFEST
+
+2 PCS · 42.2 KG
+
+IATA TAG | WEIGHT | HANDLING | LIVE STATUS
+0086-LX-849201 | 23.4 kg | HON / PRIORITY | LOADED · ULD AKE-41922LX (FORWARD HOLD)
+0086-LX-849202 | 18.8 kg | HON / PRIORITY | LOADED · ULD AKE-41922LX (FORWARD HOLD)
+
+IATA BCBP TELEMETRY PAYLOAD: M1VANCE/ELENA DR EHK9X4M ZRHHNDLX 0160 324C004A0014 148>5181WW6324BLX 0862491084721
+
+---
+
+Helvetia Airlines AG · Operations Control Zurich Airport (LSZH). Need assistance? Contact Hon Circle Concierge (https://aeropass.helvetia.example/concierge) or manage dispatch notifications (https://aeropass.helvetia.example/alerts/preferences).

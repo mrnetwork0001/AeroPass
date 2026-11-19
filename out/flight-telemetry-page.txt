@@ -1,0 +1,130 @@
++ HELVETIA AIRLINES · LX 160
+
+STAR ALLIANCE · 20 NOV 2026 · CALLSIGN SWISS 160Heavy · AIRBUS A350-900 (HB-JMA)
+
+AEROPASS // LIVE FLIGHT TELEMETRY & BOARDING PORTAL
+
+PNR: HK9X4M · SEQ 014
+
+OPERATIONAL DISPATCH · GATE CHANGED · BOARDING SOON
+
+GATE REASSIGNED: E42 TO E18 (DOCK E (MIDFIELD))
+
+BOARDING OPENS
+
+12:15 CET
+
+Reason: Inbound A350 widebody stand reallocation for faster de-icing clearance at Dock E. Automated Skymetro transit from Main Terminal takes 3 min + 2 min walk (180m).
+
+[01] GREAT-CIRCLE POLAR ROUTE & CABIN TELEMETRY
+
+GREAT CIRCLE 9588 KM · ROUTE 10146 KM
+
+DEPARTURE · LSZH (TERMINAL E)
+
+ZRH
+
+Zurich, Switzerland
+
+STD 13:00 CET (12:00 UTC)
+
+M 0.85 · FL390
+
+══════►
+
+11h 57m (-18m wind)
+
+ARRIVAL · RJTT (TERMINAL 3)
+
+HND
+
+Tokyo Haneda, Japan
+
+ETA 08:57 JST (+1)
+
+REASSIGNED GATE
+
+E18
+
+Was E42 · DOCK E (MIDFIELD)
+
+SEAT / STUDIO
+
+04A
+
+BUSINESS STUDIO
+
+BOARDING GROUP
+
+GROUP 1
+
+Opens 12:15 CET
+
+TAILWIND SAVING
+
+-18 MIN
+
++33 kt avg polar jet
+
+IATA BCBP DIGITAL STUB
+
+DR. ELENA VANCE
+
+STAR GOLD · SENATOR · LH 2290 4819 0412
+
+[IATA BCBP 2D Aztec Boarding Pass Matrix]
+
+PNR / SEQ
+
+HK9X4M / 014
+
+FAST TRACK
+
+LANE A · STAR GOLD / BUSINESS
+
+ETKT: 086-2491084721 · MEAL: CHML (SWISS ALPINE TASTING MENU)
+
+[02] POLAR CORRIDOR VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG
+
+INITIAL TRUE BEARING 37.8° · PEAK LAT 73.8°N (NOVYA)
+
+[Polar Geodesic Corridor ZRH to HND]
+
+■ SOLID ARC: Active Polar Corridor (10146 km via Novaya Zemlya & Yakutsk FIR)
+
+─ GREY CHORD: Flat Mercator Chord · ─ COBALT LINE: 66.5°N Arctic Circle
+
+WAYPOINT | FIR / CONTROL SECTOR | COORDINATES | LEVEL / OAT | TAS / WIND / GS | CUMULATIVE / PROGRESS | EST. CROSSING
+ZRH | Zurich Kloten Departure · LSAS SWISS FIR | 47.46°N, 8.56°E | FL180 (-22°C) | 390 + 12 = 402 kt | 0 km (0%) | 12:00 UTC
+HEL | Helsinki Vantaa High Sector · EFIN FINLAND FIR | 60.32°N, 24.96°E | FL350 (-51°C) | 488 + 28 = 516 kt | 1,779 km (18%) | 13:52 UTC
+BAREN [POLAR] | Barents Polar Corridor Entry · ENOB BODO OCEANIC | 71.20°N, 43.80°E | FL370 (-56°C) | 492 + 42 = 534 kt | 3,250 km (32%) | 15:21 UTC
+NOVYA [POLAR] | Novaya Zemlya Arctic High · ULAA ARCTIC SECTOR | 73.80°N, 68.50°E | FL390 (-59°C) | 494 + 54 = 548 kt | 4,117 km (41%) | 16:12 UTC
+TIKSI [POLAR] | Laptev / Lena Delta Waypoint · UEEE YAKUTSK FIR | 71.63°N, 128.87°E | FL390 (-57°C) | 490 + 48 = 538 kt | 6,039 km (60%) | 18:08 UTC
+COMET | Sakhalin / Hokkaido Transition · RJJJ FUKUOKA FIR | 46.80°N, 141.90°E | FL410 (-54°C) | 486 + 36 = 522 kt | 8,883 km (88%) | 21:04 UTC
+HND | Tokyo Bay RNAV 34L Approach · RJJJ TOKYO TMA | 35.55°N, 139.78°E | FL40 (11°C) | 240 + 8 = 248 kt | 10,146 km (100%) | 23:49 UTC
+
+[03] BAGGAGE ULD TELEMETRY & TERMINAL TRANSIT
+
+TOTAL 42.2 / 64 KG
+
+TAG NUMBER | WEIGHT | ULD CONTAINER STATUS
+0086-LX-849201 | 23.4 kg | LOADED · ULD AKE-41922LX (FORWARD HOLD)
+0086-LX-849202 | 18.8 kg | LOADED · ULD AKE-41922LX (FORWARD HOLD)
+
+HANEDA (RJTT) ARRIVAL & FAST-TRACK CUSTOMS
+
+Arrival at Terminal 3 Gate 108. Priority Star Gold ULD container AKE-41922LX unloads first to Carousel B2. Present your Visit Japan Web QR alongside this dossier.
+
+[04] IATA E-TICKET RECEIPT & ICAO SAF CARBON AUDIT
+
+TOTAL CHF 3365.00
+
+CODE | DESCRIPTION | AMOUNT (CHF)
+CICSWI | Base Fare · Business Studio (ZRH-HND Polar OW) | 2840.00
+YQ | Carrier International Operations & Fuel Surcharge | 310.00
+CH | Zurich Airport Passenger & Noise Security Charge | 44.50
+SW | Japanese International Arrival & Customs Facility Fee | 28.00
+SAF15 | Voluntary 15% Sustainable Aviation Fuel (SAF) Blend Credit | 142.50
+TOTAL | PAID · CORPORATE AMEX **** 9014 | CHF 3365.00
+
+ICAO CARBON LEDGER: Gross 1607 kg CO₂ − 241 kg (15% SAF Blend) = Net 1366 kg CO₂ allocated.

@@ -1,0 +1,159 @@
+Email 600px: background #f4f2ea
+  Section 600px
+    Column 576px: background #0d1117
+      Row 528px: 2 side by side
+        Column 352px
+          Text 352px "+ HELVETIA AIRLINES · LX 160"
+          Text 352px "STAR ALLIANCE · POLAR CORRIDOR DISPATCH · AIRBUS A350-900 (HB-JMA)"
+        Column 176px
+          Text 176px "OPS-BULLETIN // GATE-CHG"
+          Text 176px "PNR: HK9X4M · SEQ 014"
+    Column 576px: background #ff4400
+      Row 528px: 2 side by side
+        Column 369px
+          Text 369px "OPERATIONAL DISPATCH · GATE CHANGED · BOARDING SOON"
+          Heading h2 369px "GATE REASSIGNED: E42 TO E18 (DOCK E (MIDFIELD))"
+        Column 147px: background #0d1117
+          Text 123px "BOARDING OPENS"
+          Text 123px "12:15 CET"
+      Text 528px "Reason: Inbound A350 widebody stand reallocation for faster de-icing clearance …"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[01] BOARDING PASS & CABIN ASSIGNMENT"
+          Column 177px
+            Text 177px "TICKET 086-2491084721"
+      Row 532px: 3 side by side, background #f8f6ee
+        Column 189px
+          Text 189px "ORIGIN · LSZH"
+          Heading h1 189px "ZRH"
+          Text 189px "Zurich"
+          Text 189px "DEP 13:00 CET"
+        Column 120px
+          Text 120px "10146 KM"
+          Text 120px "───►"
+          Text 120px "11h 57m (-18m)"
+        Column 189px
+          Text 189px "DESTINATION · RJTT"
+          Heading h1 189px "HND"
+          Text 189px "Tokyo Haneda"
+          Text 189px "ARR 08:57 JST (+1)"
+      Table 532px
+        TableRow 530px: background #0d1117
+          TableCell 133px "PASSENGER"
+          TableCell 133px "NEW GATE"
+          TableCell 132px "BOARDING"
+          TableCell 132px "SEAT / CABIN"
+        TableRow 530px: background #ffffff
+          TableCell 133px "DR. ELENA VANCE STAR GOLD · SENATOR"
+          TableCell 133px: background #fff0eb "E18 (E42)"
+          TableCell 132px "12:15 CET GROUP 1"
+          TableCell 132px "04A BUSINESS STUDIO"
+      Column 532px: background #ebf2fc
+        Text 502px "STAR GOLD LOUNGE & TRANSIT ADVISORY"
+        Text 502px "Your lounge (ALPINE SENATOR LOUNGE · DOCK E (LEVEL 3)) is a 2-minute walk (180m…"
+      Row 532px: 2 side by side, stacked on phones
+        Column 260px
+          Button: background #ff4400 "Download Boarding Dossier" → https://aeropass.helvetia.example/passes/HK9X4M/wallet
+        Column 260px
+          Button: background #0d1117 "View Dock E Terminal Map" → https://aeropass.helvetia.example/map/zrh-dock-e
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[02] COMPUTED POLAR CORRIDOR TELEMETRY"
+          Column 177px
+            Text 177px "AZIMUTH 37.8° NE"
+      Row 532px: 3 side by side, stacked on phones
+        Column 170px: background #f8f6ee
+          Column 144px
+            Text 144px "POLAR ROUTE DIST"
+            Text 144px "10,146 km"
+            Text 144px "5,478 NM (7 fixes)"
+        Column 169px: background #f8f6ee
+          Column 143px
+            Text 143px "JET-STREAM TAILWIND"
+            Text 143px "+33 kt"
+            Text 143px "Peak GS 548 kt at FL390"
+        Column 169px: background #f8f6ee
+          Column 143px
+            Text 143px "NET CO2 (15% SAF)"
+            Text 143px "1366 kg"
+            Text 143px "-241 kg SAF credit"
+      Table 532px
+        TableRow 528px: background #0d1117
+          TableCell 106px "FIX / WAYPOINT"
+          TableCell 106px "SECTOR / FIR"
+          TableCell 106px "FLIGHT LVL"
+          TableCell 105px "GS (WIND)"
+          TableCell 105px "DIST / ETA"
+        TableRow 528px: background #ffffff
+          TableCell 106px "ZRH"
+          TableCell 106px "Zurich Kloten Departure"
+          TableCell 106px "FL180"
+          TableCell 105px "402 kt (+12)"
+          TableCell 105px "0 km · 12:00 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "HEL"
+          TableCell 106px "Helsinki Vantaa High Sector"
+          TableCell 106px "FL350"
+          TableCell 105px "516 kt (+28)"
+          TableCell 105px "1779 km · 13:52 UTC"
+        TableRow 528px: background #ffffff
+          TableCell 106px "BAREN [ARCTIC]"
+          TableCell 106px "Barents Polar Corridor Entry"
+          TableCell 106px "FL370"
+          TableCell 105px "534 kt (+42)"
+          TableCell 105px "3250 km · 15:21 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "NOVYA [ARCTIC]"
+          TableCell 106px "Novaya Zemlya Arctic High"
+          TableCell 106px "FL390"
+          TableCell 105px "548 kt (+54)"
+          TableCell 105px "4117 km · 16:12 UTC"
+        TableRow 528px: background #ffffff
+          TableCell 106px "TIKSI [ARCTIC]"
+          TableCell 106px "Laptev / Lena Delta Waypoint"
+          TableCell 106px "FL390"
+          TableCell 105px "538 kt (+48)"
+          TableCell 105px "6039 km · 18:08 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "COMET"
+          TableCell 106px "Sakhalin / Hokkaido Transition"
+          TableCell 106px "FL410"
+          TableCell 105px "522 kt (+36)"
+          TableCell 105px "8883 km · 21:04 UTC"
+        TableRow 528px: background #ffffff
+          TableCell 106px "HND"
+          TableCell 106px "Tokyo Bay RNAV 34L Approach"
+          TableCell 106px "FL40"
+          TableCell 105px "248 kt (+8)"
+          TableCell 105px "10146 km · 23:49 UTC"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[03] CHECKED BAGGAGE & ULD CONTAINER MANIFEST"
+          Column 177px
+            Text 177px "2 PCS · 42.2 KG"
+      Table 532px
+        TableRow 530px: background #f8f6ee
+          TableCell 133px "IATA TAG"
+          TableCell 133px "WEIGHT"
+          TableCell 132px "HANDLING"
+          TableCell 132px "LIVE STATUS"
+        TableRow 530px
+          TableCell 133px "0086-LX-849201"
+          TableCell 133px "23.4 kg"
+          TableCell 132px "HON / PRIORITY"
+          TableCell 132px "LOADED · ULD AKE-41922LX (FORWARD HOLD)"
+        TableRow 530px
+          TableCell 133px "0086-LX-849202"
+          TableCell 133px "18.8 kg"
+          TableCell 132px "HON / PRIORITY"
+          TableCell 132px "LOADED · ULD AKE-41922LX (FORWARD HOLD)"
+    Column 576px: background #0d1117
+      Text 540px "IATA BCBP TELEMETRY PAYLOAD: M1VANCE/ELENA DR EHK9X4M ZRHHNDLX 0160 324C004A001…"
+      Divider 540px
+      Text 540px "Helvetia Airlines AG · Operations Control Zurich Airport (LSZH). Need assistanc…"
