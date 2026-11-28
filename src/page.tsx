@@ -97,7 +97,7 @@ export default function FlightTelemetryPage() {
                     padding: [4, 10],
                   }}
                 >
-                  {d.flight.cruiseMach} · FL390
+                  {d.flight.cruiseMach} · FL{d.telemetry.cruiseFlightLevel}
                 </Text>
                 <Text
                   style={{
