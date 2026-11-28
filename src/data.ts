@@ -108,7 +108,7 @@ export function buildComputedFlightDossier(raw: Scenario) {
     destination.lon
   );
 
-  // 2. Waypoint-by-waypoint polar corridor routing & timing
+  // 2. Waypoint-by-waypoint routing & timing
   const segmentDistances: number[] = [0];
   let totalRouteKm = 0;
   for (let i = 1; i < waypoints.length; i++) {
@@ -121,8 +121,11 @@ export function buildComputedFlightDossier(raw: Scenario) {
 
   const totalRouteNm = Math.round(totalRouteKm * 0.539957);
   const depMs = Date.parse(flight.scheduledDepartureUtc);
+  // Wheels-up happens after taxi-out; every fix is crossed relative to wheels-up.
+  const wheelsUpMs = depMs + flight.taxiOutMinutes * 60 * 1000;
   let cumulativeKm = 0;
   let elapsedMinutes = 0;
+  let stillAirMinutes = 0;
 
   const computedWaypoints: ComputedWaypoint[] = waypoints.map((wp, idx) => {
     const segKm = segmentDistances[idx];
@@ -131,8 +134,9 @@ export function buildComputedFlightDossier(raw: Scenario) {
     const groundSpeedKmh = groundSpeedKt * 1.852;
     if (idx > 0) {
       elapsedMinutes += (segKm / groundSpeedKmh) * 60;
+      stillAirMinutes += (segKm / (wp.trueAirspeedKt * 1.852)) * 60;
     }
-    const crossingDate = new Date(depMs + Math.round(elapsedMinutes) * 60 * 1000);
+    const crossingDate = new Date(wheelsUpMs + Math.round(elapsedMinutes) * 60 * 1000);
     return {
       ...wp,
       segmentKm: segKm,
