@@ -1,14 +1,14 @@
-+ HELVETIA AIRLINES · LX 160
++ HELVETIA AIRLINES · XH 160
 
-STAR ALLIANCE · POLAR CORRIDOR DISPATCH · AIRBUS A350-900 (HB-JMA)
+SUMMIT ALLIANCE · POLAR CORRIDOR DISPATCH · AIRBUS A350-900 (HB-JXP)
 
-OPS-BULLETIN // GATE-CHG
+OPS BULLETIN · GATE
 
 PNR: HK9X4M · SEQ 014
 
-OPERATIONAL DISPATCH · GATE CHANGED · BOARDING SOON
+GATE CHANGED · BOARDING SOON
 
-GATE REASSIGNED: E42 TO E18 (DOCK E (MIDFIELD))
+GATE REASSIGNED: E42 TO E18 (DOCK E · MIDFIELD)
 
 BOARDING OPENS
 
@@ -18,7 +18,7 @@ Reason: Inbound A350 widebody stand reallocation for faster de-icing clearance a
 
 [01] BOARDING PASS & CABIN ASSIGNMENT
 
-TICKET 086-2491084721
+TICKET 478-2491084721
 
 ORIGIN · LSZH
 
@@ -32,7 +32,7 @@ DEP 13:00 CET
 
 ───►
 
-11h 57m (-18m)
+12h 14m (-50m wind)
 
 DESTINATION · RJTT
 
@@ -40,17 +40,18 @@ HND
 
 Tokyo Haneda
 
-ARR 08:57 JST (+1)
+ARR 09:14 JST (+1)
 
 PASSENGER | NEW GATE | BOARDING | SEAT / CABIN
 DR. ELENA VANCE
-STAR GOLD · SENATOR | E18 (E42) | 12:15 CET
+SUMMIT GOLD · PLATINUM | E18
+WAS E42 | 12:15 CET
 GROUP 1 | 04A
 BUSINESS STUDIO
 
-STAR GOLD LOUNGE & TRANSIT ADVISORY
+LOUNGE & TRANSIT ADVISORY
 
-Your lounge (ALPINE SENATOR LOUNGE · DOCK E (LEVEL 3)) is a 2-minute walk (180m) from reassigned Gate E18. Priority boarding for GROUP 1 closes at 12:45 CET.
+Your lounge (ALPINE SUMMIT LOUNGE · DOCK E (LEVEL 3)) is a 2-minute walk (180m) from reassigned Gate E18. Priority boarding for GROUP 1 closes at 12:45 CET.
 
 Download Boarding Dossier (https://aeropass.helvetia.example/passes/HK9X4M/wallet)
 
@@ -74,29 +75,29 @@ Peak GS 548 kt at FL390
 
 NET CO2 (15% SAF)
 
-1366 kg
+1414 kg
 
--241 kg SAF credit
+-193 kg SAF credit
 
 FIX / WAYPOINT | SECTOR / FIR | FLIGHT LVL | GS (WIND) | DIST / ETA
-ZRH | Zurich Kloten Departure | FL180 | 402 kt (+12) | 0 km · 12:00 UTC
-HEL | Helsinki Vantaa High Sector | FL350 | 516 kt (+28) | 1779 km · 13:52 UTC
-BAREN [ARCTIC] | Barents Polar Corridor Entry | FL370 | 534 kt (+42) | 3250 km · 15:21 UTC
-NOVYA [ARCTIC] | Novaya Zemlya Arctic High | FL390 | 548 kt (+54) | 4117 km · 16:12 UTC
-TIKSI [ARCTIC] | Laptev / Lena Delta Waypoint | FL390 | 538 kt (+48) | 6039 km · 18:08 UTC
-COMET | Sakhalin / Hokkaido Transition | FL410 | 522 kt (+36) | 8883 km · 21:04 UTC
-HND | Tokyo Bay RNAV 34L Approach | FL40 | 248 kt (+8) | 10146 km · 23:49 UTC
+ZRH | Zurich Kloten Departure | FL180 | 402 kt (+12) | 0 km · 12:16 UTC
+HEL | Helsinki Vantaa High Sector | FL350 | 516 kt (+28) | 1779 km · 14:08 UTC
+BAREN [ARCTIC] | Barents Polar Corridor Entry | FL370 | 534 kt (+42) | 3250 km · 15:37 UTC
+NOVYA [ARCTIC] | Novaya Zemlya Arctic High | FL390 | 548 kt (+54) | 4117 km · 16:28 UTC
+TIKSI [ARCTIC] | Laptev / Lena Delta Waypoint | FL390 | 538 kt (+48) | 6039 km · 18:24 UTC
+COMET | Sakhalin / Hokkaido Transition | FL410 | 522 kt (+36) | 8883 km · 21:20 UTC
+HND | Tokyo Bay RNAV 34L Approach | FL40 | 248 kt (+8) | 10146 km · 00:05 UTC
 
 [03] CHECKED BAGGAGE & ULD CONTAINER MANIFEST
 
 2 PCS · 42.2 KG
 
 IATA TAG | WEIGHT | HANDLING | LIVE STATUS
-0086-LX-849201 | 23.4 kg | HON / PRIORITY | LOADED · ULD AKE-41922LX (FORWARD HOLD)
-0086-LX-849202 | 18.8 kg | HON / PRIORITY | LOADED · ULD AKE-41922LX (FORWARD HOLD)
+0478-XH-849201 | 23.4 kg | SUMMIT / PRIORITY | LOADED · ULD AKE-41922XH (FORWARD HOLD)
+0478-XH-849202 | 18.8 kg | SUMMIT / PRIORITY | LOADED · ULD AKE-41922XH (FORWARD HOLD)
 
-IATA BCBP TELEMETRY PAYLOAD: M1VANCE/ELENA DR EHK9X4M ZRHHNDLX 0160 324C004A0014 148>5181WW6324BLX 0862491084721
+IATA BCBP TELEMETRY PAYLOAD: M1VANCE/ELENA DR EHK9X4M ZRHHNDXH 0160 324C004A0014 148>6180WW6322BXH 04788492010012A478249108472100XH XH 229048190412 2PCY
 
 ---
 
-Helvetia Airlines AG · Operations Control Zurich Airport (LSZH). Need assistance? Contact Hon Circle Concierge (https://aeropass.helvetia.example/concierge) or manage dispatch notifications (https://aeropass.helvetia.example/alerts/preferences).
+Helvetia Airlines AG · Operations Control Zurich Airport (Kloten) (LSZH). Need assistance? Contact Summit Concierge (https://aeropass.helvetia.example/concierge) or manage dispatch notifications (https://aeropass.helvetia.example/alerts/preferences).
