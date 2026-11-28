@@ -6,6 +6,9 @@
   "scripts": {
     "build": "tsx src/render.tsx",
     "check": "tsx src/check.tsx",
+    "email-qa": "tsx src/email-qa.ts",
+    "agent-demo": "tsx src/agent-demo.tsx",
+    "verify-barcodes": "tsx src/verify-barcodes.ts",
     "screenshots": "tsx src/screenshots.ts"
   },
   "keywords": [
