@@ -1,7 +1,7 @@
 {
   "name": "aeropass-hyper-elements-kit",
   "version": "1.0.0",
-  "description": "AeroPass — Swiss-Grid Aviation Dispatch, Polar Telemetry Page, Boarding Dossier PDF & Route Card Kit built with Hyper Elements (@hyper-elements/react)",
+  "description": "AeroPass: a Hyper Elements template that turns a flight record into a gate-change email (tested in 22 email-client previews), a live web page, an A4 boarding PDF and a share card. Two flights (polar route to Tokyo, North Atlantic to New York), an agent-safe brand template and a scannable IATA BCBP Aztec barcode.",
   "type": "module",
   "scripts": {
     "build": "tsx src/render.tsx",
