@@ -154,7 +154,7 @@ export default function GateChangeAlertEmail() {
                   textAlign: "right",
                 }}
               >
-                {d.destination.city} Haneda
+                {d.destination.displayName}
               </Text>
               <Text
                 style={{
