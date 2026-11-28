@@ -11,6 +11,8 @@ export const COLORS = {
   borderSoft: "#C8C3B4",
   orange: "#FF4400",
   orangeSoft: "#FFF0EB",
+  // Safety orange darkened for text and links: 4.9:1 on paper, 5.6:1 on white (WCAG AA body text).
+  orangeText: "#C23400",
   cobalt: "#0047AB",
   cobaltSoft: "#EBF2FC",
   emerald: "#047857",
