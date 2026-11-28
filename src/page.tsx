@@ -196,7 +196,7 @@ export default function FlightTelemetryPage() {
             </Grid>
           </Column>
 
-          {/* Right: Scannable Aztec Boarding Stub */}
+          {/* Right: Scannable IATA BCBP Aztec Boarding Stub */}
           <Column
             style={{
               flex: 1,
@@ -239,7 +239,7 @@ export default function FlightTelemetryPage() {
               }}
             >
               <Column style={{ flex: "none" }}>
-                <AztecBarcodeSvg size={116} dark={false} />
+                <AztecBarcodeSvg size={132} dark={false} />
               </Column>
               <Column style={{ flex: 1, gap: 4 }}>
                 <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.muted }}>
