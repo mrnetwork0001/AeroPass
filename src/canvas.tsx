@@ -125,7 +125,7 @@ export default function BoardingRouteCanvas() {
                   padding: [4, 10],
                 }}
               >
-                FL390 · MACH 0.85
+                FL{d.telemetry.cruiseFlightLevel} · MACH {d.flight.cruiseMach.replace("M ", "")}
               </Text>
               <Text
                 style={{
@@ -135,7 +135,7 @@ export default function BoardingRouteCanvas() {
                   color: "#34D399",
                 }}
               >
-                {d.telemetry.estimatedDurationLabel} (-{d.telemetry.tailwindSavingsMinutes}m TAILWIND)
+                {d.telemetry.estimatedDurationLabel} ({d.telemetry.windDeltaLabel} {d.telemetry.windWord})
               </Text>
             </Column>
 
