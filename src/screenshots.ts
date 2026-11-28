@@ -80,9 +80,6 @@ async function main() {
     overflow: hidden;
   }
   .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
     border-bottom: 2px solid #FF4400;
     padding-bottom: 16px;
   }
@@ -104,15 +101,19 @@ async function main() {
     color: #FFFFFF;
   }
   .sub {
-    font-family: monospace;
-    font-size: 13px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 14px;
     color: #94A3B8;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
   }
+  .sub b { color: #34D399; font-weight: 700; }
   .grid {
     display: grid;
     grid-template-columns: 1.25fr 0.9fr 0.85fr;
     gap: 24px;
-    height: 780px;
+    flex: 1;
+    min-height: 0;
     padding-top: 20px;
   }
   .col {
