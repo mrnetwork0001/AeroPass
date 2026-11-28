@@ -1,6 +1,6 @@
 import React from "react";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   ElementsError,
@@ -24,9 +24,11 @@ import FlightTelemetryPage from "./page";
 import BoardingDossierDocument from "./document";
 import BoardingRouteCanvas from "./canvas";
 import GateDispatchTemplate from "./template";
+import { DEFAULT_SCENARIO_ID, FLIGHT_DOSSIER, selectScenario, type ScenarioId } from "./data";
+import { SCENARIO_IDS } from "./scenarios";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "out");
+const baseOutDir = join(root, "out");
 
 const fontFile = (name: string) => readFile(join(root, "assets", "fonts", name));
 
@@ -76,9 +78,14 @@ async function step<T>(label: string, fn: () => Promise<T>): Promise<T | null> {
   }
 }
 
-async function main() {
-  await mkdir(join(outDir, "email-clients"), { recursive: true });
-  const fonts = await loadFonts();
+async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof loadFonts>>) {
+  selectScenario(id);
+  const isDefault = id === DEFAULT_SCENARIO_ID;
+  // The default scenario renders into out/; the others into out/scenarios/<id>/.
+  const outDir = isDefault ? baseOutDir : join(baseOutDir, "scenarios", id);
+  const rel = relative(root, outDir);
+  await mkdir(outDir, { recursive: true });
+  console.log(`\n━━━ Scenario ${id}: ${FLIGHT_DOSSIER.flight.number} ${FLIGHT_DOSSIER.origin.iata} → ${FLIGHT_DOSSIER.destination.iata} (${FLIGHT_DOSSIER.story.title}) → ${rel}/`);
   const plugin = await emailClients();
 
   const email = <GateChangeAlertEmail />;
@@ -175,6 +182,13 @@ async function main() {
       console.log(`wrote ${rel}/email-clients/${p.filename}`);
     }
   }
+
+}
+
+async function main() {
+  const fonts = await loadFonts();
+  for (const id of SCENARIO_IDS) await renderScenario(id, fonts);
+  selectScenario(DEFAULT_SCENARIO_ID);
 
   console.log(`\n=== AEROPASS BUILD COMPLETE: ${totalErrors} errors, ${totalWarnings} warnings ===`);
   if (totalErrors > 0) process.exitCode = 1;
