@@ -84,12 +84,15 @@ export function TelemetryMetric({
   subvalue,
   highlight = false,
   dark = false,
+  compact = false,
 }: {
   label: string;
   value: string;
   subvalue?: string;
   highlight?: boolean;
   dark?: boolean;
+  /** A smaller value, for narrow cells such as the A4 boarding coupon. */
+  compact?: boolean;
 }) {
   const labelColor = dark ? "#94A3B8" : COLORS.muted;
   const valueColor = highlight ? COLORS.orange : dark ? COLORS.white : COLORS.ink;
@@ -112,7 +115,7 @@ export function TelemetryMetric({
       <Text
         style={{
           fontFamily: FONTS.heading,
-          fontSize: 20,
+          fontSize: compact ? 15 : 20,
           fontWeight: 900,
           lineHeight: 1.15,
           color: valueColor,
