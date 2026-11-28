@@ -294,3 +294,57 @@ Nothing is deployed: the challenge doesn't require it, and the outputs are files
 2. **Send the email** produced by `render()` (`out/gate-change-email.html` and its `.txt`) through your email service. A preview file isn't an email.
 3. **Host the page** (`flight-telemetry-page.html`) as static HTML, and attach or link the PDF.
 4. **Hand the template to your agent.** Give it `GateDispatch.describe()` ([example output](out/agent-demo/template-description.json)) and render only what `check()` accepts. Change `rules.links.domains` to your own domains.
+
+## Repository map
+
+```text
+AeroPass/
+├── assets/fonts/              Archivo, Inter and JetBrains Mono (WOFF) for the PDF and PNG
+├── docs/screenshots/          README images: hero, each output, the email-client grid
+│   ├── email-clients/         one PNG per client preview
+│   └── zrh-jfk/               the second flight's screenshots
+├── out/                       everything the scripts generate, committed
+│   ├── email-clients/         22 previews and REPORT.md
+│   ├── scenarios/zrh-jfk/     the second flight's email, page, PDF and card
+│   └── agent-demo/            REPORT.md, describe() output, the accepted email
+└── src/
+    ├── scenarios/
+    │   ├── types.ts           the Scenario type and the fictional airline
+    │   ├── zrh-hnd.ts         XH 160 Zurich to Tokyo Haneda, polar route
+    │   ├── zrh-jfk.ts         XH 22 Zurich to New York JFK, North Atlantic
+    │   └── index.ts           the list of flights and the default
+    ├── data.ts                all computation and the active flight
+    ├── theme.ts               defineTheme(): colours, fonts, buttons, cards
+    ├── components.tsx         masthead, gate banner, route map, Aztec barcode, email tables
+    ├── email.tsx              <Email>: the 600px gate-change email
+    ├── page.tsx               <Page>: the 1140px flight page
+    ├── document.tsx           <Document>: the 2-page A4 PDF
+    ├── canvas.tsx             <Canvas>: the 1200×630 card
+    ├── template.tsx           template(): helvetia.GateDispatch
+    ├── render.tsx             the build, for every flight
+    ├── check.tsx              validate() everything, plus the template's check()
+    ├── agent-demo.tsx         the agent demo
+    ├── email-qa.ts            opens the 22 previews and writes the report
+    ├── verify-barcodes.ts     decodes the barcodes with ZXing
+    └── screenshots.ts         README images
+```
+
+## Brand safety
+
+Helvetia Airlines is invented. It uses codes chosen for this demo (`XH`, `HLV`, ticket prefix `478`), invented aircraft registrations (`HB-JXP`, `HB-JXQ`), an invented alliance (Summit Alliance) and invented loyalty tiers. No real airline's name, codes, callsign, loyalty program or branding is used. Links point to `.example` domains, which can't resolve. Real airports, time zones and flight information regions appear only as geography.
+
+## Pre-existing work and credits
+
+- **Hyper Elements** packages by Unlayer: `@hyper-elements/react`, `@hyper-elements/email-clients`, `@hyper-elements/email-client-models` and `@hyper-elements/lint`, installed from npm.
+- **bwip-js** (MIT) encodes the Aztec barcode. **zxing-wasm** (MIT) decodes it in `verify-barcodes`.
+- **Fonts:** Archivo, Inter and JetBrains Mono, all under the SIL Open Font License, bundled in `assets/fonts/`.
+- **Standards:** the IATA BCBP layout (Resolution 792) and the North Atlantic Track naming style.
+- All AeroPass code was written for this challenge. The first commit is dated 2026-11-19.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+AeroPass is a demo. Helvetia Airlines, its flights, passengers, bookings, fares and winds are fictional, and the CO₂ figures are illustrative. Don't use its outputs for real travel.
