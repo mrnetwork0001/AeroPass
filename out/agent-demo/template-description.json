@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "id": "helvetia.GateDispatch",
+  "templateVersion": "1.0.0",
+  "label": "Helvetia Airlines Gate Reassignment Dispatch",
+  "root": "Email",
+  "guidance": "Operational gate reassignment bulletin for departing flights. Concise aviation telemetry style.",
+  "fields": [
+    {
+      "path": "preview",
+      "kind": "text",
+      "label": "Inbox preview text",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 140,
+        "minLength": 1
+      },
+      "guidance": "Summarize the flight number, new gate, and boarding opening time."
+    },
+    {
+      "path": "flightNumber",
+      "kind": "text",
+      "label": "Flight number",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 12,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "routeLabel",
+      "kind": "text",
+      "label": "Route IATA pair",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 32,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "previousGate",
+      "kind": "text",
+      "label": "Previous gate",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 8,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "assignedGate",
+      "kind": "text",
+      "label": "Assigned gate",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 8,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "boardingOpens",
+      "kind": "text",
+      "label": "Boarding opening time",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 20,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "advisorySlot",
+      "kind": "slot",
+      "label": "Terminal Transit & Lounge Advisory Slot",
+      "required": true,
+      "schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "module"
+            ],
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "fragment"
+            ],
+            "properties": {
+              "fragment": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "guidance": "One short operational advisory block with transit instructions and a single primary CTA button.",
+      "allow": [
+        "Column",
+        "Heading",
+        "Text",
+        "Button",
+        "Link"
+      ],
+      "allowed": [
+        "Column",
+        "Heading",
+        "Text",
+        "Button",
+        "Link"
+      ],
+      "styles": "none",
+      "count": {}
+    }
+  ],
+  "rules": {
+    "lint": [
+      {
+        "id": "link-text",
+        "summary": "A link or button says only \"click here\", \"read more\" or the like: screen readers list links by their words alone.",
+        "fix": "say where it goes (\"Confirm your email\"), or give it an aria-label"
+      },
+      {
+        "id": "lang",
+        "summary": "The email or page doesn't say its language, so a screen reader may read it in the wrong one.",
+        "fix": "give the root a lang (\"en\", \"fr\")"
+      }
+    ],
+    "core": [
+      {
+        "code": "layout/overflow",
+        "stage": "read"
+      }
+    ],
+    "links": {
+      "domains": [
+        "aeropass.helvetia.example",
+        "*.helvetia.example"
+      ]
+    },
+    "root": [
+      "lang",
+      "previewText"
+    ]
+  },
+  "theme": {
+    "tokens": [
+      {
+        "path": "colors.background",
+        "group": "colors",
+        "value": "#f4f2ea"
+      },
+      {
+        "path": "colors.foreground",
+        "group": "colors",
+        "value": "#0d1117"
+      },
+      {
+        "path": "colors.primary",
+        "group": "colors",
+        "value": "#ff4400"
+      },
+      {
+        "path": "colors.primaryForeground",
+        "group": "colors",
+        "value": "#0d1117"
+      },
+      {
+        "path": "colors.muted",
+        "group": "colors",
+        "value": "#5a6270"
+      },
+      {
+        "path": "colors.border",
+        "group": "colors",
+        "value": "#0d1117"
+      },
+      {
+        "path": "colors.surface",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.cobalt",
+        "group": "colors",
+        "value": "#0047ab"
+      },
+      {
+        "path": "colors.emerald",
+        "group": "colors",
+        "value": "#047857"
+      },
+      {
+        "path": "fontSizes.body",
+        "group": "fontSizes",
+        "value": 14
+      },
+      {
+        "path": "fontSizes.sm",
+        "group": "fontSizes",
+        "value": 12
+      },
+      {
+        "path": "fontSizes.xs",
+        "group": "fontSizes",
+        "value": 11
+      },
+      {
+        "path": "fontSizes.lg",
+        "group": "fontSizes",
+        "value": 18
+      },
+      {
+        "path": "fontSizes.xl",
+        "group": "fontSizes",
+        "value": 24
+      },
+      {
+        "path": "fontSizes.display",
+        "group": "fontSizes",
+        "value": 44
+      },
+      {
+        "path": "lineHeights.body",
+        "group": "lineHeights",
+        "value": 1.5
+      },
+      {
+        "path": "fonts.heading",
+        "group": "fonts",
+        "value": "Archivo, Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.body",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.mono",
+        "group": "fonts",
+        "value": "JetBrains Mono, Courier, monospace"
+      }
+    ],
+    "roles": [
+      "colors.background",
+      "colors.foreground",
+      "fonts.body",
+      "fontSizes.body",
+      "lineHeights.body",
+      "fonts.heading",
+      "colors.primary",
+      "colors.primaryForeground",
+      "colors.border"
+    ],
+    "styles": [
+      "card",
+      "darkBand",
+      "orangeAlert",
+      "monoLabel"
+    ],
+    "elements": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": [
+          "ink",
+          "outline"
+        ]
+      },
+      {
+        "type": "Divider",
+        "variants": []
+      }
+    ],
+    "components": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": [
+          "ink",
+          "outline"
+        ]
+      },
+      {
+        "type": "Divider",
+        "variants": []
+      }
+    ]
+  },
+  "valuesSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "preview",
+      "flightNumber",
+      "routeLabel",
+      "previousGate",
+      "assignedGate",
+      "boardingOpens",
+      "advisorySlot"
+    ],
+    "properties": {
+      "preview": {
+        "type": "string",
+        "maxLength": 140,
+        "minLength": 1
+      },
+      "flightNumber": {
+        "type": "string",
+        "maxLength": 12,
+        "minLength": 1
+      },
+      "routeLabel": {
+        "type": "string",
+        "maxLength": 32,
+        "minLength": 1
+      },
+      "previousGate": {
+        "type": "string",
+        "maxLength": 8,
+        "minLength": 1
+      },
+      "assignedGate": {
+        "type": "string",
+        "maxLength": 8,
+        "minLength": 1
+      },
+      "boardingOpens": {
+        "type": "string",
+        "maxLength": 20,
+        "minLength": 1
+      },
+      "advisorySlot": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "module"
+            ],
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "fragment"
+            ],
+            "properties": {
+              "fragment": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "fixed": "Everything not listed: the layout, typography, colors, the fixed text and images, and the arrangement per format."
+}
