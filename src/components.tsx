@@ -158,7 +158,7 @@ export function AirlineMasthead({
         gap: 12,
       }}
     >
-      <Row stackOnMobile={false} style={{ alignItems: "center" }}>
+      <Row style={{ alignItems: "center" }}>
         <Column style={{ flex: 2, gap: 2 }}>
           <Text
             style={{
