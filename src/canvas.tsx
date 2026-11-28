@@ -61,7 +61,7 @@ export default function BoardingRouteCanvas() {
             {d.airline.name} · {d.flight.number} · {d.flight.aircraftType}
           </Text>
           <Text style={{ fontFamily: FONTS.mono, fontSize: 12, color: "#94A3B8" }}>
-            POLAR CORRIDOR TELEMETRY CARD · {d.flight.date} · REG {d.flight.registration}
+            {d.story.routeName} TELEMETRY CARD · {d.flight.date} · REG {d.flight.registration}
           </Text>
         </Column>
 
@@ -88,7 +88,7 @@ export default function BoardingRouteCanvas() {
         </Column>
       </Row>
 
-      {/* Center Split: Route & Polar Vector Map (Left) + Swiss Boarding Stub (Right) */}
+      {/* Center Split: Route & Map (Left) + Boarding Stub (Right) */}
       <Row stackOnMobile={false} style={{ gap: 24, alignItems: "stretch" }}>
         <Column style={{ width: 760, gap: 14, justifyContent: "space-between" }}>
           <Row stackOnMobile={false} style={{ alignItems: "center" }}>
@@ -113,7 +113,7 @@ export default function BoardingRouteCanvas() {
                   color: COLORS.orange,
                 }}
               >
-                {d.telemetry.totalRouteKm.toLocaleString()} KM POLAR ARC
+                {d.telemetry.totalRouteKm.toLocaleString()} KM {d.story.routeShort} ROUTE
               </Text>
               <Text
                 style={{
