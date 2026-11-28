@@ -1,18 +1,18 @@
 Page 1140px: background #f4f2ea
   Section 1140px
     Column 1092px: background #0d1117
-      Row 1044px: 2 side by side
+      Row 1044px: 2 side by side, stacked on phones
         Column 696px
-          Text 696px "+ HELVETIA AIRLINES · LX 160"
-          Text 696px "STAR ALLIANCE · 20 NOV 2026 · CALLSIGN SWISS 160Heavy · AIRBUS A350-900 (HB-JMA)"
+          Text 696px "+ HELVETIA AIRLINES · XH 160"
+          Text 696px "SUMMIT ALLIANCE · 20 NOV 2026 · CALLSIGN HELVETIA 160 HEAVY · AIRBUS A350-900 (…"
         Column 348px
-          Text 348px "AEROPASS // LIVE FLIGHT TELEMETRY & BOARDING PORTAL"
+          Text 348px "AEROPASS // LIVE FLIGHT CENTER"
           Text 348px "PNR: HK9X4M · SEQ 014"
     Column 1092px: background #ff4400
-      Row 1044px: 2 side by side
+      Row 1044px: 2 side by side, stacked on phones
         Column 756px
-          Text 756px "OPERATIONAL DISPATCH · GATE CHANGED · BOARDING SOON"
-          Heading h2 756px "GATE REASSIGNED: E42 TO E18 (DOCK E (MIDFIELD))"
+          Text 756px "GATE CHANGED · BOARDING SOON"
+          Heading h2 756px "GATE REASSIGNED: E42 TO E18 (DOCK E · MIDFIELD)"
         Column 276px: background #0d1117
           Text 252px "BOARDING OPENS"
           Text 252px "12:15 CET"
@@ -32,24 +32,24 @@ Page 1140px: background #f4f2ea
             Text 232px "Zurich, Switzerland"
             Text 232px "STD 13:00 CET (12:00 UTC)"
           Column 181px
-            Text 181px: background #0047ab "M 0.85 · FL390"
+            Text 181px: background #0047ab "M 0.85 · FL410"
             Text 181px "══════►"
-            Text 181px "11h 57m (-18m wind)"
+            Text 181px "12h 14m (-50m by tailwind)"
           Column 232px
             Text 232px "ARRIVAL · RJTT (TERMINAL 3)"
             Heading h1 232px "HND"
             Text 232px "Tokyo Haneda, Japan"
-            Text 232px "ETA 08:57 JST (+1)"
+            Text 232px "ETA 09:14 JST (+1)"
         Column 645px: background #f8f6ee
           Row 611px: 4 side by side, stacked on phones
             Column 144px
               Column 144px
                 Text 144px "REASSIGNED GATE"
                 Text 144px "E18"
-                Text 144px "Was E42 · DOCK E (MIDFIELD)"
+                Text 144px "Was E42 · DOCK E · MIDFIELD"
             Column 144px
               Column 144px
-                Text 144px "SEAT / STUDIO"
+                Text 144px "SEAT / CABIN"
                 Text 144px "04A"
                 Text 144px "BUSINESS STUDIO"
             Column 144px
@@ -60,22 +60,22 @@ Page 1140px: background #f4f2ea
             Column 143px
               Column 143px
                 Text 143px "TAILWIND SAVING"
-                Text 143px "-18 MIN"
-                Text 143px "+33 kt avg polar jet"
+                Text 143px "-50 MIN"
+                Text 143px "vs still air · +33 kt avg jet"
       Column 375px: background #0d1117
         Column 323px
           Text 323px "IATA BCBP DIGITAL STUB"
           Heading h2 323px "DR. ELENA VANCE"
-          Text 323px "STAR GOLD · SENATOR · LH 2290 4819 0412"
+          Text 323px "SUMMIT GOLD · PLATINUM · XH 2290 4819 0412"
         Row 323px: 2 side by side, background #ffffff
           Column
-            Svg 116px (255 shapes)
+            Svg 132px (384 shapes)
           Column 283px
             Text 283px "PNR / SEQ"
             Text 283px "HK9X4M / 014"
             Text 283px "FAST TRACK"
-            Text 283px "LANE A · STAR GOLD / BUSINESS"
-        Text 323px "ETKT: 086-2491084721 · MEAL: CHML (SWISS ALPINE TASTING MENU)"
+            Text 283px "LANE A · SUMMIT GOLD / BUSINESS"
+        Text 323px "ETKT: 478-2491084721 · MEAL: PRE-ORDER (ALPINE TASTING MENU)"
     Column 1092px: background #ffffff
       Column 1040px
         Row 1040px: 2 side by side
@@ -83,10 +83,10 @@ Page 1140px: background #f4f2ea
             Text 693px "[02] POLAR CORRIDOR VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG"
           Column 347px
             Text 347px "INITIAL TRUE BEARING 37.8° · PEAK LAT 73.8°N (NOVYA)"
-      Svg 1040px (78 shapes)
+      Svg 1040px (80 shapes)
       Row 1040px: 2 side by side
-        Text 520px "■ SOLID ARC: Active Polar Corridor (10146 km via Novaya Zemlya & Yakutsk FIR)"
-        Text 520px "─ GREY CHORD: Flat Mercator Chord · ─ COBALT LINE: 66.5°N Arctic Circle"
+        Text 520px "■ SOLID ARC: Flown route (10,146 km via Novaya Zemlya & Yakutsk FIR)"
+        Text 520px "─ GREY CHORD: Flat chart chord · ─ COBALT LINE: 66.5°N Arctic Circle"
       Table 1040px
         TableRow 1036px: background #0d1117
           TableCell 148px "WAYPOINT"
@@ -98,12 +98,12 @@ Page 1140px: background #f4f2ea
           TableCell 148px "EST. CROSSING"
         TableRow 1036px: background #ffffff
           TableCell 148px "ZRH"
-          TableCell 148px "Zurich Kloten Departure · LSAS SWISS FIR"
+          TableCell 148px "Zurich Kloten Departure · LSAS SWITZERLAND FIR"
           TableCell 148px "47.46°N, 8.56°E"
           TableCell 148px "FL180 (-22°C)"
           TableCell 148px "390 + 12 = 402 kt"
           TableCell 148px "0 km (0%)"
-          TableCell 148px "12:00 UTC"
+          TableCell 148px "12:16 UTC"
         TableRow 1036px: background #f8f6ee
           TableCell 148px "HEL"
           TableCell 148px "Helsinki Vantaa High Sector · EFIN FINLAND FIR"
@@ -111,31 +111,31 @@ Page 1140px: background #f4f2ea
           TableCell 148px "FL350 (-51°C)"
           TableCell 148px "488 + 28 = 516 kt"
           TableCell 148px "1,779 km (18%)"
-          TableCell 148px "13:52 UTC"
+          TableCell 148px "14:08 UTC"
         TableRow 1036px: background #ffffff
-          TableCell 148px "BAREN [POLAR]"
+          TableCell 148px "BAREN [ARCTIC]"
           TableCell 148px "Barents Polar Corridor Entry · ENOB BODO OCEANIC"
           TableCell 148px "71.20°N, 43.80°E"
           TableCell 148px "FL370 (-56°C)"
           TableCell 148px "492 + 42 = 534 kt"
           TableCell 148px "3,250 km (32%)"
-          TableCell 148px "15:21 UTC"
+          TableCell 148px "15:37 UTC"
         TableRow 1036px: background #f8f6ee
-          TableCell 148px "NOVYA [POLAR]"
+          TableCell 148px "NOVYA [ARCTIC]"
           TableCell 148px "Novaya Zemlya Arctic High · ULAA ARCTIC SECTOR"
           TableCell 148px "73.80°N, 68.50°E"
           TableCell 148px "FL390 (-59°C)"
           TableCell 148px "494 + 54 = 548 kt"
           TableCell 148px "4,117 km (41%)"
-          TableCell 148px "16:12 UTC"
+          TableCell 148px "16:28 UTC"
         TableRow 1036px: background #ffffff
-          TableCell 148px "TIKSI [POLAR]"
+          TableCell 148px "TIKSI [ARCTIC]"
           TableCell 148px "Laptev / Lena Delta Waypoint · UEEE YAKUTSK FIR"
           TableCell 148px "71.63°N, 128.87°E"
           TableCell 148px "FL390 (-57°C)"
           TableCell 148px "490 + 48 = 538 kt"
           TableCell 148px "6,039 km (60%)"
-          TableCell 148px "18:08 UTC"
+          TableCell 148px "18:24 UTC"
         TableRow 1036px: background #f8f6ee
           TableCell 148px "COMET"
           TableCell 148px "Sakhalin / Hokkaido Transition · RJJJ FUKUOKA FIR"
@@ -143,7 +143,7 @@ Page 1140px: background #f4f2ea
           TableCell 148px "FL410 (-54°C)"
           TableCell 148px "486 + 36 = 522 kt"
           TableCell 148px "8,883 km (88%)"
-          TableCell 148px "21:04 UTC"
+          TableCell 148px "21:20 UTC"
         TableRow 1036px: background #ffffff
           TableCell 148px "HND"
           TableCell 148px "Tokyo Bay RNAV 34L Approach · RJJJ TOKYO TMA"
@@ -151,7 +151,7 @@ Page 1140px: background #f4f2ea
           TableCell 148px "FL40 (11°C)"
           TableCell 148px "240 + 8 = 248 kt"
           TableCell 148px "10,146 km (100%)"
-          TableCell 148px "23:49 UTC"
+          TableCell 148px "00:05 UTC"
     Row 1092px: 2 side by side, stacked on phones
       Column 536px: background #ffffff
         Column 484px
@@ -166,21 +166,21 @@ Page 1140px: background #f4f2ea
             TableCell 161px "WEIGHT"
             TableCell 160px "ULD CONTAINER STATUS"
           TableRow 482px
-            TableCell 161px "0086-LX-849201"
+            TableCell 161px "0478-XH-849201"
             TableCell 161px "23.4 kg"
-            TableCell 160px "LOADED · ULD AKE-41922LX (FORWARD HOLD)"
+            TableCell 160px "LOADED · ULD AKE-41922XH (FORWARD HOLD)"
           TableRow 482px
-            TableCell 161px "0086-LX-849202"
+            TableCell 161px "0478-XH-849202"
             TableCell 161px "18.8 kg"
-            TableCell 160px "LOADED · ULD AKE-41922LX (FORWARD HOLD)"
+            TableCell 160px "LOADED · ULD AKE-41922XH (FORWARD HOLD)"
         Column 484px: background #f8f6ee
           Text 454px "HANEDA (RJTT) ARRIVAL & FAST-TRACK CUSTOMS"
-          Text 454px "Arrival at Terminal 3 Gate 108. Priority Star Gold ULD container AKE-41922LX un…"
+          Text 454px "Arrival at Terminal 3 Gate 108. Priority Summit Gold ULD container AKE-41922XH …"
       Column 536px: background #ffffff
         Column 484px
           Row 484px: 2 side by side
             Column 323px
-              Text 323px "[04] IATA E-TICKET RECEIPT & ICAO SAF CARBON AUDIT"
+              Text 323px "[04] IATA E-TICKET RECEIPT & SAF CARBON LEDGER"
             Column 161px
               Text 161px "TOTAL CHF 3365.00"
         Table 484px
@@ -189,7 +189,7 @@ Page 1140px: background #f4f2ea
             TableCell 161px "DESCRIPTION"
             TableCell 160px "AMOUNT (CHF)"
           TableRow 482px
-            TableCell 161px "CICSWI"
+            TableCell 161px "CXHPOL"
             TableCell 161px "Base Fare · Business Studio (ZRH-HND Polar OW)"
             TableCell 160px "2840.00"
           TableRow 482px
@@ -212,4 +212,4 @@ Page 1140px: background #f4f2ea
             TableCell 161px "TOTAL"
             TableCell 161px "PAID · CORPORATE AMEX **** 9014"
             TableCell 160px "CHF 3365.00"
-        Text 484px "ICAO CARBON LEDGER: Gross 1607 kg CO₂ − 241 kg (15% SAF Blend) = Net 1366 kg CO…"
+        Text 484px "CARBON LEDGER: Gross 1607 kg CO₂ − 193 kg (15% SAF blend × 80% lifecycle cut) =…"
