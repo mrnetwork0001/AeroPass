@@ -218,8 +218,8 @@ export default function BoardingDossierDocument() {
         >
           <SectionHeader
             num="02"
-            title="POLAR GREAT-CIRCLE CORRIDOR & WAYPOINT FLIGHT PLAN"
-            rightTag={`AZIMUTH ${d.telemetry.initialAzimuthDeg}° · TAILWIND +${d.telemetry.avgWindBoostKt} KT`}
+            title={`${d.story.routeShort} ROUTE & WAYPOINT FLIGHT PLAN`}
+            rightTag={`AZIMUTH ${d.telemetry.initialAzimuthDeg}° · ${d.telemetry.windWord} ${d.telemetry.avgWindLabel.toUpperCase()}`}
             accentColor={COLORS.cobalt}
           />
           <PolarGeodesicSvgMap width={499} height={145} dark={false} />
