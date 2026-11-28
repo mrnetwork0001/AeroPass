@@ -147,7 +147,7 @@ export default function FlightTelemetryPage() {
                     textAlign: "right",
                   }}
                 >
-                  {d.destination.city} Haneda, {d.destination.country}
+                  {d.destination.displayName}, {d.destination.country}
                 </Text>
                 <Text
                   style={{
