@@ -199,12 +199,17 @@ export function buildComputedFlightDossier(raw: Scenario) {
     baggage.reduce((sum, b) => sum + b.weightKg, 0).toFixed(1)
   );
 
-  // 6. IATA BCBP Payload & Deterministic 21x21 Aztec Barcode Matrix
-  const bcbpPayload = `M1${RAW_BOOKING.passenger.bcbpName.padEnd(20, " ")}E${RAW_BOOKING.pnr} ${origin.iata}${destination.iata}${RAW_BOOKING.airline.code} 0160 324C0${RAW_BOOKING.passenger.seat}0${RAW_BOOKING.sequenceNumber} 148>5181WW6324BLX ${RAW_BOOKING.ticketNumber.replace("-", "")}`;
-  const barcodeMatrix = generateAztecMatrix(bcbpPayload, 21);
+  // 6. IATA BCBP (Resolution 792, version 6) payload & its real Aztec barcode
+  const bcbpPayload = buildBcbp(raw, depUtcDate);
+  const barcodeMatrix = encodeAztec(bcbpPayload);
+
+  const arrivalDayOffset = dayOffsetLabel(depUtcDate, origin.utcOffsetHours, estArrUtcDate, destination.utcOffsetHours);
+  const schedArrivalDayOffset = dayOffsetLabel(depUtcDate, origin.utcOffsetHours, schedArrUtcDate, destination.utcOffsetHours);
+  const [lastName, firstName] = raw.passenger.bcbpName.split("/");
 
   return {
-    ...RAW_BOOKING,
+    ...raw,
+    passengerShortName: `${(firstName ?? "").trim().charAt(0)}. ${lastName}`.toUpperCase(),
     telemetry: {
       directGreatCircleKm,
       directGreatCircleNm,
