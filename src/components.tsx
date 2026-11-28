@@ -248,7 +248,7 @@ export function GateChangeBanner() {
               color: COLORS.white,
             }}
           >
-            OPERATIONAL DISPATCH · {d.gateDispatch.status}
+            {d.gateDispatch.status}
           </Text>
           <Heading
             level={2}
