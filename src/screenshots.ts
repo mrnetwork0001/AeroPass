@@ -167,23 +167,23 @@ async function main() {
   <div class="grid">
     <div class="col">
       <div class="panel" style="height: 315px;">
-        <div class="panel-label">01 // &lt;Canvas&gt; (1200x630 PNG & SVG) <span>renderImage()</span></div>
+        <div class="panel-label">01 // &lt;Canvas&gt; 1200×630 <span>renderImage()</span></div>
         <div class="img-wrap" style="background:#0D1117;"><img src="data:image/png;base64,${canvasB64}" /></div>
       </div>
       <div class="panel" style="flex: 1;">
-        <div class="panel-label">02 // &lt;Page&gt; (1140px Responsive Web Portal) <span>render() + &lt;Svg&gt;</span></div>
+        <div class="panel-label">02 // &lt;Page&gt; 1140px <span>render()</span></div>
         <div class="img-wrap"><img src="data:image/png;base64,${pageB64}" /></div>
       </div>
     </div>
     <div class="col">
       <div class="panel" style="height: 100%;">
-        <div class="panel-label">03 // &lt;Email&gt; (600px Outlook/Gmail Safe) <span>render() + emailClients()</span></div>
+        <div class="panel-label">03 // &lt;Email&gt; 600px <span>emailClients()</span></div>
         <div class="img-wrap"><img src="data:image/png;base64,${emailB64}" /></div>
       </div>
     </div>
     <div class="col">
       <div class="panel" style="height: 100%;">
-        <div class="panel-label">04 // &lt;Document&gt; (2-Page A4 PDF Dossier) <span>renderPdf()</span></div>
+        <div class="panel-label">04 // &lt;Document&gt; A4 <span>renderPdf()</span></div>
         <div class="img-wrap"><img src="data:image/png;base64,${docB64}" /></div>
       </div>
     </div>
