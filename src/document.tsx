@@ -379,7 +379,7 @@ export default function BoardingDossierDocument() {
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, fontWeight: 600 }}>TOTAL</TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 9, fontWeight: 600 }}>PAID</TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, fontWeight: 600 }}>
-                CORPORATE AMEX **** 9014 · ENDORSEMENT: NON-END / STAR GOLD
+                {d.story.payment} · ENDORSEMENT: {d.story.endorsement}
               </TableCell>
               <TableCell
                 style={{
