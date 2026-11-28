@@ -33,3 +33,12 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Ai
 | **Outlines for agents** | `outline()` writes the structure of the email and page as text, with every block's width, so an agent can check a layout without a browser. | [`out/gate-change-email.outline.txt`](out/gate-change-email.outline.txt) |
 
 ![The gate-change email in 22 email-client previews](docs/screenshots/email-clients-grid.png)
+
+## Why Hyper Elements is essential
+
+Without Hyper Elements there would be four codebases, no shared checks and no way to let an agent write safely.
+
+- **No Hyper Elements, no single design.** The masthead, gate banner, route map and barcode in [`src/components.tsx`](src/components.tsx) are written once and rendered by four different roots. The theme in [`src/theme.ts`](src/theme.ts) is defined once with `defineTheme()`.
+- **No Hyper Elements, no vector map or barcode in a PDF and PNG.** The route map and the Aztec barcode are drawn with Hyper Elements' `<Svg>`, `<Rect>`, `<Line>`, `<Path>`, `<Circle>` and `<Polygon>`, which `renderPdf()` and `renderImage()` turn into PDF vectors and pixels.
+- **No Hyper Elements, no guardrails for agents.** `template()`, `field.slot()` and `check()` from `@hyper-elements/react/template`, with `lint()` from `@hyper-elements/lint`, are what reject an off-brand element, a foreign link domain or vague link text ([`src/template.tsx`](src/template.tsx)).
+- **No Hyper Elements, no email-client testing.** `emailClients()` checks the email against the 11 clients most email is read in on every build (9 from measured models, 2 from caniemail's support tables), and `renderInEmailClients()` writes the 22 previews ([`src/render.tsx`](src/render.tsx)).
