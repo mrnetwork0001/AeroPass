@@ -136,3 +136,78 @@ flowchart LR
 ```
 
 Each leg's distance comes from the haversine formula on the waypoints' coordinates. Groundspeed is true airspeed (TAS) plus that leg's wind, so integrating leg by leg gives the time each waypoint is crossed after wheels-up. Flying the same legs at true airspeed alone gives the still-air time; the difference is what the wind saved or cost. The barcode path never touches the design: the BCBP string is built and checked field by field (the fixed part must be exactly 60 characters, and every length field is computed), encoded by bwip-js, and drawn as one `<Rect>` per run of dark modules.
+
+### One build, end to end
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant N as npm run build
+  participant D as data.ts
+  participant H as Hyper Elements
+  participant F as out/
+  loop each scenario
+    N->>D: selectScenario(id)
+    D-->>N: computed dossier
+    N->>H: validate() every root
+    H-->>N: diagnostics, 0 errors expected
+    N->>H: render, renderPdf, renderImage
+    H-->>F: HTML, text, PDF, PNG, SVG, outlines
+    alt default scenario
+      N->>H: renderInEmailClients(email, dark true)
+      H-->>F: 22 previews
+    else other scenarios
+      Note over N,H: email still checked against 11 clients
+    end
+  end
+```
+
+Only the default flight writes the 22 previews, which are about 700 KB each because each one embeds the client models. Every flight's email is still checked against all 11 clients through the `emailClients()` plugin.
+
+### An agent writes a gate change
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Agent
+  participant T as GateDispatch
+  participant R as render()
+  A->>T: describe()
+  T-->>A: fields, limits, allowed components, rules
+  A->>T: check(values)
+  alt values within the rules
+    T-->>A: valid, 0 errors, 0 warnings
+    A->>R: render the email
+  else an Image in the slot
+    T-->>A: template/slot-element
+  else a link to another domain
+    T-->>A: template/link-domain
+  else a gate longer than 8 characters
+    T-->>A: template/value
+  else link text "click here"
+    T-->>A: email/lint-link-text
+  end
+```
+
+[`src/agent-demo.tsx`](src/agent-demo.tsx) runs exactly these five cases. The accepted fill is a gate change for XH 22 (A62 → A54), the same flight as the second scenario. The off-domain case is written as a prompt-injected agent linking passengers to a look-alike rebooking site.
+
+### Email-client QA
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Q as email-qa.ts
+  participant C as Chrome
+  participant P as Preview file
+  loop 22 previews
+    Q->>C: open preview
+    C->>P: run the client model
+    P-->>C: data-email-client-ready
+    Q->>C: read findings JSON
+    C-->>Q: removed, missing, diagnostics
+  end
+  Q->>Q: write REPORT.md and the grid image
+  Note over Q: fails on any diagnostic, such as dark-mode contrast, Gmail clipping or extra Outlook lines
+```
+
+The previews for webmail on a Mac draw with the fonts installed on the Mac that opens them. Where Archivo, Inter or JetBrains Mono isn't installed, the preview reports the font missing and falls back to the email's own font stack, as a reader's Mac would. The report records this as a note, not a failure.
