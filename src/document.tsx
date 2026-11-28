@@ -473,7 +473,7 @@ export default function BoardingDossierDocument() {
           </Table>
         </Column>
 
-        {/* ICAO Carbon & SAF 15% Certificate */}
+        {/* Carbon & SAF statement */}
         <Column
           style={{
             backgroundColor: COLORS.surface,
@@ -484,8 +484,8 @@ export default function BoardingDossierDocument() {
         >
           <SectionHeader
             num="05"
-            title="ICAO CARBON FOOTPRINT & SUSTAINABLE AVIATION FUEL (SAF) ATTESTATION"
-            rightTag="CERT #SAF-2026-LX160-014"
+            title="CARBON FOOTPRINT & SUSTAINABLE AVIATION FUEL (SAF) STATEMENT"
+            rightTag={`REF #SAF-2026-${d.flight.number.replace(" ", "")}-${d.sequenceNumber}`}
             accentColor={COLORS.cobalt}
           />
           <Grid
@@ -498,14 +498,14 @@ export default function BoardingDossierDocument() {
             }}
           >
             <TelemetryMetric
-              label="GROSS ICAO CO2"
+              label="GROSS CO2"
               value={`${d.telemetry.grossCo2Kg} kg`}
-              subvalue={`${d.telemetry.totalRouteKm} km · A350-900 Business`}
+              subvalue={`${d.telemetry.totalRouteKm} km · ${d.flight.aircraftType.replace("AIRBUS ", "")} ${d.story.cabinCo2Label}`}
             />
             <TelemetryMetric
-              label="15% SAF BLEND CREDIT"
+              label={`${d.telemetry.safBlendPct}% SAF BLEND CREDIT`}
               value={`-${d.telemetry.safReductionKg} kg`}
-              subvalue="Neste MY SAF Batch #CH-8821"
+              subvalue={`${d.telemetry.safLifecycleReductionPct}% lifecycle cut per tonne of SAF`}
               highlight
             />
             <TelemetryMetric
@@ -515,9 +515,11 @@ export default function BoardingDossierDocument() {
             />
           </Grid>
           <Text style={{ fontFamily: FONTS.body, fontSize: 10, color: COLORS.inkSecondary }}>
-            Methodology: Calculated per ICAO Carbon Emissions Calculator (v12.1) using actual polar route distance (
-            {d.telemetry.totalRouteKm.toLocaleString()} km), Airbus A350-900 block fuel burn, and a verified 15%
-            Sustainable Aviation Fuel (SAF) life-cycle reduction credit uplighted at Zurich Airport (LSZH).
+            Methodology (illustrative): flown route distance ({d.telemetry.totalRouteKm.toLocaleString()} km) × 0.072 kg
+            CO₂ per economy seat-km × {d.story.cabinCo2Factor} {d.story.cabinCo2Label} factor, less a{" "}
+            {d.telemetry.safBlendPct}% Sustainable Aviation Fuel (SAF) blend uplifted at {d.origin.name} (
+            {d.origin.icao}) at a {d.telemetry.safLifecycleReductionPct}%
+            lifecycle CO₂ reduction per tonne of SAF.
           </Text>
         </Column>
       </Document.Page>
