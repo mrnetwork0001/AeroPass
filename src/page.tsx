@@ -179,7 +179,7 @@ export default function FlightTelemetryPage() {
                 highlight
               />
               <TelemetryMetric
-                label="SEAT / STUDIO"
+                label="SEAT / CABIN"
                 value={d.passenger.seat}
                 subvalue={d.passenger.cabinClass}
               />
