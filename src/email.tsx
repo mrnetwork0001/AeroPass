@@ -273,7 +273,7 @@ export default function GateChangeAlertEmail() {
           </Row>
         </Column>
 
-        {/* 4. Polar Route Telemetry & Jet-Stream Wind Advantage */}
+        {/* 4. Route Telemetry & Jet-Stream Wind */}
         <Column
           style={{
             backgroundColor: COLORS.surface,
@@ -284,8 +284,8 @@ export default function GateChangeAlertEmail() {
         >
           <SectionHeader
             num="02"
-            title="COMPUTED POLAR CORRIDOR TELEMETRY"
-            rightTag={`AZIMUTH ${d.telemetry.initialAzimuthDeg}° NE`}
+            title={`COMPUTED ${d.story.routeName} TELEMETRY`}
+            rightTag={`AZIMUTH ${d.telemetry.initialAzimuthDeg}° ${d.telemetry.initialCompass}`}
             accentColor={COLORS.cobalt}
           />
 
@@ -298,7 +298,7 @@ export default function GateChangeAlertEmail() {
               }}
             >
               <TelemetryMetric
-                label="POLAR ROUTE DIST"
+                label={`${d.story.routeShort} ROUTE DIST`}
                 value={`${d.telemetry.totalRouteKm.toLocaleString()} km`}
                 subvalue={`${d.telemetry.totalRouteNm.toLocaleString()} NM (${d.computedWaypoints.length} fixes)`}
               />
