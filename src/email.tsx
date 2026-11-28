@@ -311,9 +311,9 @@ export default function GateChangeAlertEmail() {
               }}
             >
               <TelemetryMetric
-                label="JET-STREAM TAILWIND"
-                value={`+${d.telemetry.avgWindBoostKt} kt`}
-                subvalue={`Peak GS ${d.telemetry.peakGroundSpeedKt} kt at FL390`}
+                label={`JET-STREAM ${d.telemetry.windWord}`}
+                value={d.telemetry.avgWindLabel}
+                subvalue={`Peak GS ${d.telemetry.peakGroundSpeedKt} kt at FL${d.telemetry.peakGsFlightLevel}`}
                 highlight
               />
             </Column>
