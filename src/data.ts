@@ -148,13 +148,25 @@ export function buildComputedFlightDossier(raw: Scenario) {
     };
   });
 
-  // 3. Jet-stream tailwind savings & arrival telemetry
+  // 3. Jet-stream wind effect & arrival telemetry
   const avgWindBoostKt = Math.round(
     waypoints.reduce((acc, w) => acc + w.windComponentKt, 0) / waypoints.length
   );
   const peakGroundSpeedKt = Math.max(...computedWaypoints.map((w) => w.groundSpeedKt));
-  const actualFlightMinutes = 717; // 11h 57m thanks to +34 kt average polar tailwind
-  const tailwindSavingsMinutes = flight.scheduledBlockMinutes - actualFlightMinutes;
+  const peakGsWaypoint = computedWaypoints.find((w) => w.groundSpeedKt === peakGroundSpeedKt)!;
+  const cruiseFlightLevel = Math.max(...waypoints.map((w) => w.flightLevel));
+  const peakLat = waypoints.reduce((a, w) => (w.lat > a.lat ? w : a), waypoints[0]);
+  // Estimated gate-to-gate block time = taxi-out + integrated airborne time + taxi-in.
+  const airborneMinutes = Math.round(elapsedMinutes);
+  const actualFlightMinutes = flight.taxiOutMinutes + airborneMinutes + flight.taxiInMinutes;
+  // What the wind did: the same route flown at true airspeed in still air, minus the real time.
+  // Positive = a tailwind saved time; negative = a headwind cost time.
+  const tailwindSavingsMinutes = Math.round(stillAirMinutes) - airborneMinutes;
+  const isTailwind = tailwindSavingsMinutes >= 0;
+  const windWord = isTailwind ? "TAILWIND" : "HEADWIND";
+  // "-50m" when the wind saved 50 minutes, "+38m" when it cost 38.
+  const windDeltaLabel = `${isTailwind ? "-" : "+"}${Math.abs(tailwindSavingsMinutes)}m`;
+  const vsScheduleMinutes = actualFlightMinutes - flight.scheduledBlockMinutes; // negative = early
 
   const depUtcDate = new Date(depMs);
   const schedArrUtcDate = new Date(depMs + flight.scheduledBlockMinutes * 60 * 1000);
