@@ -1,0 +1,181 @@
+/**
+ * AeroPass email QA: opens every local email-client preview that `npm run build` wrote
+ * (out/email-clients/*.html, made by @hyper-elements/email-clients' renderInEmailClients()),
+ * waits for each client model to finish drawing, and reads what that client changed.
+ *
+ * Writes:
+ *   out/email-clients/REPORT.md            per-client findings table
+ *   docs/screenshots/email-clients-grid.png one tile per client preview
+ *
+ * Exits non-zero if any preview failed, or the models flagged a rendering problem
+ * (email/dark-contrast, email/size Gmail clipping, email/more-lines in classic Outlook).
+ * Opening a preview loads the clients' open fonts from jsDelivr, so this step needs a network.
+ */
+import { chromium } from "playwright";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const previewsDir = join(root, "out", "email-clients");
+const shotsDir = join(root, "docs", "screenshots");
+
+interface Findings {
+  client: string;
+  variant: string;
+  dark: boolean;
+  width: number;
+  ready: "ok" | "incomplete" | "error";
+  approximate: boolean;
+  removed: { what: string; count: number }[];
+  missing: { kind?: string; family?: string; src?: string }[];
+  diagnostics: { code: string; message: string }[];
+  error: string | null;
+}
+
+const CLIENT_NAMES: Record<string, string> = {
+  outlook: "Classic Outlook (Windows)",
+  "outlook-com": "Outlook.com / new Outlook",
+  "outlook-mac": "Outlook for Mac",
+  gmail: "Gmail (web)",
+  "gmail-app": "Gmail app",
+  "gmail-app-other": "Gmail app (non-Gmail account)",
+  "apple-mail": "Apple Mail",
+  yahoo: "Yahoo Mail",
+  aol: "AOL Mail",
+};
+
+function labelFor(file: string, f: Findings): string {
+  const parts = file.replace(/\.html$/, "").split(".").slice(1);
+  const where = parts.includes("iphone")
+    ? "iPhone"
+    : parts.includes("mac")
+      ? "Mac"
+      : f.variant === "phone"
+        ? "Android"
+        : ["outlook-com", "gmail", "yahoo", "aol"].includes(f.client)
+          ? "Windows"
+          : "";
+  return [CLIENT_NAMES[f.client] ?? f.client, where, f.dark ? "dark" : ""].filter(Boolean).join(" · ");
+}
+
+async function main() {
+  const files = (await readdir(previewsDir)).filter((f) => f.endsWith(".html")).sort();
+  if (files.length === 0) throw new Error("No previews in out/email-clients: run `npm run build` first.");
+  await mkdir(join(shotsDir, "email-clients"), { recursive: true });
+
+  const browser = await chromium.launch({ channel: "chrome" });
+  const context = await browser.newContext({ deviceScaleFactor: 1 });
+  const rows: { file: string; label: string; f: Findings; shot: string }[] = [];
+
+  for (const file of files) {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 900, height: 1000 });
+    await page.goto(`file://${join(previewsDir, file)}`, { waitUntil: "networkidle" });
+    await page.waitForSelector("html[data-email-client-ready]", { timeout: 60_000 });
+    const f = JSON.parse(
+      (await page.textContent("#email-client-findings")) ?? "{}"
+    ) as Findings;
+
+    const frame = page.locator("main#frames iframe").first();
+    const box = await frame.boundingBox();
+    const shot = join(shotsDir, "email-clients", file.replace(/\.html$/, ".png"));
+    if (box) {
+      await page.setViewportSize({ width: 900, height: Math.ceil(box.y + Math.min(box.height, 1100)) });
+      await page.screenshot({
+        path: shot,
+        clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1100) },
+      });
+    }
+    rows.push({ file, label: labelFor(file, f), f, shot });
+    console.log(
+      `${f.diagnostics.length === 0 && !f.error ? "ok  " : "FAIL"} ${f.ready.padEnd(10)} ${labelFor(file, f).padEnd(44)} ` +
+        `${f.width}px  changed: ${f.removed.reduce((n, r) => n + r.count, 0)}  issues: ${f.diagnostics.length}`
+    );
+    await page.close();
+  }
+
+  // Mac webmail previews draw with the fonts installed on the Mac that opens them. A brand font
+  // this machine lacks is reported missing and falls back to the email's own stack, as it would for
+  // a reader: that is a note about this machine, not a defect in the email.
+  const onlyFontsMissing = (f: Findings) =>
+    f.ready === "incomplete" && f.missing.length > 0 && f.missing.every((m) => m.kind === "font");
+  const failed = rows.filter(
+    (r) =>
+      (r.f.ready !== "ok" && !onlyFontsMissing(r.f)) || r.f.error || r.f.diagnostics.length > 0
+  );
+  const statusOf = (f: Findings) =>
+    onlyFontsMissing(f)
+      ? `ok, drawn with fallback fonts (${f.missing.map((m) => m.family).join(", ")} not installed here)`
+      : f.ready + (f.approximate ? " (approx.)" : "");
+
+  // ——— REPORT.md ———
+  const md = [
+    "# AeroPass gate-change email: email-client QA",
+    "",
+    "Generated by `npm run email-qa` from the previews `npm run build` writes with",
+    "`renderInEmailClients()` (`@hyper-elements/email-clients`). Each preview draws the email",
+    "with Hyper Elements' measured model of that client; **issues** are what the models flag",
+    "(dark-mode contrast, Gmail clipping, extra lines in classic Outlook).",
+    "",
+    `**${rows.length} client previews · ${failed.length} issues**`,
+    "",
+    "| Client | Width | Status | Issues | What the client removed or changed |",
+    "| :--- | ---: | :--- | ---: | :--- |",
+    ...rows.map(
+      ({ label, f }) =>
+        `| ${label} | ${f.width}px | ${statusOf(f)} | ${f.diagnostics.length} | ${
+          f.removed.map((r) => `${r.what} ×${r.count}`).join("; ") || "nothing"
+        } |`
+    ),
+    "",
+    ...(failed.length
+      ? ["## Issues", "", ...failed.flatMap(({ label, f }) => f.diagnostics.map((d) => `- **${label}**: \`${d.code}\` ${d.message}`))]
+      : []),
+  ].join("\n");
+  await writeFile(join(previewsDir, "REPORT.md"), md + "\n");
+  console.log("wrote out/email-clients/REPORT.md");
+
+  // ——— Grid image ———
+  const { readFile } = await import("node:fs/promises");
+  const tiles = await Promise.all(
+    rows.map(async (r) => ({
+      ...r,
+      b64: (await readFile(r.shot)).toString("base64"),
+    }))
+  );
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 1680px; background: #0D1117; color: #F4F2EA; font-family: Inter, -apple-system, sans-serif; padding: 40px; }
+    h1 { font-size: 30px; font-weight: 900; color: #fff; }
+    .sub { font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #94A3B8; margin: 8px 0 28px; }
+    .sub b { color: #34D399; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .tile { background: #161B26; border: 1px solid #334155; padding: 8px; }
+    .img { height: 360px; overflow: hidden; background: #fff; }
+    .img img { width: 100%; display: block; }
+    .cap { font-family: ui-monospace, Menlo, monospace; font-size: 11px; margin-top: 8px; line-height: 1.4; }
+    .ok { color: #34D399; } .bad { color: #FF4400; }
+  </style></head><body>
+    <h1>Gate-change email in ${rows.length} email-client previews</h1>
+    <div class="sub">@hyper-elements/email-clients · renderInEmailClients() · light + dark · <b>${failed.length} issues flagged</b></div>
+    <div class="grid">${tiles
+      .map(
+        (t) => `<div class="tile"><div class="img"><img src="data:image/png;base64,${t.b64}"></div>
+        <div class="cap">${t.label}<br><span class="${t.f.diagnostics.length ? "bad" : "ok"}">${
+          t.f.diagnostics.length ? `✗ ${t.f.diagnostics.length} issue(s)` : "✓ no issues"
+        }</span> · ${t.f.width}px</div></div>`
+      )
+      .join("")}</div></body></html>`;
+  const gridPage = await context.newPage();
+  await gridPage.setViewportSize({ width: 1680, height: 900 });
+  await gridPage.setContent(html, { waitUntil: "load" });
+  await gridPage.screenshot({ path: join(shotsDir, "email-clients-grid.png"), fullPage: true });
+  console.log("wrote docs/screenshots/email-clients-grid.png");
+
+  await browser.close();
+  console.log(`\n=== EMAIL QA: ${rows.length} previews, ${failed.length} issues ===`);
+  if (failed.length) process.exitCode = 1;
+}
+
+await main();
