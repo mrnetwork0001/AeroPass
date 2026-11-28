@@ -359,9 +359,7 @@ export default function FlightTelemetryPage() {
                   }}
                 >
                   {wp.code}{" "}
-                  {wp.lat >= 66.5 ? (
-                    <Span style={{ color: COLORS.cobalt, fontSize: 10 }}>[POLAR]</Span>
-                  ) : null}
+                  {wp.tag ? <Span style={{ color: COLORS.cobalt, fontSize: 10 }}>[{wp.tag}]</Span> : null}
                 </TableCell>
                 <TableCell
                   style={{
