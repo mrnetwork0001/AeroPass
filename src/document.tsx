@@ -15,7 +15,7 @@ import {
   Text,
 } from "@hyper-elements/react";
 import { aeropassTheme, COLORS, FONTS } from "./theme";
-import { FLIGHT_DOSSIER } from "./data";
+import { FLIGHT_DOSSIER, signed } from "./data";
 import {
   AztecBarcodeSvg,
   PolarGeodesicSvgMap,
@@ -271,7 +271,7 @@ export default function BoardingDossierDocument() {
                     border: { top: { width: 1, style: "solid", color: COLORS.borderSoft } },
                   }}
                 >
-                  {wp.groundSpeedKt} kt (+{wp.windComponentKt})
+                  {wp.groundSpeedKt} kt ({signed(wp.windComponentKt)})
                 </TableCell>
                 <TableCell
                   style={{
