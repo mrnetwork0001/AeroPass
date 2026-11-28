@@ -223,10 +223,10 @@ export default function BoardingRouteCanvas() {
                 {d.passenger.cabinClass}
               </Text>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.inkSecondary }}>
-                SEQ {d.sequenceNumber} · 2 PCS ({d.baggageSummary.totalBaggageKg} KG)
+                SEQ {d.sequenceNumber} · {d.baggageSummary.count} PC{d.baggageSummary.count === 1 ? "" : "S"} ({d.baggageSummary.totalBaggageKg} KG)
               </Text>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.emerald, fontWeight: 600 }}>
-                15% SAF · {d.telemetry.netCo2Kg} KG CO2
+                {d.telemetry.safBlendPct}% SAF · {d.telemetry.netCo2Kg} KG CO2
               </Text>
             </Column>
           </Row>
