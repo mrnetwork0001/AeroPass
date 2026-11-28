@@ -260,44 +260,107 @@ export function buildComputedFlightDossier(raw: Scenario) {
   };
 }
 
-/**
- * Generates a deterministic 21x21 Aztec-style 2D matrix with a central bullseye finder pattern
- * from the IATA Bar Coded Boarding Pass (BCBP) payload string.
- */
-function generateAztecMatrix(payload: string, size = 21): boolean[][] {
-  const c = Math.floor(size / 2);
-  const grid: boolean[][] = Array.from({ length: size }, () =>
-    Array.from({ length: size }, () => false)
-  );
+// ——— IATA BCBP (Bar Coded Boarding Pass) ———
 
-  // FNV-1a seeded stream from payload characters
-  let hash = 2166136261;
-  for (let i = 0; i < payload.length; i++) {
-    hash ^= payload.charCodeAt(i);
-    hash = Math.imul(hash, 16777619) >>> 0;
-  }
-
-  for (let r = 0; r < size; r++) {
-    for (let col = 0; col < size; col++) {
-      const chebyshev = Math.max(Math.abs(r - c), Math.abs(col - c));
-      // Aztec central bullseye finder rings (radius 0..4)
-      if (chebyshev <= 4) {
-        grid[r][col] = chebyshev % 2 === 0;
-        continue;
-      }
-      // Corner orientation markers at distance 5
-      if (chebyshev === 5 && (r === c - 5 || r === c + 5) && (col === c - 5 || col === c + 5)) {
-        grid[r][col] = r === c - 5 || col === c - 5;
-        continue;
-      }
-      // Data bit derived from payload + coordinates
-      const charCode = payload.charCodeAt((r * size + col) % payload.length);
-      const mix = ((hash ^ (r * 131 + col * 97 + charCode * 37)) >>> 0) % 11;
-      grid[r][col] = mix < 6;
-    }
-  }
-  return grid;
+/** Day of the year, 1-366, in UTC. */
+function julianDay(date: Date): number {
+  const start = Date.UTC(date.getUTCFullYear(), 0, 1);
+  return Math.floor((date.getTime() - start) / 86_400_000) + 1;
 }
 
-export const FLIGHT_DOSSIER = buildComputedFlightDossier();
-export type FlightDossier = typeof FLIGHT_DOSSIER;
+const hex2 = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
+
+/**
+ * Builds a single-leg IATA BCBP version 6 string: the 60-character mandatory block, then the
+ * conditional block (unique + repeated sections), with every length field computed from what follows.
+ */
+function buildBcbp(raw: Scenario, departure: Date): string {
+  const { passenger, pnr, origin, destination, airline, flight, ticketNumber, sequenceNumber } = raw;
+  const issuedIso = raw.issueDateUtc;
+  const flightDigits = flight.number.replace(/\D/g, "");
+  const seat = passenger.seat.padStart(4, "0"); // "04A" -> "004A"
+  const issued = new Date(issuedIso);
+
+  // Unique conditional section (24 chars)
+  const firstBagTag = baggageLicensePlate(raw.baggage[0].tagNumber);
+  const unique =
+    "0" + // passenger description: adult
+    "W" + // source of check-in: web
+    "W" + // source of boarding pass issuance: web
+    String(issued.getUTCFullYear()).slice(-1) + String(julianDay(issued)).padStart(3, "0") +
+    "B" + // document type: boarding pass
+    airline.code.padEnd(3, " ") +
+    firstBagTag + String(raw.baggage.length - 1).padStart(3, "0");
+
+  // Repeated conditional section, one per leg (42 chars)
+  const repeated =
+    airline.numericCode +
+    ticketNumber.split("-")[1].padEnd(10, " ") +
+    "0" + // selectee indicator
+    "0" + // international document verification: not required
+    airline.code.padEnd(3, " ") + // marketing carrier
+    airline.code.padEnd(3, " ") + // frequent flyer airline
+    passenger.frequentFlyerNumber.replace(/^\S+\s/, "").replace(/\s/g, "").padEnd(16, " ") +
+    " " + // ID/AD indicator
+    `${raw.baggage.length}PC` + // free baggage allowance
+    "Y"; // fast track
+
+  const conditional = ">6" + hex2(unique.length) + unique + hex2(repeated.length) + repeated;
+
+  const mandatory =
+    "M1" +
+    passenger.bcbpName.padEnd(20, " ").slice(0, 20) +
+    "E" +
+    pnr.padEnd(7, " ") +
+    origin.iata +
+    destination.iata +
+    airline.code.padEnd(3, " ") +
+    flightDigits.padStart(4, "0").padEnd(5, " ") +
+    String(julianDay(departure)).padStart(3, "0") +
+    passenger.bookingClass +
+    seat +
+    sequenceNumber.padStart(4, "0").padEnd(5, " ") +
+    "1" + // passenger status: checked in
+    hex2(conditional.length);
+
+  if (mandatory.length !== 60) throw new Error(`BCBP mandatory block is ${mandatory.length} chars, not 60`);
+  return mandatory + conditional;
+}
+
+/** "0478-XH-849201" -> the 10-digit license plate "0478849201". */
+function baggageLicensePlate(tag: string): string {
+  return tag.replace(/\D/g, "").padStart(10, "0").slice(0, 10);
+}
+
+/**
+ * Encodes a payload as a real, scannable Aztec symbol (the symbology IATA BCBP uses on mobile
+ * boarding passes) with bwip-js, and returns its modules as rows of booleans for <Svg> <Rect>s.
+ */
+function encodeAztec(payload: string): boolean[][] {
+  const [sym] = bwipjs.raw({ bcid: "azteccode", text: payload } as any) as any[];
+  const n = sym.pixx as number;
+  const rows = sym.pixy as number;
+  const pixs = sym.pixs as number[];
+  return Array.from({ length: rows }, (_, r) =>
+    Array.from({ length: n }, (_, c) => pixs[r * n + c] === 1)
+  );
+}
+
+// ——— Active scenario ———
+// Every output reads FLIGHT_DOSSIER when it renders. It is a live ESM binding, so
+// selectScenario() switches all of them at once (render.tsx and check.tsx loop over scenarios).
+
+export type FlightDossier = ReturnType<typeof buildComputedFlightDossier> & { scenarioId: ScenarioId };
+
+function build(id: ScenarioId): FlightDossier {
+  return { ...buildComputedFlightDossier(SCENARIOS[id]), scenarioId: id };
+}
+
+export let FLIGHT_DOSSIER: FlightDossier = build(DEFAULT_SCENARIO_ID);
+
+export function selectScenario(id: ScenarioId): FlightDossier {
+  FLIGHT_DOSSIER = build(id);
+  return FLIGHT_DOSSIER;
+}
+
+export { SCENARIOS, DEFAULT_SCENARIO_ID, type ScenarioId };
