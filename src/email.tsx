@@ -123,7 +123,7 @@ export default function GateChangeAlertEmail() {
                   textAlign: "center",
                 }}
               >
-                {d.telemetry.estimatedDurationLabel} (-{d.telemetry.tailwindSavingsMinutes}m)
+                {d.telemetry.estimatedDurationLabel} ({d.telemetry.windDeltaLabel} wind)
               </Text>
             </Column>
 
