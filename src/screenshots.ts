@@ -199,6 +199,67 @@ async function main() {
   });
   console.log("wrote docs/screenshots/hero-composite.png");
 
+  // 6. Scenario 2 (XH 22 ZRH -> JFK) and a side-by-side "same template, two flights" image
+  const s2 = join(outDir, "scenarios", "zrh-jfk");
+  const s2Shots = join(shotsDir, "zrh-jfk");
+  await mkdir(s2Shots, { recursive: true });
+  await copyFile(join(s2, "boarding-route-card.png"), join(s2Shots, "canvas-card.png"));
+  for (const [file, shot, width] of [
+    ["gate-change-email.html", "email-preview.png", 680],
+    ["flight-telemetry-page.html", "page-full.png", 1220],
+    ["boarding-dossier.html", "document-print.png", 900],
+  ] as const) {
+    const p = await context.newPage();
+    await p.setViewportSize({ width, height: 1000 });
+    await p.goto(`file://${join(s2, file)}`, { waitUntil: "networkidle" });
+    await p.screenshot({ path: join(s2Shots, shot), fullPage: true });
+    await p.close();
+    console.log(`wrote docs/screenshots/zrh-jfk/${shot}`);
+  }
+
+  const b64 = async (path: string) => (await readFile(path)).toString("base64");
+  const caption = (id: "zrh-hnd" | "zrh-jfk") => {
+    const f = selectScenario(id);
+    return {
+      title: `${f.flight.number} · ${f.origin.iata} → ${f.destination.iata}`,
+      sub: `${f.story.routeShort} · ${f.telemetry.windWord.toLowerCase()} ${f.telemetry.windDeltaLabel.replace("m", " min")}`,
+    };
+  };
+  const c1 = caption("zrh-hnd");
+  const c2 = caption("zrh-jfk");
+  selectScenario(DEFAULT_SCENARIO_ID);
+  const col = async (title: string, sub: string, dir: string) => `
+    <div class="col">
+      <div class="label">${title}<span>${sub}</span></div>
+      <div class="card"><img src="data:image/png;base64,${await b64(join(dir, "canvas-card.png"))}" /></div>
+      <div class="mail"><img src="data:image/png;base64,${await b64(join(dir, "email-preview.png"))}" /></div>
+    </div>`;
+  const compareHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 1600px; height: 1180px; background: #0D1117; color: #F4F2EA; font-family: Inter, -apple-system, sans-serif; padding: 36px 44px; overflow: hidden; }
+    h1 { font-size: 30px; font-weight: 900; color: #fff; }
+    .sub { font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #94A3B8; margin: 8px 0 22px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .col { display: flex; flex-direction: column; gap: 14px; }
+    .label { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; color: #FF4400; display: flex; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+    .label span { color: #94A3B8; font-weight: 400; }
+    .card img { width: 100%; display: block; border: 1px solid #334155; }
+    .mail { height: 560px; overflow: hidden; border: 1px solid #334155; background: #F4F2EA; }
+    .mail img { width: 100%; display: block; }
+  </style></head><body>
+    <h1>Same template, two flights: swap the record, every output follows</h1>
+    <div class="sub">src/scenarios/zrh-hnd.ts vs src/scenarios/zrh-jfk.ts · no output code changes · tailwind becomes headwind, map refits, barcode re-encodes</div>
+    <div class="grid">
+      ${await col(c1.title, c1.sub, shotsDir)}
+      ${await col(c2.title, c2.sub, s2Shots)}
+    </div>
+  </body></html>`;
+  const comparePage = await context.newPage();
+  await comparePage.setViewportSize({ width: 1600, height: 1180 });
+  await comparePage.setContent(compareHtml, { waitUntil: "load" });
+  await comparePage.screenshot({ path: join(shotsDir, "scenarios-compare.png") });
+  console.log("wrote docs/screenshots/scenarios-compare.png");
+
   await browser.close();
 }
 
