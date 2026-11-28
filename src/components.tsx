@@ -223,7 +223,7 @@ export function AirlineMasthead({
 }
 
 /**
- * High-contrast Gate Reassignment Banner (E42 to E18) used across formats.
+ * High-contrast gate reassignment banner (old gate struck through, new gate, boarding time).
  */
 export function GateChangeBanner() {
   const d = FLIGHT_DOSSIER;
@@ -237,7 +237,7 @@ export function GateChangeBanner() {
         gap: 6,
       }}
     >
-      <Row stackOnMobile={false} style={{ alignItems: "center", gap: 12 }}>
+      <Row style={{ alignItems: "center", gap: 12 }}>
         <Column style={{ flex: 3, gap: 2 }}>
           <Text
             style={{
