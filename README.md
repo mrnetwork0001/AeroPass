@@ -11,3 +11,25 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Ai
 ![AeroPass: one flight record to email, web page, A4 PDF and share card](docs/screenshots/hero-composite.png)
 
 ---
+
+## Four outputs and a template, nothing to install
+
+| Output | What it is | See it without installing |
+| --- | --- | --- |
+| **`<Email>`**, 600px | The passenger's gate-change email: an orange `E42 → E18` banner, a boarding coupon, lounge and transit advice, a flight log built from tables (no SVG, so classic Outlook draws it intact) and a baggage manifest. 46 KB of HTML, under the 102 KB at which Gmail clips a message. | [`out/gate-change-email.html`](out/gate-change-email.html) · [plain text](out/gate-change-email.txt) · [22 client previews](out/email-clients/) |
+| **`<Page>`**, 1140px | A live flight page: an `<Svg>` route map fitted to the flight, the boarding stub with its barcode, a 7-waypoint navigation log with the true airspeed, wind and groundspeed for each leg, and the e-ticket receipt. | [`out/flight-telemetry-page.html`](out/flight-telemetry-page.html) |
+| **`<Document>`**, A4, 2 pages | Page 1 is the boarding pass and route brief; page 2 is the itemized fare receipt (CHF 3,365.00) and the CO₂ and sustainable aviation fuel (SAF) statement. Rendered to PDF by `renderPdf()` with bundled fonts. | [`out/boarding-dossier.pdf`](out/boarding-dossier.pdf) |
+| **`<Canvas>`**, 1200×630 | A dark share card with the route map, the boarding coupon and the barcode, rendered to PNG and SVG by `renderImage()`. | [`out/boarding-route-card.png`](out/boarding-route-card.png) |
+| **`template()`** | **`helvetia.GateDispatch`**, the brand template an agent fills. It fixes the masthead, banner, footer and styles, and opens 7 typed fields and one slot that accepts only 5 components. *The agent can write the email. It can't change the brand or link anywhere else.* | [`out/brand-template-dispatch.html`](out/brand-template-dispatch.html) · [agent demo](out/agent-demo/REPORT.md) |
+
+### More to explore
+
+| Feature | What it is | Where |
+| --- | --- | --- |
+| **A second flight** | XH 22 Zurich → New York JFK. Westbound, it flies into the jet stream, so every output shows a headwind penalty where the Tokyo flight shows a tailwind saving. No output code changes. | [`src/scenarios/zrh-jfk.ts`](src/scenarios/zrh-jfk.ts) · [`out/scenarios/zrh-jfk/`](out/scenarios/zrh-jfk/) |
+| **A barcode that scans** | The boarding pass data string follows the IATA (International Air Transport Association) Bar Coded Boarding Pass (BCBP) standard, version 6. It is encoded as a real Aztec symbol, the symbology on mobile boarding passes. `npm run verify-barcodes` decodes 5 rendered images with a separate decoder. | `npm run verify-barcodes` |
+| **Email-client QA** | 22 previews: classic Outlook, Outlook.com, Outlook for Mac, Gmail (web, Android, iPhone), Apple Mail (Mac, iPhone), Yahoo and AOL, light and dark. A script opens each in Chrome and reads what that client changed. | [`out/email-clients/REPORT.md`](out/email-clients/REPORT.md) |
+| **Agent demo** | One accepted fill and four rejected ones, each with the exact error code. It doubles as a test. | [`out/agent-demo/REPORT.md`](out/agent-demo/REPORT.md) |
+| **Outlines for agents** | `outline()` writes the structure of the email and page as text, with every block's width, so an agent can check a layout without a browser. | [`out/gate-change-email.outline.txt`](out/gate-change-email.outline.txt) |
+
+![The gate-change email in 22 email-client previews](docs/screenshots/email-clients-grid.png)
