@@ -525,7 +525,7 @@ export function AztecBarcodeSvg({
 }
 
 /**
- * Email-safe (Zero-SVG) Segmented Polar Route Progress Table for Classic Outlook & Gmail.
+ * Email-safe (no SVG) route progress table, so classic Outlook and Gmail draw the flight log intact.
  */
 export function EmailPolarWaypointTable({ waypoints }: { waypoints: ComputedWaypoint[] }) {
   return (
@@ -555,7 +555,6 @@ export function EmailPolarWaypointTable({ waypoints }: { waypoints: ComputedWayp
         </TableCell>
       </TableRow>
       {waypoints.map((wp, idx) => {
-        const isArctic = wp.lat >= 66.5;
         return (
           <TableRow
             key={wp.code}
@@ -572,9 +571,7 @@ export function EmailPolarWaypointTable({ waypoints }: { waypoints: ComputedWayp
               }}
             >
               {wp.code}{" "}
-              {isArctic ? (
-                <Span style={{ color: COLORS.cobalt, fontSize: 10 }}>[ARCTIC]</Span>
-              ) : null}
+              {wp.tag ? <Span style={{ color: COLORS.cobalt, fontSize: 10 }}>[{wp.tag}]</Span> : null}
             </TableCell>
             <TableCell
               style={{
