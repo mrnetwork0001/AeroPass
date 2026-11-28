@@ -471,7 +471,8 @@ export function PolarGeodesicSvgMap({
 }
 
 /**
- * Deterministic 21x21 IATA BCBP 2D Aztec Barcode rendered purely with <Svg> <Rect> modules.
+ * The real, scannable IATA BCBP Aztec barcode, drawn with <Svg> <Rect> modules.
+ * Each run of dark modules in a row is one <Rect>, and a one-module quiet zone surrounds it.
  */
 export function AztecBarcodeSvg({
   size = 126,
@@ -481,26 +482,32 @@ export function AztecBarcodeSvg({
   dark?: boolean;
 }) {
   const matrix = FLIGHT_DOSSIER.barcodeMatrix;
-  const n = matrix.length; // 21
-  const cell = size / n;
+  const n = matrix.length;
+  const quiet = 1;
+  const cell = size / (n + quiet * 2);
   const fg = dark ? COLORS.white : COLORS.ink;
   const bg = dark ? COLORS.ink : COLORS.white;
 
   const rects: React.ReactNode[] = [];
   for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      if (matrix[r][c]) {
-        rects.push(
-          <Rect
-            key={`${r}-${c}`}
-            x={c * cell}
-            y={r * cell}
-            width={cell}
-            height={cell}
-            style={{ fill: fg }}
-          />
-        );
+    let c = 0;
+    while (c < n) {
+      if (!matrix[r][c]) {
+        c++;
+        continue;
       }
+      const start = c;
+      while (c < n && matrix[r][c]) c++;
+      rects.push(
+        <Rect
+          key={`${r}-${start}`}
+          x={(start + quiet) * cell}
+          y={(r + quiet) * cell}
+          width={(c - start) * cell}
+          height={cell}
+          style={{ fill: fg }}
+        />
+      );
     }
   }
 
@@ -509,7 +516,7 @@ export function AztecBarcodeSvg({
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      title="IATA BCBP 2D Aztec Boarding Pass Matrix"
+      title="IATA BCBP boarding pass (Aztec barcode)"
     >
       <Rect x={0} y={0} width={size} height={size} style={{ fill: bg }} />
       {rects}
