@@ -160,8 +160,9 @@ export default function BoardingDossierDocument() {
                 </Column>
               </Row>
 
-              <Grid
-                columns={4}
+              {/* A Row, not a Grid: the passenger's name gets the widest column. */}
+              <Row
+                stackOnMobile={false}
                 style={{
                   gap: 8,
                   backgroundColor: "#F8F6EE",
@@ -169,11 +170,19 @@ export default function BoardingDossierDocument() {
                   border: { width: 1, style: "solid", color: COLORS.ink },
                 }}
               >
-                <TelemetryMetric label="PASSENGER" value="E. VANCE" subvalue={d.passenger.cabinClass} />
-                <TelemetryMetric label="NEW GATE" value={d.gateDispatch.assignedGate} subvalue={`Was ${d.gateDispatch.previousGate}`} highlight />
-                <TelemetryMetric label="SEAT" value={d.passenger.seat} subvalue="WINDOW THRONE" />
-                <TelemetryMetric label="GROUP" value={d.passenger.boardingGroup} subvalue={`Close ${d.gateDispatch.gateClosesLocal}`} />
-              </Grid>
+                <Column style={{ flex: 1.7 }}>
+                  <TelemetryMetric compact label="PASSENGER" value={d.passengerShortName} subvalue={d.passenger.cabinClass} />
+                </Column>
+                <Column style={{ flex: 1 }}>
+                  <TelemetryMetric compact label="NEW GATE" value={d.gateDispatch.assignedGate} subvalue={`Was ${d.gateDispatch.previousGate}`} highlight />
+                </Column>
+                <Column style={{ flex: 1.2 }}>
+                  <TelemetryMetric compact label="SEAT" value={d.passenger.seat} subvalue={d.passenger.seatLabel} />
+                </Column>
+                <Column style={{ flex: 1.2 }}>
+                  <TelemetryMetric compact label="GROUP" value={d.passenger.boardingGroup} subvalue={`Close ${d.gateDispatch.gateClosesLocal}`} />
+                </Column>
+              </Row>
             </Column>
 
             {/* Right Perforated Barcode Box */}
