@@ -35,7 +35,7 @@ export default function FlightTelemetryPage() {
       width={1140}
       lang="en"
       title={`AeroPass Flight Telemetry & Boarding Center · ${d.flight.number} (${d.origin.iata} → ${d.destination.iata})`}
-      description={`Live polar flight plan, gate reassignment dispatch (${d.gateDispatch.previousGate} -> ${d.gateDispatch.assignedGate}), ULD baggage manifest, and IATA boarding dossier for PNR ${d.pnr}.`}
+      description={`Live ${d.story.routeName.toLowerCase()} flight plan, gate reassignment dispatch (${d.gateDispatch.previousGate} -> ${d.gateDispatch.assignedGate}), ULD baggage manifest, and IATA boarding dossier for PNR ${d.pnr}.`}
       style={{
         backgroundColor: COLORS.paper,
         gap: 24,
@@ -51,7 +51,7 @@ export default function FlightTelemetryPage() {
         {/* 2. Gate Reassignment Banner */}
         <GateChangeBanner />
 
-        {/* 3. Hero Boarding & Polar Route Split */}
+        {/* 3. Hero Boarding & Route Split */}
         <Row style={{ gap: 20, alignItems: "stretch" }}>
           {/* Left: Route & Passenger Card */}
           <Column
@@ -65,7 +65,7 @@ export default function FlightTelemetryPage() {
           >
             <SectionHeader
               num="01"
-              title="GREAT-CIRCLE POLAR ROUTE & CABIN TELEMETRY"
+              title={`GREAT-CIRCLE ${d.story.routeShort} ROUTE & CABIN TELEMETRY`}
               rightTag={`GREAT CIRCLE ${d.telemetry.directGreatCircleKm} KM · ROUTE ${d.telemetry.totalRouteKm} KM`}
               accentColor={COLORS.orange}
             />
