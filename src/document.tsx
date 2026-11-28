@@ -77,7 +77,7 @@ export default function BoardingDossierDocument() {
         </Row>
       </PageFooter>
 
-      {/* ——— PAGE 1: SWISS BOARDING PASS DOSSIER & POLAR ROUTE BRIEF ——— */}
+      {/* ——— PAGE 1: BOARDING PASS DOSSIER & ROUTE BRIEF ——— */}
       <Document.Page style={{ gap: 14 }}>
         {/* Gate Reassignment Strip */}
         <Column
@@ -198,7 +198,7 @@ export default function BoardingDossierDocument() {
           </Row>
         </Column>
 
-        {/* Polar Vector Trajectory Map */}
+        {/* Route Map */}
         <Column
           style={{
             backgroundColor: COLORS.surface,
@@ -289,7 +289,7 @@ export default function BoardingDossierDocument() {
         </Column>
       </Document.Page>
 
-      {/* ——— PAGE 2: OFFICIAL IATA E-TICKET TAX RECEIPT & SAF CARBON ATTESTATION ——— */}
+      {/* ——— PAGE 2: IATA E-TICKET TAX RECEIPT & SAF CARBON STATEMENT ——— */}
       <Document.Page style={{ gap: 16 }}>
         <Column
           style={{
