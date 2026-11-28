@@ -318,9 +318,10 @@ export function GateChangeBanner() {
 }
 
 /**
- * Pure Vector Polar Great-Circle Route Map (<Svg>) for Page, Document, and Canvas.
- * Plots ZRH to HEL to BAREN to NOVYA to TIKSI to COMET to HND with coordinate graticules,
- * landmass dot matrix, direct chord vs polar geodesic arc, and altitude markers.
+ * Vector great-circle route map (<Svg>) for Page, Document and Canvas.
+ * The frame fits the scenario's waypoints, so the same component draws the polar route to Tokyo
+ * and the North Atlantic track to New York: graticules every 10°, the scenario's coastline dots,
+ * the flat chord between the endpoints, the flown route, and the highest-latitude fix in cobalt.
  */
 export function PolarGeodesicSvgMap({
   width = 860,
@@ -331,6 +332,7 @@ export function PolarGeodesicSvgMap({
   height?: number;
   dark?: boolean;
 }) {
+  const d = FLIGHT_DOSSIER;
   const bg = dark ? "#0D1117" : "#F8F6EE";
   const gridColor = dark ? "#1E293B" : "#DFDBD0";
   const landDotColor = dark ? "#334155" : "#C6C0B0";
@@ -339,30 +341,36 @@ export function PolarGeodesicSvgMap({
   const nodeFill = dark ? "#0D1117" : "#FFFFFF";
   const ink = dark ? "#FFFFFF" : COLORS.ink;
 
-  // Map projection helper: lon [0..155] to x [48..812], lat [30..80] to y [215..30]
-  const project = (lat: number, lon: number) => {
-    const x = Math.round(48 + ((lon - 0) / 150) * 764);
-    const y = Math.round(218 - ((lat - 28) / 54) * 184);
-    return { x, y };
-  };
+  // Fit the frame to the route: a little padding in longitude, more in latitude.
+  const lats = d.waypoints.map((w) => w.lat);
+  const lons = d.waypoints.map((w) => w.lon);
+  const lonSpan = Math.max(...lons) - Math.min(...lons);
+  const latSpan = Math.max(...lats) - Math.min(...lats);
+  const lonMin = Math.min(...lons) - lonSpan * 0.06;
+  const lonMax = Math.max(...lons) + lonSpan * 0.06;
+  const latMin = Math.min(...lats) - Math.max(latSpan * 0.15, 3);
+  const latMax = Math.max(...lats) + Math.max(latSpan * 0.15, 3);
 
-  const wps = FLIGHT_DOSSIER.computedWaypoints;
-  const pts = wps.map((w) => ({ ...w, ...project(w.lat, w.lon) }));
+  // Drawing area inside the 860x250 viewBox
+  const X0 = 48, X1 = 812, Y0 = 34, Y1 = 218, BASE = 225;
+  const project = (lat: number, lon: number) => ({
+    x: Math.round(X0 + ((lon - lonMin) / (lonMax - lonMin)) * (X1 - X0)),
+    y: Math.round(Y1 - ((lat - latMin) / (latMax - latMin)) * (Y1 - Y0)),
+  });
+  const inFrame = (lat: number, lon: number) =>
+    lat >= latMin && lat <= latMax && lon >= lonMin && lon <= lonMax;
 
-  // Build SVG path through projected polar waypoints
-  const pathD = pts
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
-    .join(" ");
+  const pts = d.computedWaypoints.map((w) => ({ ...w, ...project(w.lat, w.lon) }));
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
 
-  // Background Eurasia/Arctic landmass dot-matrix coordinates (lat, lon pairs)
-  const landmassCoords: Array<[number, number]> = [
-    [48, 5], [50, 10], [52, 15], [54, 20], [58, 12], [62, 15], [65, 20], [68, 18],
-    [55, 30], [58, 38], [62, 35], [66, 38], [69, 34], [52, 45], [56, 52], [60, 55],
-    [64, 58], [68, 55], [72, 55], [75, 62], [55, 68], [60, 72], [65, 75], [70, 78],
-    [73, 82], [58, 86], [63, 92], [68, 96], [72, 102], [75, 106], [54, 105], [60, 112],
-    [65, 118], [70, 122], [62, 128], [67, 134], [71, 136], [58, 138], [52, 140],
-    [44, 142], [39, 140], [36, 138], [34, 135],
-  ];
+  const parallels: number[] = [];
+  for (let lat = Math.ceil(latMin / 10) * 10; lat <= latMax; lat += 10) parallels.push(lat);
+  const meridians: number[] = [];
+  const lonStep = lonSpan > 100 ? 20 : 10;
+  for (let lon = Math.ceil(lonMin / lonStep) * lonStep; lon <= lonMax; lon += lonStep) meridians.push(lon);
+  const ref = d.story.referenceParallel && inFrame(d.story.referenceParallel.lat, lonMin)
+    ? d.story.referenceParallel
+    : undefined;
 
   const first = pts[0];
   const last = pts[pts.length - 1];
