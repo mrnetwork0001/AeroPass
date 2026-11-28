@@ -526,7 +526,7 @@ export default function FlightTelemetryPage() {
           >
             <SectionHeader
               num="04"
-              title="IATA E-TICKET RECEIPT & ICAO SAF CARBON AUDIT"
+              title="IATA E-TICKET RECEIPT & SAF CARBON LEDGER"
               rightTag={`TOTAL ${d.financials.currency} ${d.financials.totalChf.toFixed(2)}`}
               accentColor={COLORS.ink}
             />
@@ -602,8 +602,8 @@ export default function FlightTelemetryPage() {
             </Table>
 
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.emerald }}>
-              ICAO CARBON LEDGER: Gross {d.telemetry.grossCo2Kg} kg CO₂ − {d.telemetry.safReductionKg} kg (15% SAF
-              Blend) = Net {d.telemetry.netCo2Kg} kg CO₂ allocated.
+              CARBON LEDGER: Gross {d.telemetry.grossCo2Kg} kg CO₂ − {d.telemetry.safReductionKg} kg ({d.telemetry.safBlendPct}% SAF
+              blend × {d.telemetry.safLifecycleReductionPct}% lifecycle cut) = Net {d.telemetry.netCo2Kg} kg CO₂ allocated.
             </Text>
           </Column>
         </Row>
