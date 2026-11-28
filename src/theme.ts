@@ -31,7 +31,8 @@ export const aeropassTheme = defineTheme({
     background: COLORS.paper,
     foreground: COLORS.ink,
     primary: COLORS.orange,
-    primaryForeground: COLORS.white,
+    // Ink on safety orange (5.4:1), as on airside signage; white on #FF4400 is only 3.45:1.
+    primaryForeground: COLORS.ink,
     muted: COLORS.muted,
     border: COLORS.border,
     surface: COLORS.surface,
