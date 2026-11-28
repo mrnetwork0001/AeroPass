@@ -196,7 +196,7 @@ export default function BoardingDossierDocument() {
                 gap: 6,
               }}
             >
-              <AztecBarcodeSvg size={98} dark={false} />
+              <AztecBarcodeSvg size={112} dark={false} />
               <Text style={{ fontFamily: FONTS.mono, fontSize: 9, fontWeight: 600, color: COLORS.ink }}>
                 PNR {d.pnr} · SEQ {d.sequenceNumber}
               </Text>
