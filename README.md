@@ -42,3 +42,63 @@ Without Hyper Elements there would be four codebases, no shared checks and no wa
 - **No Hyper Elements, no vector map or barcode in a PDF and PNG.** The route map and the Aztec barcode are drawn with Hyper Elements' `<Svg>`, `<Rect>`, `<Line>`, `<Path>`, `<Circle>` and `<Polygon>`, which `renderPdf()` and `renderImage()` turn into PDF vectors and pixels.
 - **No Hyper Elements, no guardrails for agents.** `template()`, `field.slot()` and `check()` from `@hyper-elements/react/template`, with `lint()` from `@hyper-elements/lint`, are what reject an off-brand element, a foreign link domain or vague link text ([`src/template.tsx`](src/template.tsx)).
 - **No Hyper Elements, no email-client testing.** `emailClients()` checks the email against the 11 clients most email is read in on every build (9 from measured models, 2 from caniemail's support tables), and `renderInEmailClients()` writes the 22 previews ([`src/render.tsx`](src/render.tsx)).
+
+## Architecture
+
+AeroPass has four layers:
+- **Data:** one file per flight in `src/scenarios/`.
+- **Computation:** [`src/data.ts`](src/data.ts) turns a flight record into a dossier: geodesy, timing, wind, CO₂, fares, the BCBP string and the Aztec matrix.
+- **Design:** the theme, the shared components, four roots and one brand template, all Hyper Elements.
+- **Build and checks:** scripts that render every flight, validate every output, preview the email in 22 clients, run the agent demo and decode the barcodes.
+
+There is no server, database or API key. The build runs offline on Node.js.
+
+### System overview
+
+```mermaid
+flowchart LR
+  subgraph Data["src/scenarios"]
+    direction TB
+    HND["zrh-hnd.ts<br/>XH 160 to Tokyo"]
+    JFK["zrh-jfk.ts<br/>XH 22 to New York"]
+  end
+
+  subgraph Engine["src/data.ts"]
+    direction TB
+    GEO["Haversine distance<br/>and bearing"]
+    TIME["Waypoint timing<br/>and wind effect"]
+    BCBP["IATA BCBP string<br/>Aztec via bwip-js"]
+  end
+
+  subgraph Design["Hyper Elements design"]
+    direction TB
+    THEME["theme.ts<br/>defineTheme"]
+    COMP["components.tsx<br/>map, barcode, banner"]
+    ROOTS["Email, Page,<br/>Document, Canvas"]
+    TPL["template.tsx<br/>helvetia.GateDispatch"]
+  end
+
+  subgraph Build["Build and checks"]
+    direction TB
+    RENDER["render.tsx<br/>render, renderPdf,<br/>renderImage"]
+    CHECK["check.tsx<br/>validate and check"]
+    QA["email-qa.ts<br/>22 previews in Chrome"]
+    AGENT["agent-demo.tsx"]
+    VERIFY["verify-barcodes.ts<br/>ZXing decode"]
+  end
+
+  OUT[("out/<br/>HTML, text, PDF,<br/>PNG, SVG, reports")]
+
+  HND & JFK -- "selectScenario" --> Engine
+  Engine -- "FLIGHT_DOSSIER" --> COMP
+  THEME --> COMP --> ROOTS
+  THEME --> TPL
+  ROOTS --> RENDER & CHECK
+  TPL --> CHECK & AGENT
+  RENDER --> OUT
+  OUT --> QA & VERIFY
+```
+
+**One computed record per flight.** Every output reads `FLIGHT_DOSSIER` from `src/data.ts` when it renders. It is a live ES module binding, so `selectScenario(id)` switches every output at once, and `render.tsx` and `check.tsx` loop over both flights in one process. The first flight renders into `out/`, the second into `out/scenarios/zrh-jfk/`.
+
+**What the outputs never do.** No output computes a number or holds a story string of its own. Words that differ between routes (the route name, transit directions, the arrival note, the map's coastline) live in each scenario's `story` block. Words that depend on a result (TAILWIND SAVING or HEADWIND PENALTY, "(+1)" for a next-day arrival, N/S/E/W on coordinates) are computed.
