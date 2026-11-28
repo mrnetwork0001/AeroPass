@@ -427,12 +427,12 @@ export default function GateChangeAlertEmail() {
           </Text>
           <Divider />
           <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: "#CBD5E1" }}>
-            Helvetia Airlines AG · Operations Control Zurich Airport (LSZH). Need assistance?{" "}
+            Helvetia Airlines AG · Operations Control {d.origin.name} ({d.origin.icao}). Need assistance?{" "}
             <Link
               href="https://aeropass.helvetia.example/concierge"
               style={{ color: COLORS.orange, fontWeight: 700 }}
             >
-              Contact Hon Circle Concierge
+              Contact Summit Concierge
             </Link>{" "}
             or{" "}
             <Link
