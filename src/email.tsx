@@ -5,6 +5,7 @@ import {
   Divider,
   Email,
   Heading,
+  LineBreak,
   Link,
   Row,
   Section,
@@ -195,7 +196,7 @@ export default function GateChangeAlertEmail() {
             <TableRow style={{ backgroundColor: COLORS.surface }}>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700 }}>
                 {d.passenger.fullName}
-                {"\n"}
+                <LineBreak />
                 <Span style={{ fontSize: 10, color: COLORS.cobalt }}>{d.passenger.tierStatus}</Span>
               </TableCell>
               <TableCell
@@ -207,7 +208,8 @@ export default function GateChangeAlertEmail() {
                   backgroundColor: COLORS.orangeSoft,
                 }}
               >
-                {d.gateDispatch.assignedGate}{" "}
+                {d.gateDispatch.assignedGate}
+                <LineBreak />
                 <Span
                   style={{
                     fontFamily: FONTS.mono,
@@ -221,12 +223,12 @@ export default function GateChangeAlertEmail() {
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700 }}>
                 {d.gateDispatch.boardingOpensLocal}
-                {"\n"}
+                <LineBreak />
                 <Span style={{ fontSize: 10, color: COLORS.orange }}>{d.passenger.boardingGroup}</Span>
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 700 }}>
                 {d.passenger.seat}
-                {"\n"}
+                <LineBreak />
                 <Span style={{ fontSize: 10, color: COLORS.inkSecondary }}>{d.passenger.cabinClass}</Span>
               </TableCell>
             </TableRow>
