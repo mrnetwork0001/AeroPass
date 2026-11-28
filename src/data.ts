@@ -30,21 +30,6 @@ export interface ComputedWaypoint extends WaypointInput {
   crossingTimeUtc: string;
 }
 
-export interface FareLineItem {
-  code: string;
-  label: string;
-  category: "FARE" | "SURCHARGE" | "TAX" | "SAF_OFFSET";
-  amountChf: number;
-}
-
-export interface BaggageTag {
-  tagNumber: string;
-  weightKg: number;
-  priority: "HON / PRIORITY" | "CABIN";
-  status: string;
-  containerId: string;
-}
-
 // ——— Spherical Geodesic Math (Haversine + Forward Azimuth) ———
 
 const DEG_TO_RAD = Math.PI / 180;
