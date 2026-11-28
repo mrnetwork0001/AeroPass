@@ -299,9 +299,19 @@ export function GateChangeBanner() {
           color: COLORS.white,
         }}
       >
-        Reason: {d.gateDispatch.reason}. Automated Skymetro transit from Main Terminal takes{" "}
-        <Span style={{ fontWeight: 700 }}>{d.gateDispatch.skymetroTransitMinutes} min</Span> +{" "}
-        <Span style={{ fontWeight: 700 }}>{d.gateDispatch.walkMinutes} min walk ({d.gateDispatch.walkFromSkymetroMeters}m)</Span>.
+        Reason: {d.gateDispatch.reason}.{" "}
+        {d.story.transit.via ? (
+          <>
+            {d.story.transit.via} takes{" "}
+            <Span style={{ fontWeight: 700 }}>{d.story.transit.rideMinutes} min</Span> +{" "}
+          </>
+        ) : (
+          <>Gate {d.gateDispatch.assignedGate} is a </>
+        )}
+        <Span style={{ fontWeight: 700 }}>
+          {d.story.transit.walkMinutes} min walk ({d.story.transit.walkMeters}m)
+        </Span>
+        {d.story.transit.via ? "." : " from security."}
       </Text>
     </Column>
   );
