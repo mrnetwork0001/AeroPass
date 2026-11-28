@@ -277,7 +277,7 @@ export default function FlightTelemetryPage() {
           </Column>
         </Row>
 
-        {/* 4. Polar Geodesic Vector Map & Waypoint Navigation Log */}
+        {/* 4. Route Map & Waypoint Navigation Log */}
         <Column
           style={{
             backgroundColor: COLORS.surface,
@@ -288,8 +288,8 @@ export default function FlightTelemetryPage() {
         >
           <SectionHeader
             num="02"
-            title="POLAR CORRIDOR VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG"
-            rightTag={`INITIAL TRUE BEARING ${d.telemetry.initialAzimuthDeg}° · PEAK LAT 73.8°N (NOVYA)`}
+            title={`${d.story.routeName} VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG`}
+            rightTag={`INITIAL TRUE BEARING ${d.telemetry.initialAzimuthDeg}° · PEAK LAT ${d.telemetry.peakLatDeg}°N (${d.telemetry.peakLatCode})`}
             accentColor={COLORS.cobalt}
           />
 
@@ -297,12 +297,18 @@ export default function FlightTelemetryPage() {
 
           <Row stackOnMobile={false} style={{ justifyContent: "space-between" }}>
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.inkSecondary }}>
-              <Span style={{ color: COLORS.orange, fontWeight: 700 }}>■ SOLID ARC:</Span> Active Polar Corridor (
-              {d.telemetry.totalRouteKm} km via Novaya Zemlya & Yakutsk FIR)
+              <Span style={{ color: COLORS.orange, fontWeight: 700 }}>■ SOLID ARC:</Span> Flown route (
+              {d.telemetry.totalRouteKm.toLocaleString()} km via {d.story.routeVia})
             </Text>
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.muted }}>
-              <Span style={{ fontWeight: 700 }}>─ GREY CHORD:</Span> Flat Mercator Chord ·{" "}
-              <Span style={{ color: COLORS.cobalt, fontWeight: 700 }}>─ COBALT LINE:</Span> 66.5°N Arctic Circle
+              <Span style={{ fontWeight: 700 }}>─ GREY CHORD:</Span> Flat chart chord
+              {d.story.referenceParallel ? (
+                <>
+                  {" · "}
+                  <Span style={{ color: COLORS.cobalt, fontWeight: 700 }}>─ COBALT LINE:</Span>{" "}
+                  {d.story.referenceParallel.label}
+                </>
+              ) : null}
             </Text>
           </Row>
 
