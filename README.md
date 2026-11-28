@@ -236,3 +236,25 @@ M1VANCE/ELENA DR      EHK9X4M ZRHHNDXH 0160 324C004A0014 148>6180WW6322BXH 04788
 ```
 
 Reading it with the standard: `M1` one leg, the passenger's name in 20 characters, `E` for e-ticket, booking reference `HK9X4M`, `ZRH` to `HND` on `XH 0160`, day 324 of the year (20 November), class `C`, seat `004A`, check-in sequence 14, status 1, then `48` hexadecimal (72 characters) of conditional data: issued on day 322 of 2026, bag tag `0478849201`, ticket `2491084721`, two pieces of baggage allowance and fast track.
+
+## Safety
+
+AeroPass sends nothing and spends nothing, so its safety model is about what an agent can put in front of passengers, and about not overclaiming.
+
+- **An agent can't break the brand.** The masthead, banner, footer and styles are fixed in `render()`. The advisory slot accepts 5 components, and `check()` rejects anything else with `template/slot-element`.
+- **An agent can't redirect passengers.** Every link must be on `aeropass.helvetia.example` or `*.helvetia.example` (`rules.links.domains`); anything else fails with `template/link-domain`.
+- **Hard limits on fields.** The gate fields take at most 8 characters, the flight number 12, the preview line 140, and the preview is required.
+- **Accessibility is enforced, not hoped for.** The template requires `lang`, preview text and descriptive link text. Its lint check found that white text on safety orange `#FF4400` is only 3.45:1 contrast, so buttons now use ink text (5.4:1) and footer links use `#C23400` (4.9:1 on the paper background).
+- **The build is offline.** No API keys and no network calls; the fonts are bundled, and `verify-barcodes` loads its decoder from `node_modules`. Only `email-qa` (which loads the clients' fonts from jsDelivr) and `screenshots` need a browser.
+- **Checks that fail loudly.** `npm run check`, `npm run email-qa`, `npm run agent-demo` and `npm run verify-barcodes` each exit non-zero when something is wrong. See the test status under [Run it locally](#run-it-locally).
+
+## What's real and what's simulated
+
+| Real | Simulated or illustrative |
+| --- | --- |
+| Every output is rendered by Hyper Elements 0.5.2 and validated with 0 errors and 0 warnings | **The airline, people, bookings, tickets and fares are invented.** Helvetia Airlines and its codes `XH`, `HLV` and `478` are fictional |
+| The BCBP string's layout and length fields follow the IATA standard, version 6 | Winds and true airspeeds are made up for each leg, not a forecast |
+| The Aztec barcode is a real, decodable symbol (checked with ZXing, a separate decoder) | CO₂ uses illustrative factors (0.072 kg per seat-km × a cabin factor), not an ICAO (International Civil Aviation Organization) calculator |
+| Airport coordinates, time zones and flight information regions are real | Some waypoint names (BAREN, NOVYA, TIKSI, COMET, LIZRD, BALIX) are invented; the oceanic fixes such as `52N30W` follow the North Atlantic naming style |
+| Distances, bearings, crossing times, block times, totals and day offsets are computed | The 22 email previews are simulations by Hyper Elements' measured client models, not sends to real inboxes |
+| The agent demo runs the real `check()` on real values | The "agent" is a script that submits fixed values; no AI model is called |
