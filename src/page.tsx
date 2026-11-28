@@ -585,7 +585,7 @@ export default function FlightTelemetryPage() {
                   TOTAL
                 </TableCell>
                 <TableCell style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.white }}>
-                  PAID · CORPORATE AMEX **** 9014
+                  PAID · {d.story.payment}
                 </TableCell>
                 <TableCell
                   style={{
