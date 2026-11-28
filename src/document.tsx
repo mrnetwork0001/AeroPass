@@ -137,7 +137,7 @@ export default function BoardingDossierDocument() {
                     {d.telemetry.totalRouteKm} KM
                   </Text>
                   <Text style={{ fontFamily: FONTS.mono, fontSize: 10, fontWeight: 600, color: COLORS.orange }}>
-                    FL390 · M0.85
+                    FL{d.telemetry.cruiseFlightLevel} · {d.flight.cruiseMach.replace(" ", "")}
                   </Text>
                   <Text style={{ fontFamily: FONTS.mono, fontSize: 9, color: COLORS.emerald, fontWeight: 600 }}>
                     {d.telemetry.estimatedDurationLabel}
