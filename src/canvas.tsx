@@ -243,7 +243,10 @@ export default function BoardingRouteCanvas() {
       >
         <Column style={{ flex: 3 }}>
           <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: "#94A3B8" }}>
-            WAYPOINTS: ZRH TO HEL TO BAREN TO NOVYA (73.8°N) TO TIKSI TO COMET TO HND
+            WAYPOINTS:{" "}
+            {d.computedWaypoints
+              .map((w) => (w.code === d.telemetry.peakLatCode ? `${w.code} (${w.lat}°N)` : w.code))
+              .join(" TO ")}
           </Text>
         </Column>
         <Column style={{ flex: 2 }}>
