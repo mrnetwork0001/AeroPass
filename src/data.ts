@@ -1,39 +1,25 @@
 /**
  * AeroPass — Single Source of Truth & Geodesic Aviation Telemetry Engine
  *
- * One raw booking + flight operations record (PNR HK9X4M, Helvetia Air LX 160 ZRH -> HND)
- * drives all four Hyper Elements roots (Email, Page, Document PDF, Canvas PNG/SVG)
- * and the brand template.
+ * One raw booking + flight operations record (a scenario in src/scenarios/) drives all four
+ * Hyper Elements roots (Email, Page, Document PDF, Canvas PNG/SVG) and the brand template.
+ * Scenario 1 is XH 160 Zurich -> Tokyo Haneda over the Arctic; scenario 2 is XH 22 Zurich ->
+ * New York JFK across the North Atlantic, into a headwind.
  *
  * Nothing derived is hardcoded: great-circle distance (km / NM), forward azimuth bearing,
  * polar waypoint crossing times, jet-stream tailwind savings, ICAO carbon emissions,
- * IATA fare/tax totals, and the 21x21 IATA BCBP 2D matrix barcode are all computed here.
+ * IATA fare/tax totals, the IATA BCBP boarding-pass string and its scannable Aztec barcode
+ * are all computed here.
+ *
+ * Helvetia Airlines is fictional. Its codes, aircraft, people, tickets and bookings are
+ * invented for this demo and do not refer to any real airline or passenger.
  */
 
-export interface AirportCoord {
-  iata: string;
-  icao: string;
-  city: string;
-  country: string;
-  name: string;
-  terminal: string;
-  lat: number;
-  lon: number;
-  utcOffsetHours: number;
-  timezoneLabel: string;
-}
+import bwipjs from "bwip-js/node";
 
-export interface WaypointInput {
-  code: string;
-  name: string;
-  fir: string;
-  lat: number;
-  lon: number;
-  flightLevel: number;
-  trueAirspeedKt: number;
-  windComponentKt: number; // positive = tailwind
-  outsideTempC: number;
-}
+export * from "./scenarios/types";
+import type { Scenario, WaypointInput } from "./scenarios/types";
+import { SCENARIOS, DEFAULT_SCENARIO_ID, type ScenarioId } from "./scenarios";
 
 export interface ComputedWaypoint extends WaypointInput {
   segmentKm: number;
