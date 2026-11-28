@@ -310,7 +310,7 @@ export default function BoardingDossierDocument() {
         >
           <SectionHeader
             num="03"
-            title="OFFICIAL IATA E-TICKET PASSENGER RECEIPT & FARE CONSTRUCTION"
+            title="IATA E-TICKET PASSENGER RECEIPT & FARE CONSTRUCTION"
             rightTag={`ISSUED ${d.issueDateUtc}`}
             accentColor={COLORS.ink}
           />
