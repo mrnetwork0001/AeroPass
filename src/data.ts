@@ -172,10 +172,13 @@ export function buildComputedFlightDossier(raw: Scenario) {
   const schedArrUtcDate = new Date(depMs + flight.scheduledBlockMinutes * 60 * 1000);
   const estArrUtcDate = new Date(depMs + actualFlightMinutes * 60 * 1000);
 
-  // 4. ICAO Carbon Footprint & SAF 15% Reduction
-  // A350-900 baseline economy burn ~0.072 kg CO2 / pax-km; Business Studio factor 2.2x
-  const grossCo2Kg = Math.round(totalRouteKm * 0.072 * 2.2);
-  const safReductionKg = Math.round(grossCo2Kg * 0.15);
+  // 4. Carbon footprint & SAF reduction (illustrative factors, not an ICAO calculator result)
+  // Baseline economy burn ~0.072 kg CO2 / seat-km, times the cabin's factor (Business Studio 2.2x)
+  const grossCo2Kg = Math.round(totalRouteKm * 0.072 * raw.story.cabinCo2Factor);
+  // A 15% SAF blend; each tonne of SAF cuts lifecycle CO2 by ~80% vs fossil Jet A-1.
+  const SAF_BLEND = 0.15;
+  const SAF_LIFECYCLE_REDUCTION = 0.8;
+  const safReductionKg = Math.round(grossCo2Kg * SAF_BLEND * SAF_LIFECYCLE_REDUCTION);
   const netCo2Kg = grossCo2Kg - safReductionKg;
 
   // 5. Financial & Baggage Totals
