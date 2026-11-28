@@ -211,3 +211,28 @@ sequenceDiagram
 ```
 
 The previews for webmail on a Mac draw with the fonts installed on the Mac that opens them. Where Archivo, Inter or JetBrains Mono isn't installed, the preview reports the font missing and falls back to the email's own font stack, as a reader's Mac would. The report records this as a note, not a failure.
+
+### Add a flight
+
+```mermaid
+flowchart LR
+  subgraph Write["Write the record"]
+    direction LR
+    S1["Copy a file in<br/>src/scenarios"] --> S2["Set booking, gate<br/>and waypoints"] --> S3["Write the story<br/>block"]
+  end
+  subgraph Run["Run the checks"]
+    direction LR
+    R1["List it in<br/>scenarios/index.ts"] --> R2["npm run build"] --> R3["npm run check"]
+  end
+  Write --> Run
+```
+
+The type in [`src/scenarios/types.ts`](src/scenarios/types.ts) tells you every field a flight needs.
+
+**One real example, end to end.** Scanning the Aztec code in `out/boarding-route-card.png` returns this 132-character string, which `npm run verify-barcodes` also checks:
+
+```text
+M1VANCE/ELENA DR      EHK9X4M ZRHHNDXH 0160 324C004A0014 148>6180WW6322BXH 04788492010012A478249108472100XH XH 229048190412     2PCY
+```
+
+Reading it with the standard: `M1` one leg, the passenger's name in 20 characters, `E` for e-ticket, booking reference `HK9X4M`, `ZRH` to `HND` on `XH 0160`, day 324 of the year (20 November), class `C`, seat `004A`, check-in sequence 14, status 1, then `48` hexadecimal (72 characters) of conditional data: issued on day 322 of 2026, bag tag `0478849201`, ticket `2491084721`, two pieces of baggage allowance and fast track.
