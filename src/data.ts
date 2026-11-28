@@ -72,8 +72,31 @@ function formatLocalTime(utcDate: Date, offsetHours: number, label: string): str
   return `${hh}:${mm} ${label.split(" ")[0]}`;
 }
 
-export function buildComputedFlightDossier() {
-  const { origin, destination, waypoints, flight, fareItems, baggage } = RAW_BOOKING;
+/** "37.8" -> "NE": the 16-point compass direction of a bearing. */
+function compassPoint(deg: number): string {
+  const points = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+  return points[Math.round(deg / 22.5) % 16];
+}
+
+/** 47.4582, 8.5555 -> "47.46°N, 8.56°E"; 40.64, -73.78 -> "40.64°N, 73.78°W". */
+export function formatLatLon(lat: number, lon: number): string {
+  return `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`;
+}
+
+/** +12 -> "+12", -62 -> "−62" (a real minus sign). */
+export function signed(n: number): string {
+  return n >= 0 ? `+${n}` : `−${Math.abs(n)}`;
+}
+
+/** Calendar days between two instants as seen in two time zones: " (+1)", " (-1)" or "". */
+function dayOffsetLabel(from: Date, fromOffsetH: number, to: Date, toOffsetH: number): string {
+  const day = (d: Date, off: number) => Math.floor((d.getTime() + off * 3_600_000) / 86_400_000);
+  const diff = day(to, toOffsetH) - day(from, fromOffsetH);
+  return diff === 0 ? "" : ` (${diff > 0 ? "+" : ""}${diff})`;
+}
+
+export function buildComputedFlightDossier(raw: Scenario) {
+  const { origin, destination, waypoints, flight, fareItems, baggage } = raw;
 
   // 1. Direct Great-Circle distance & initial azimuth
   const directGreatCircleKm = haversineKm(origin.lat, origin.lon, destination.lat, destination.lon);
