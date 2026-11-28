@@ -261,13 +261,13 @@ export default function GateChangeAlertEmail() {
           {/* Primary Actions */}
           <Row style={{ gap: 12 }}>
             <Column>
-              <Button href="https://aeropass.helvetia.example/passes/HK9X4M/wallet">
+              <Button href={`https://aeropass.helvetia.example/passes/${d.pnr}/wallet`}>
                 Download Boarding Dossier
               </Button>
             </Column>
             <Column>
-              <Button variant="ink" href="https://aeropass.helvetia.example/map/zrh-dock-e">
-                View Dock E Terminal Map
+              <Button variant="ink" href={`https://aeropass.helvetia.example/map/${d.story.terminalMap.slug}`}>
+                {d.story.terminalMap.label}
               </Button>
             </Column>
           </Row>
