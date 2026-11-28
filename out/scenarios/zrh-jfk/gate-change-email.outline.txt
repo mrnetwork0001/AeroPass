@@ -1,0 +1,160 @@
+Email 600px: background #f4f2ea
+  Section 600px
+    Column 576px: background #0d1117
+      Row 528px: 2 side by side, stacked on phones
+        Column 352px
+          Text 352px "+ HELVETIA AIRLINES · XH 22"
+          Text 352px "SUMMIT ALLIANCE · NORTH ATLANTIC TRACK DISPATCH · AIRBUS A330-300 (HB-JXQ)"
+        Column 176px
+          Text 176px "OPS BULLETIN · GATE"
+          Text 176px "PNR: QT7R2C · SEQ 087"
+    Column 576px: background #ff4400
+      Row 528px: 2 side by side, stacked on phones
+        Column 369px
+          Text 369px "GATE CHANGED · BOARDING SOON"
+          Heading h2 369px "GATE REASSIGNED: A62 TO A54 (DOCK A · AIRSIDE CENTER)"
+        Column 147px: background #0d1117
+          Text 123px "BOARDING OPENS"
+          Text 123px "10:05 CET"
+      Text 528px "Reason: Aircraft swap to a larger A330-300 needs a widebody stand at Dock A. Ga…"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[01] BOARDING PASS & CABIN ASSIGNMENT"
+          Column 177px
+            Text 177px "TICKET 478-2491337805"
+      Row 532px: 3 side by side, background #f8f6ee
+        Column 189px
+          Text 189px "ORIGIN · LSZH"
+          Heading h1 189px "ZRH"
+          Text 189px "Zurich"
+          Text 189px "DEP 10:45 CET"
+        Column 120px
+          Text 120px "6320 KM"
+          Text 120px "───►"
+          Text 120px "9h 38m (+57m wind)"
+        Column 189px
+          Text 189px "DESTINATION · KJFK"
+          Heading h1 189px "JFK"
+          Text 189px "New York JFK"
+          Text 189px "ARR 14:23 EST"
+      Table 532px
+        TableRow 530px: background #0d1117
+          TableCell 133px "PASSENGER"
+          TableCell 133px "NEW GATE"
+          TableCell 132px "BOARDING"
+          TableCell 132px "SEAT / CABIN"
+        TableRow 530px: background #ffffff
+          TableCell 133px "MS. NADIA FERREIRA / SUMMIT GOLD · MEMBER"
+          TableCell 133px: background #fff0eb "A54 / WAS A62"
+          TableCell 132px "10:05 CET / GROUP 2"
+          TableCell 132px "22K / PREMIUM ECONOMY"
+      Column 532px: background #ebf2fc
+        Text 502px "LOUNGE & TRANSIT ADVISORY"
+        Text 502px "Your lounge (ALPINE SUMMIT LOUNGE · DOCK A (LEVEL 2)) is a 4-minute walk (300m)…"
+      Row 532px: 2 side by side, stacked on phones
+        Column 260px
+          Button: background #ff4400 "Download Boarding Dossier" → https://aeropass.helvetia.example/passes/QT7R2C/wallet
+        Column 260px
+          Button: background #0d1117 "View Dock A Terminal Map" → https://aeropass.helvetia.example/map/zrh-dock-a
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[02] COMPUTED NORTH ATLANTIC TRACK TELEMETRY"
+          Column 177px
+            Text 177px "AZIMUTH 295.9° WNW"
+      Row 532px: 3 side by side, stacked on phones
+        Column 170px: background #f8f6ee
+          Column 144px
+            Text 144px "NAT ROUTE DIST"
+            Text 144px "6,320 km"
+            Text 144px "3,413 NM (8 fixes)"
+        Column 169px: background #f8f6ee
+          Column 143px
+            Text 143px "JET-STREAM HEADWIND"
+            Text 143px "−47 kt"
+            Text 143px "Peak GS 442 kt at FL380"
+        Column 169px: background #f8f6ee
+          Column 143px
+            Text 143px "NET CO2 (15% SAF)"
+            Text 143px "601 kg"
+            Text 143px "-82 kg SAF credit"
+      Table 532px
+        TableRow 528px: background #0d1117
+          TableCell 106px "FIX / WAYPOINT"
+          TableCell 106px "SECTOR / FIR"
+          TableCell 106px "FLIGHT LVL"
+          TableCell 105px "GS (WIND)"
+          TableCell 105px "DIST / ETA"
+        TableRow 528px: background #ffffff
+          TableCell 106px "ZRH"
+          TableCell 106px "Zurich Kloten Departure"
+          TableCell 106px "FL180"
+          TableCell 105px "371 kt (−14)"
+          TableCell 105px "0 km · 09:59 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "LIZRD"
+          TableCell 106px "Cornwall Coast-Out"
+          TableCell 106px "FL340"
+          TableCell 105px "426 kt (−48)"
+          TableCell 105px "1045 km · 11:18 UTC"
+        TableRow 528px: background #ffffff
+          TableCell 106px "BALIX [OCEANIC]"
+          TableCell 106px "Shanwick Oceanic Entry"
+          TableCell 106px "FL360"
+          TableCell 105px "412 kt (−66)"
+          TableCell 105px "1748 km · 12:14 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "52N30W [OCEANIC]"
+          TableCell 106px "NAT Track C · 30°W"
+          TableCell 106px "FL360"
+          TableCell 105px "402 kt (−78)"
+          TableCell 105px "2790 km · 13:38 UTC"
+        TableRow 528px: background #ffffff
+          TableCell 106px "51N40W [OCEANIC]"
+          TableCell 106px "NAT Track C · 40°W"
+          TableCell 106px "FL380"
+          TableCell 105px "412 kt (−70)"
+          TableCell 105px "3490 km · 14:33 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "49N50W [OCEANIC]"
+          TableCell 106px "NAT Track C · 50°W"
+          TableCell 106px "FL380"
+          TableCell 105px "428 kt (−54)"
+          TableCell 105px "4238 km · 15:29 UTC"
+        TableRow 528px: background #ffffff
+          TableCell 106px "YHZ"
+          TableCell 106px "Halifax Landfall"
+          TableCell 106px "FL380"
+          TableCell 105px "442 kt (−38)"
+          TableCell 105px "5359 km · 16:52 UTC"
+        TableRow 528px: background #f8f6ee
+          TableCell 106px "JFK"
+          TableCell 106px "Kennedy ILS 31R Approach"
+          TableCell 106px "FL40"
+          TableCell 105px "228 kt (−12)"
+          TableCell 105px "6320 km · 19:08 UTC"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[03] CHECKED BAGGAGE & ULD CONTAINER MANIFEST"
+          Column 177px
+            Text 177px "1 PCS · 21.6 KG"
+      Table 532px
+        TableRow 530px: background #f8f6ee
+          TableCell 133px "IATA TAG"
+          TableCell 133px "WEIGHT"
+          TableCell 132px "HANDLING"
+          TableCell 132px "LIVE STATUS"
+        TableRow 530px
+          TableCell 133px "0478-XH-512230"
+          TableCell 133px "21.6 kg"
+          TableCell 132px "SUMMIT / PRIORITY"
+          TableCell 132px "LOADED · ULD AKE-57310XH (AFT HOLD)"
+    Column 576px: background #0d1117
+      Text 540px "IATA BCBP TELEMETRY PAYLOAD: M1FERREIRA/NADIA MS EQT7R2C ZRHJFKXH 0022 324W022K…"
+      Divider 540px
+      Text 540px "Helvetia Airlines AG · Operations Control Zurich Airport (Kloten) (LSZH). Need …"

@@ -1,0 +1,103 @@
++ HELVETIA AIRLINES · XH 22
+
+SUMMIT ALLIANCE · NORTH ATLANTIC TRACK DISPATCH · AIRBUS A330-300 (HB-JXQ)
+
+OPS BULLETIN · GATE
+
+PNR: QT7R2C · SEQ 087
+
+GATE CHANGED · BOARDING SOON
+
+GATE REASSIGNED: A62 TO A54 (DOCK A · AIRSIDE CENTER)
+
+BOARDING OPENS
+
+10:05 CET
+
+Reason: Aircraft swap to a larger A330-300 needs a widebody stand at Dock A. Gate A54 is a 6 min walk (450m) from security.
+
+[01] BOARDING PASS & CABIN ASSIGNMENT
+
+TICKET 478-2491337805
+
+ORIGIN · LSZH
+
+ZRH
+
+Zurich
+
+DEP 10:45 CET
+
+6320 KM
+
+───►
+
+9h 38m (+57m wind)
+
+DESTINATION · KJFK
+
+JFK
+
+New York JFK
+
+ARR 14:23 EST
+
+PASSENGER | NEW GATE | BOARDING | SEAT / CABIN
+MS. NADIA FERREIRA
+SUMMIT GOLD · MEMBER | A54
+WAS A62 | 10:05 CET
+GROUP 2 | 22K
+PREMIUM ECONOMY
+
+LOUNGE & TRANSIT ADVISORY
+
+Your lounge (ALPINE SUMMIT LOUNGE · DOCK A (LEVEL 2)) is a 4-minute walk (300m) from reassigned Gate A54. Priority boarding for GROUP 2 closes at 10:30 CET.
+
+Download Boarding Dossier (https://aeropass.helvetia.example/passes/QT7R2C/wallet)
+
+View Dock A Terminal Map (https://aeropass.helvetia.example/map/zrh-dock-a)
+
+[02] COMPUTED NORTH ATLANTIC TRACK TELEMETRY
+
+AZIMUTH 295.9° WNW
+
+NAT ROUTE DIST
+
+6,320 km
+
+3,413 NM (8 fixes)
+
+JET-STREAM HEADWIND
+
+−47 kt
+
+Peak GS 442 kt at FL380
+
+NET CO2 (15% SAF)
+
+601 kg
+
+-82 kg SAF credit
+
+FIX / WAYPOINT | SECTOR / FIR | FLIGHT LVL | GS (WIND) | DIST / ETA
+ZRH | Zurich Kloten Departure | FL180 | 371 kt (−14) | 0 km · 09:59 UTC
+LIZRD | Cornwall Coast-Out | FL340 | 426 kt (−48) | 1045 km · 11:18 UTC
+BALIX [OCEANIC] | Shanwick Oceanic Entry | FL360 | 412 kt (−66) | 1748 km · 12:14 UTC
+52N30W [OCEANIC] | NAT Track C · 30°W | FL360 | 402 kt (−78) | 2790 km · 13:38 UTC
+51N40W [OCEANIC] | NAT Track C · 40°W | FL380 | 412 kt (−70) | 3490 km · 14:33 UTC
+49N50W [OCEANIC] | NAT Track C · 50°W | FL380 | 428 kt (−54) | 4238 km · 15:29 UTC
+YHZ | Halifax Landfall | FL380 | 442 kt (−38) | 5359 km · 16:52 UTC
+JFK | Kennedy ILS 31R Approach | FL40 | 228 kt (−12) | 6320 km · 19:08 UTC
+
+[03] CHECKED BAGGAGE & ULD CONTAINER MANIFEST
+
+1 PCS · 21.6 KG
+
+IATA TAG | WEIGHT | HANDLING | LIVE STATUS
+0478-XH-512230 | 21.6 kg | SUMMIT / PRIORITY | LOADED · ULD AKE-57310XH (AFT HOLD)
+
+IATA BCBP TELEMETRY PAYLOAD: M1FERREIRA/NADIA MS EQT7R2C ZRHJFKXH 0022 324W022K0087 148>6180WW6323BXH 04785122300002A478249133780500XH XH 331820475561 1PCY
+
+---
+
+Helvetia Airlines AG · Operations Control Zurich Airport (Kloten) (LSZH). Need assistance? Contact Summit Concierge (https://aeropass.helvetia.example/concierge) or manage dispatch notifications (https://aeropass.helvetia.example/alerts/preferences).
