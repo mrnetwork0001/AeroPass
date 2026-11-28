@@ -99,7 +99,9 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
   report("validate page", validate(page).diagnostics);
   report("validate document", validate(doc).diagnostics);
   report("validate canvas", validate(canvas).diagnostics);
-  report("validate brand template (helvetia.GateDispatch)", validate(brandTemplateEl).diagnostics);
+  if (isDefault) {
+    report("validate brand template (helvetia.GateDispatch)", validate(brandTemplateEl).diagnostics);
+  }
 
   // ——— 2. Save text outlines for AI agent inspection ———
   await writeFile(join(outDir, "gate-change-email.outline.txt"), outline(email));
@@ -115,7 +117,7 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
   }
 
   // ——— 4. Render Brand Template → HTML ———
-  const tplOut = await step("render brand template", () => render(brandTemplateEl));
+  const tplOut = isDefault ? await step("render brand template", () => render(brandTemplateEl)) : null;
   if (tplOut) {
     report("render brand template", tplOut.diagnostics);
     await writeFile(join(outDir, "brand-template-dispatch.html"), tplOut.html);
