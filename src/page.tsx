@@ -117,7 +117,7 @@ export default function FlightTelemetryPage() {
                     color: COLORS.emerald,
                   }}
                 >
-                  {d.telemetry.estimatedDurationLabel} (-{d.telemetry.tailwindSavingsMinutes}m wind)
+                  {d.telemetry.estimatedDurationLabel} ({d.telemetry.windDeltaLabel} by {d.telemetry.windWord.toLowerCase()})
                 </Text>
               </Column>
 
@@ -189,9 +189,9 @@ export default function FlightTelemetryPage() {
                 subvalue={`Opens ${d.gateDispatch.boardingOpensLocal}`}
               />
               <TelemetryMetric
-                label="TAILWIND SAVING"
-                value={`-${d.telemetry.tailwindSavingsMinutes} MIN`}
-                subvalue={`+${d.telemetry.avgWindBoostKt} kt avg polar jet`}
+                label={d.telemetry.windWord === "TAILWIND" ? "TAILWIND SAVING" : "HEADWIND PENALTY"}
+                value={`${d.telemetry.windDeltaLabel.replace("m", "")} MIN`}
+                subvalue={`vs still air · ${d.telemetry.avgWindLabel} avg jet`}
               />
             </Grid>
           </Column>
