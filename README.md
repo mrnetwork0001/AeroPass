@@ -258,3 +258,39 @@ AeroPass sends nothing and spends nothing, so its safety model is about what an 
 | Airport coordinates, time zones and flight information regions are real | Some waypoint names (BAREN, NOVYA, TIKSI, COMET, LIZRD, BALIX) are invented; the oceanic fixes such as `52N30W` follow the North Atlantic naming style |
 | Distances, bearings, crossing times, block times, totals and day offsets are computed | The 22 email previews are simulations by Hyper Elements' measured client models, not sends to real inboxes |
 | The agent demo runs the real `check()` on real values | The "agent" is a script that submits fixed values; no AI model is called |
+
+## Tech stack
+
+TypeScript 5.9 on Node.js (tested on 26.5), React 18.3, `@hyper-elements/react` 0.5.2 (with its `/template`, `/pdf` and `/image` entry points), `@hyper-elements/email-clients` 0.5.3 with `@hyper-elements/email-client-models` 1.12.5, `@hyper-elements/lint` 0.1.11, `@react-pdf/renderer` 4.9, satori 0.33 and `@resvg/resvg-js` 2.6 (Hyper Elements' PDF and image peers), bwip-js 4.11 (Aztec encoding), zxing-wasm 3.1 (decoding, dev only), Playwright 1.65 with Google Chrome (QA and screenshots), tsx 4.23.
+
+## Run it locally
+
+Prerequisites: **Node.js 20 or newer**. Google Chrome only for `email-qa` and `screenshots`.
+
+There are no environment variables and no keys. The flights are chosen in code ([`src/scenarios/index.ts`](src/scenarios/index.ts)).
+
+```bash
+npm install
+npm run build             # render both flights into out/ and out/scenarios/zrh-jfk/
+npm run check             # validate every output of both flights and the template's check()
+npm run agent-demo        # 1 accepted fill, 4 rejected
+npm run verify-barcodes   # decode the barcode in 5 rendered images
+npm run email-qa          # open the 22 previews in Chrome (needs a network for the clients' fonts)
+npm run screenshots       # regenerate docs/screenshots/ (needs Chrome)
+```
+
+> **Test status, 2026-11-28 (UTC), Node.js 26.5.0:**
+> `npm run check`: `=== SUMMARY: 0 errors, 0 warnings ===`
+> `npm run agent-demo`: `=== AGENT DEMO: all guardrails held ===`
+> `npm run verify-barcodes`: `=== BARCODES: 5/5 decode to the expected BCBP string ===`
+> `npm run email-qa`: `=== EMAIL QA: 22 previews, 0 issues ===`
+> A fresh `npm ci` and `npm run build` reproduce the committed `out/` byte for byte.
+
+## Using it for real
+
+Nothing is deployed: the challenge doesn't require it, and the outputs are files. To use AeroPass for a real airline:
+
+1. **Replace the data.** Write a scenario per flight from your operations system, or generate the record at send time.
+2. **Send the email** produced by `render()` (`out/gate-change-email.html` and its `.txt`) through your email service. A preview file isn't an email.
+3. **Host the page** (`flight-telemetry-page.html`) as static HTML, and attach or link the PDF.
+4. **Hand the template to your agent.** Give it `GateDispatch.describe()` ([example output](out/agent-demo/template-description.json)) and render only what `check()` accepts. Change `rules.links.domains` to your own domains.
