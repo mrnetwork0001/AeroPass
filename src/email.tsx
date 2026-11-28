@@ -244,11 +244,14 @@ export default function GateChangeAlertEmail() {
             }}
           >
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: COLORS.cobalt }}>
-              STAR GOLD LOUNGE & TRANSIT ADVISORY
+              LOUNGE & TRANSIT ADVISORY
             </Text>
             <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: COLORS.ink }}>
               Your lounge (<Span style={{ fontWeight: 700 }}>{d.gateDispatch.loungeAccess}</Span>) is a{" "}
-              <Span style={{ fontWeight: 700 }}>2-minute walk (180m)</Span> from reassigned Gate{" "}
+              <Span style={{ fontWeight: 700 }}>
+                {d.story.loungeWalk.minutes}-minute walk ({d.story.loungeWalk.meters}m)
+              </Span>{" "}
+              from reassigned Gate{" "}
               <Span style={{ fontWeight: 700, color: COLORS.orange }}>{d.gateDispatch.assignedGate}</Span>. Priority
               boarding for {d.passenger.boardingGroup} closes at{" "}
               <Span style={{ fontWeight: 700 }}>{d.gateDispatch.gateClosesLocal}</Span>.
