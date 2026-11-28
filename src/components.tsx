@@ -428,33 +428,24 @@ export function PolarGeodesicSvgMap({
         style={{ fill: COLORS.orange, opacity: dark ? 0.14 : 0.1 }}
       />
 
-      {/* Active Polar Geodesic Route Path Segments */}
+      {/* Flown route segments */}
       {pts.slice(1).map((p, idx) => {
         const prev = pts[idx];
-        return (
-          <Line
-            key={`seg-${p.code}`}
-            x1={prev.x}
-            y1={prev.y}
-            x2={p.x}
-            y2={p.y}
-            style={{ stroke: arcColor, strokeWidth: 3.5 }}
-          />
-        );
+        return <Line key={`seg-${p.code}`} x1={prev.x} y1={prev.y} x2={p.x} y2={p.y} style={{ stroke: arcColor, strokeWidth: 3.5 }} />;
       })}
 
-      {/* Waypoint nodes and vertical drop-lines */}
+      {/* Waypoint nodes and drop-lines; the highest-latitude fix in cobalt */}
       {pts.map((p, idx) => {
         const isEndpoint = idx === 0 || idx === pts.length - 1;
-        const isPeakArctic = p.code === "NOVYA";
+        const isPeak = p.code === d.telemetry.peakLatCode;
         return (
           <React.Fragment key={p.code}>
             <Line
               x1={p.x}
               y1={p.y}
               x2={p.x}
-              y2={225}
-              style={{ stroke: isPeakArctic ? COLORS.cobalt : directLineColor, strokeWidth: 1, opacity: 0.5 }}
+              y2={BASE}
+              style={{ stroke: isPeak ? COLORS.cobalt : directLineColor, strokeWidth: 1, opacity: 0.5 }}
             />
             <Circle
               cx={p.x}
@@ -462,7 +453,7 @@ export function PolarGeodesicSvgMap({
               r={isEndpoint ? 7 : 5}
               style={{
                 fill: isEndpoint ? COLORS.orange : nodeFill,
-                stroke: isPeakArctic ? COLORS.cobalt : arcColor,
+                stroke: isPeak ? COLORS.cobalt : arcColor,
                 strokeWidth: 2.5,
               }}
             />
