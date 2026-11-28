@@ -218,7 +218,7 @@ export default function GateChangeAlertEmail() {
                     textDecoration: "line-through",
                   }}
                 >
-                  ({d.gateDispatch.previousGate})
+                  WAS {d.gateDispatch.previousGate}
                 </Span>
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700 }}>
