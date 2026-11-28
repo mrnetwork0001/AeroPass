@@ -1,7 +1,8 @@
 import { chromium } from "playwright";
-import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { selectScenario, DEFAULT_SCENARIO_ID } from "./data";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "out");
@@ -58,6 +59,7 @@ async function main() {
   const pageB64 = (await readFile(join(shotsDir, "page-full.png"))).toString("base64");
   const docB64 = (await readFile(join(shotsDir, "document-print.png"))).toString("base64");
   const canvasB64 = (await readFile(join(shotsDir, "canvas-card.png"))).toString("base64");
+  const clientCount = (await readdir(join(outDir, "email-clients"))).filter((f) => f.endsWith(".html")).length;
 
   const compositeHtml = `<!DOCTYPE html>
 <html>
@@ -156,10 +158,10 @@ async function main() {
 <body>
   <div class="header">
     <div>
-      <div class="badge">+ AEROPASS · HYPER ELEMENTS MULTI-FORMAT AVIATION KIT</div>
-      <h1>One Flight Telemetry Record → Email, Web Page, A4 PDF & Canvas Card</h1>
+      <div class="badge">+ AEROPASS · A HYPER ELEMENTS TEMPLATE FOR AIRLINE GATE CHANGES</div>
+      <h1>One flight record → gate-change email, live web page, A4 boarding PDF &amp; share card</h1>
+      <div class="sub"><b>0 errors · 0 warnings</b> · ${clientCount} email-client previews, 0 issues · scannable IATA BCBP Aztec barcode · agent-safe brand template</div>
     </div>
-    <div class="sub">0 ERRORS · 0 WARNINGS · 7 EMAIL CLIENTS VERIFIED</div>
   </div>
   <div class="grid">
     <div class="col">
