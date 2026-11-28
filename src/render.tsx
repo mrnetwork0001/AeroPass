@@ -113,7 +113,7 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
     report("render email", emailOut.diagnostics);
     await writeFile(join(outDir, "gate-change-email.html"), emailOut.html);
     await writeFile(join(outDir, "gate-change-email.txt"), emailOut.text ?? "");
-    console.log(`wrote out/gate-change-email.html (${emailOut.html.length} bytes)`);
+    console.log(`wrote ${rel}/gate-change-email.html (${emailOut.html.length} bytes)`);
   }
 
   // ——— 4. Render Brand Template → HTML ———
@@ -121,7 +121,7 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
   if (tplOut) {
     report("render brand template", tplOut.diagnostics);
     await writeFile(join(outDir, "brand-template-dispatch.html"), tplOut.html);
-    console.log(`wrote out/brand-template-dispatch.html (${tplOut.html.length} bytes)`);
+    console.log(`wrote ${rel}/brand-template-dispatch.html (${tplOut.html.length} bytes)`);
   }
 
   // ——— 5. Render Page → Responsive Web HTML ———
@@ -130,7 +130,7 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
     report("render page", pageOut.diagnostics);
     await writeFile(join(outDir, "flight-telemetry-page.html"), pageOut.html);
     await writeFile(join(outDir, "flight-telemetry-page.txt"), pageOut.text ?? "");
-    console.log(`wrote out/flight-telemetry-page.html (${pageOut.html.length} bytes)`);
+    console.log(`wrote ${rel}/flight-telemetry-page.html (${pageOut.html.length} bytes)`);
   }
 
   // ——— 6. Render Document → Print HTML + 2-Page A4 PDF ———
@@ -138,13 +138,13 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
   if (docOut) {
     report("render document (print html)", docOut.diagnostics);
     await writeFile(join(outDir, "boarding-dossier.html"), docOut.html);
-    console.log(`wrote out/boarding-dossier.html (${docOut.html.length} bytes)`);
+    console.log(`wrote ${rel}/boarding-dossier.html (${docOut.html.length} bytes)`);
   }
   const pdfOut = await step("renderPdf document", () => renderPdf(doc, { fonts }));
   if (pdfOut) {
     report("renderPdf document", pdfOut.diagnostics);
     await writeFile(join(outDir, "boarding-dossier.pdf"), pdfOut.pdf);
-    console.log(`wrote out/boarding-dossier.pdf (${pdfOut.pdf.length} bytes)`);
+    console.log(`wrote ${rel}/boarding-dossier.pdf (${pdfOut.pdf.length} bytes)`);
   }
 
   // ——— 7. Render Canvas → PNG + SVG ———
@@ -164,12 +164,21 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
   if (svgOut) {
     report("renderImage canvas (svg)", svgOut.diagnostics);
     await writeFile(join(outDir, "boarding-route-card.svg"), svgOut.image);
-    console.log(`wrote out/boarding-route-card.svg (${svgOut.image.length} bytes)`);
+    console.log(`wrote ${rel}/boarding-route-card.svg (${svgOut.image.length} bytes)`);
   }
 
-  // ——— 8. Render Local Email Client Previews (Outlook, Gmail, Apple Mail, iPhone) ———
+  // ——— 8. Render local previews in every email client the models cover, light and dark ———
+  // Classic Outlook, new Outlook, Outlook.com, Outlook for Mac, Gmail (web + Android/iOS apps),
+  // Apple Mail (Mac + iPhone), Yahoo Mail, AOL Mail and Samsung Email; webmail on Windows and Mac.
+  // The 22 previews (~15 MB) are written for the default scenario only; every scenario's email is
+  // still validated above against all 11 client models through the emailClients() plugin.
+  if (!isDefault) return;
   const previews = await step("renderInEmailClients", () =>
-    renderInEmailClients(email, { plugins: [plugin] })
+    renderInEmailClients(email, {
+      plugins: [plugin],
+      emailClients: [...DEFAULT_EMAIL_CLIENTS],
+      dark: true,
+    } as Parameters<typeof renderInEmailClients>[1])
   );
   if (previews) {
     report("email-client previews", previews.diagnostics);
