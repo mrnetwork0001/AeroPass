@@ -16,7 +16,7 @@ import {
   Text,
 } from "@hyper-elements/react";
 import { COLORS, FONTS } from "./theme";
-import { FLIGHT_DOSSIER, type ComputedWaypoint } from "./data";
+import { FLIGHT_DOSSIER, signed, type ComputedWaypoint } from "./data";
 
 /**
  * Swiss-grid numbered section divider used across Email, Page, Document, and Canvas.
@@ -591,7 +591,7 @@ export function EmailPolarWaypointTable({ waypoints }: { waypoints: ComputedWayp
                 border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
               }}
             >
-              {wp.groundSpeedKt} kt (+{wp.windComponentKt})
+              {wp.groundSpeedKt} kt ({signed(wp.windComponentKt)})
             </TableCell>
             <TableCell
               style={{
