@@ -400,7 +400,8 @@ export default function FlightTelemetryPage() {
                     border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
                   }}
                 >
-                  {wp.trueAirspeedKt} + {wp.windComponentKt} = {wp.groundSpeedKt} kt
+                  {wp.trueAirspeedKt} {wp.windComponentKt >= 0 ? "+" : "−"} {Math.abs(wp.windComponentKt)} ={" "}
+                  {wp.groundSpeedKt} kt
                 </TableCell>
                 <TableCell
                   style={{
