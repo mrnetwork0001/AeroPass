@@ -1,0 +1,223 @@
+Page 1140px: background #f4f2ea
+  Section 1140px
+    Column 1092px: background #0d1117
+      Row 1044px: 2 side by side, stacked on phones
+        Column 696px
+          Text 696px "+ HELVETIA AIRLINES · XH 22"
+          Text 696px "SUMMIT ALLIANCE · 20 NOV 2026 · CALLSIGN HELVETIA 22 HEAVY · AIRBUS A330-300 (H…"
+        Column 348px
+          Text 348px "AEROPASS // LIVE FLIGHT CENTER"
+          Text 348px "PNR: QT7R2C · SEQ 087"
+    Column 1092px: background #ff4400
+      Row 1044px: 2 side by side, stacked on phones
+        Column 756px
+          Text 756px "GATE CHANGED · BOARDING SOON"
+          Heading h2 756px "GATE REASSIGNED: A62 TO A54 (DOCK A · AIRSIDE CENTER)"
+        Column 276px: background #0d1117
+          Text 252px "BOARDING OPENS"
+          Text 252px "10:05 CET"
+      Text 1044px "Reason: Aircraft swap to a larger A330-300 needs a widebody stand at Dock A. Ga…"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 697px: background #ffffff
+        Column 645px
+          Row 645px: 2 side by side
+            Column 430px
+              Text 430px "[01] GREAT-CIRCLE NAT ROUTE & CABIN TELEMETRY"
+            Column 215px
+              Text 215px "GREAT CIRCLE 6310 KM · ROUTE 6320 KM"
+        Row 645px: 3 side by side
+          Column 232px
+            Text 232px "DEPARTURE · LSZH (TERMINAL A)"
+            Heading h1 232px "ZRH"
+            Text 232px "Zurich, Switzerland"
+            Text 232px "STD 10:45 CET (09:45 UTC)"
+          Column 181px
+            Text 181px: background #0047ab "M 0.82 · FL380"
+            Text 181px "══════►"
+            Text 181px "9h 38m (+57m by headwind)"
+          Column 232px
+            Text 232px "ARRIVAL · KJFK (TERMINAL 1)"
+            Heading h1 232px "JFK"
+            Text 232px "New York JFK, United States"
+            Text 232px "ETA 14:23 EST"
+        Column 645px: background #f8f6ee
+          Row 611px: 4 side by side, stacked on phones
+            Column 144px
+              Column 144px
+                Text 144px "REASSIGNED GATE"
+                Text 144px "A54"
+                Text 144px "Was A62 · DOCK A · AIRSIDE CENTER"
+            Column 144px
+              Column 144px
+                Text 144px "SEAT / CABIN"
+                Text 144px "22K"
+                Text 144px "PREMIUM ECONOMY"
+            Column 144px
+              Column 144px
+                Text 144px "BOARDING GROUP"
+                Text 144px "GROUP 2"
+                Text 144px "Opens 10:05 CET"
+            Column 143px
+              Column 143px
+                Text 143px "HEADWIND PENALTY"
+                Text 143px "+57 MIN"
+                Text 143px "vs still air · −47 kt avg jet"
+      Column 375px: background #0d1117
+        Column 323px
+          Text 323px "IATA BCBP DIGITAL STUB"
+          Heading h2 323px "MS. NADIA FERREIRA"
+          Text 323px "SUMMIT GOLD · MEMBER · XH 3318 2047 5561"
+        Row 323px: 2 side by side, background #ffffff
+          Column
+            Svg 132px (379 shapes)
+          Column 283px
+            Text 283px "PNR / SEQ"
+            Text 283px "QT7R2C / 087"
+            Text 283px "FAST TRACK"
+            Text 283px "LANE B · SUMMIT GOLD / PREMIUM"
+        Text 323px "ETKT: 478-2491337805 · MEAL: PRE-ORDER (VEGETARIAN)"
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[02] NORTH ATLANTIC TRACK VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG"
+          Column 347px
+            Text 347px "INITIAL TRUE BEARING 295.9° · PEAK LAT 52°N (52N30W)"
+      Svg 1040px (94 shapes)
+      Row 1040px: 2 side by side
+        Text 520px "■ SOLID ARC: Flown route (6,320 km via Shanwick & Gander, NAT Track C)"
+        Text 520px "─ GREY CHORD: Flat chart chord"
+      Table 1040px
+        TableRow 1036px: background #0d1117
+          TableCell 148px "WAYPOINT"
+          TableCell 148px "FIR / CONTROL SECTOR"
+          TableCell 148px "COORDINATES"
+          TableCell 148px "LEVEL / OAT"
+          TableCell 148px "TAS / WIND / GS"
+          TableCell 148px "CUMULATIVE / PROGRESS"
+          TableCell 148px "EST. CROSSING"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "ZRH"
+          TableCell 148px "Zurich Kloten Departure · LSAS SWITZERLAND FIR"
+          TableCell 148px "47.46°N, 8.56°E"
+          TableCell 148px "FL180 (-24°C)"
+          TableCell 148px "385 − 14 = 371 kt"
+          TableCell 148px "0 km (0%)"
+          TableCell 148px "09:59 UTC"
+        TableRow 1036px: background #f8f6ee
+          TableCell 148px "LIZRD"
+          TableCell 148px "Cornwall Coast-Out · EGTT LONDON FIR"
+          TableCell 148px "49.95°N, 5.20°W"
+          TableCell 148px "FL340 (-51°C)"
+          TableCell 148px "474 − 48 = 426 kt"
+          TableCell 148px "1,045 km (17%)"
+          TableCell 148px "11:18 UTC"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "BALIX [OCEANIC]"
+          TableCell 148px "Shanwick Oceanic Entry · EGGX SHANWICK OCEANIC"
+          TableCell 148px "51.00°N, 15.00°W"
+          TableCell 148px "FL360 (-55°C)"
+          TableCell 148px "478 − 66 = 412 kt"
+          TableCell 148px "1,748 km (28%)"
+          TableCell 148px "12:14 UTC"
+        TableRow 1036px: background #f8f6ee
+          TableCell 148px "52N30W [OCEANIC]"
+          TableCell 148px "NAT Track C · 30°W · EGGX SHANWICK OCEANIC"
+          TableCell 148px "52.00°N, 30.00°W"
+          TableCell 148px "FL360 (-57°C)"
+          TableCell 148px "480 − 78 = 402 kt"
+          TableCell 148px "2,790 km (44%)"
+          TableCell 148px "13:38 UTC"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "51N40W [OCEANIC]"
+          TableCell 148px "NAT Track C · 40°W · CZQX GANDER OCEANIC"
+          TableCell 148px "51.00°N, 40.00°W"
+          TableCell 148px "FL380 (-58°C)"
+          TableCell 148px "482 − 70 = 412 kt"
+          TableCell 148px "3,490 km (55%)"
+          TableCell 148px "14:33 UTC"
+        TableRow 1036px: background #f8f6ee
+          TableCell 148px "49N50W [OCEANIC]"
+          TableCell 148px "NAT Track C · 50°W · CZQX GANDER OCEANIC"
+          TableCell 148px "49.00°N, 50.00°W"
+          TableCell 148px "FL380 (-57°C)"
+          TableCell 148px "482 − 54 = 428 kt"
+          TableCell 148px "4,238 km (67%)"
+          TableCell 148px "15:29 UTC"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "YHZ"
+          TableCell 148px "Halifax Landfall · CZQM MONCTON FIR"
+          TableCell 148px "44.88°N, 63.51°W"
+          TableCell 148px "FL380 (-55°C)"
+          TableCell 148px "480 − 38 = 442 kt"
+          TableCell 148px "5,359 km (85%)"
+          TableCell 148px "16:52 UTC"
+        TableRow 1036px: background #f8f6ee
+          TableCell 148px "JFK"
+          TableCell 148px "Kennedy ILS 31R Approach · KZNY NEW YORK TRACON"
+          TableCell 148px "40.64°N, 73.78°W"
+          TableCell 148px "FL40 (6°C)"
+          TableCell 148px "240 − 12 = 228 kt"
+          TableCell 148px "6,320 km (100%)"
+          TableCell 148px "19:08 UTC"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[03] BAGGAGE ULD TELEMETRY & TERMINAL TRANSIT"
+            Column 161px
+              Text 161px "TOTAL 21.6 / 46 KG"
+        Table 484px
+          TableRow 482px: background #f8f6ee
+            TableCell 161px "TAG NUMBER"
+            TableCell 161px "WEIGHT"
+            TableCell 160px "ULD CONTAINER STATUS"
+          TableRow 482px
+            TableCell 161px "0478-XH-512230"
+            TableCell 161px "21.6 kg"
+            TableCell 160px "LOADED · ULD AKE-57310XH (AFT HOLD)"
+        Column 484px: background #f8f6ee
+          Text 454px "NEW YORK JFK (KJFK) ARRIVAL & CUSTOMS"
+          Text 454px "Arrival at Terminal 1 Gate 4. Your priority bag in ULD container AKE-57310XH un…"
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[04] IATA E-TICKET RECEIPT & SAF CARBON LEDGER"
+            Column 161px
+              Text 161px "TOTAL CHF 1530.60"
+        Table 484px
+          TableRow 482px: background #f8f6ee
+            TableCell 161px "CODE"
+            TableCell 161px "DESCRIPTION"
+            TableCell 160px "AMOUNT (CHF)"
+          TableRow 482px
+            TableCell 161px "WXHNAT"
+            TableCell 161px "Base Fare · Premium Economy (ZRH-JFK OW)"
+            TableCell 160px "1180.00"
+          TableRow 482px
+            TableCell 161px "YQ"
+            TableCell 161px "Carrier International Operations & Fuel Surcharge"
+            TableCell 160px "210.00"
+          TableRow 482px
+            TableCell 161px "CH"
+            TableCell 161px "Zurich Airport Passenger & Noise Security Charge"
+            TableCell 160px "44.50"
+          TableRow 482px
+            TableCell 161px "US"
+            TableCell 161px "US International Transportation Tax (Arrival)"
+            TableCell 160px "20.30"
+          TableRow 482px
+            TableCell 161px "YC"
+            TableCell 161px "US Customs & Immigration User Fees"
+            TableCell 160px "11.80"
+          TableRow 482px
+            TableCell 161px "SAF15"
+            TableCell 161px "Voluntary 15% Sustainable Aviation Fuel (SAF) Blend Credit"
+            TableCell 160px "64.00"
+          TableRow 482px: background #0d1117
+            TableCell 161px "TOTAL"
+            TableCell 161px "PAID · VISA **** 2281"
+            TableCell 160px "CHF 1530.60"
+        Text 484px "CARBON LEDGER: Gross 683 kg CO₂ − 82 kg (15% SAF blend × 80% lifecycle cut) = N…"

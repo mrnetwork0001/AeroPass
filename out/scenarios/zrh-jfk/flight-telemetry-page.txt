@@ -1,0 +1,131 @@
++ HELVETIA AIRLINES · XH 22
+
+SUMMIT ALLIANCE · 20 NOV 2026 · CALLSIGN HELVETIA 22 HEAVY · AIRBUS A330-300 (HB-JXQ)
+
+AEROPASS // LIVE FLIGHT CENTER
+
+PNR: QT7R2C · SEQ 087
+
+GATE CHANGED · BOARDING SOON
+
+GATE REASSIGNED: A62 TO A54 (DOCK A · AIRSIDE CENTER)
+
+BOARDING OPENS
+
+10:05 CET
+
+Reason: Aircraft swap to a larger A330-300 needs a widebody stand at Dock A. Gate A54 is a 6 min walk (450m) from security.
+
+[01] GREAT-CIRCLE NAT ROUTE & CABIN TELEMETRY
+
+GREAT CIRCLE 6310 KM · ROUTE 6320 KM
+
+DEPARTURE · LSZH (TERMINAL A)
+
+ZRH
+
+Zurich, Switzerland
+
+STD 10:45 CET (09:45 UTC)
+
+M 0.82 · FL380
+
+══════►
+
+9h 38m (+57m by headwind)
+
+ARRIVAL · KJFK (TERMINAL 1)
+
+JFK
+
+New York JFK, United States
+
+ETA 14:23 EST
+
+REASSIGNED GATE
+
+A54
+
+Was A62 · DOCK A · AIRSIDE CENTER
+
+SEAT / CABIN
+
+22K
+
+PREMIUM ECONOMY
+
+BOARDING GROUP
+
+GROUP 2
+
+Opens 10:05 CET
+
+HEADWIND PENALTY
+
++57 MIN
+
+vs still air · −47 kt avg jet
+
+IATA BCBP DIGITAL STUB
+
+MS. NADIA FERREIRA
+
+SUMMIT GOLD · MEMBER · XH 3318 2047 5561
+
+[IATA BCBP boarding pass (Aztec barcode)]
+
+PNR / SEQ
+
+QT7R2C / 087
+
+FAST TRACK
+
+LANE B · SUMMIT GOLD / PREMIUM
+
+ETKT: 478-2491337805 · MEAL: PRE-ORDER (VEGETARIAN)
+
+[02] NORTH ATLANTIC TRACK VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG
+
+INITIAL TRUE BEARING 295.9° · PEAK LAT 52°N (52N30W)
+
+[NORTH ATLANTIC TRACK great-circle route ZRH to JFK]
+
+■ SOLID ARC: Flown route (6,320 km via Shanwick & Gander, NAT Track C)
+
+─ GREY CHORD: Flat chart chord
+
+WAYPOINT | FIR / CONTROL SECTOR | COORDINATES | LEVEL / OAT | TAS / WIND / GS | CUMULATIVE / PROGRESS | EST. CROSSING
+ZRH | Zurich Kloten Departure · LSAS SWITZERLAND FIR | 47.46°N, 8.56°E | FL180 (-24°C) | 385 − 14 = 371 kt | 0 km (0%) | 09:59 UTC
+LIZRD | Cornwall Coast-Out · EGTT LONDON FIR | 49.95°N, 5.20°W | FL340 (-51°C) | 474 − 48 = 426 kt | 1,045 km (17%) | 11:18 UTC
+BALIX [OCEANIC] | Shanwick Oceanic Entry · EGGX SHANWICK OCEANIC | 51.00°N, 15.00°W | FL360 (-55°C) | 478 − 66 = 412 kt | 1,748 km (28%) | 12:14 UTC
+52N30W [OCEANIC] | NAT Track C · 30°W · EGGX SHANWICK OCEANIC | 52.00°N, 30.00°W | FL360 (-57°C) | 480 − 78 = 402 kt | 2,790 km (44%) | 13:38 UTC
+51N40W [OCEANIC] | NAT Track C · 40°W · CZQX GANDER OCEANIC | 51.00°N, 40.00°W | FL380 (-58°C) | 482 − 70 = 412 kt | 3,490 km (55%) | 14:33 UTC
+49N50W [OCEANIC] | NAT Track C · 50°W · CZQX GANDER OCEANIC | 49.00°N, 50.00°W | FL380 (-57°C) | 482 − 54 = 428 kt | 4,238 km (67%) | 15:29 UTC
+YHZ | Halifax Landfall · CZQM MONCTON FIR | 44.88°N, 63.51°W | FL380 (-55°C) | 480 − 38 = 442 kt | 5,359 km (85%) | 16:52 UTC
+JFK | Kennedy ILS 31R Approach · KZNY NEW YORK TRACON | 40.64°N, 73.78°W | FL40 (6°C) | 240 − 12 = 228 kt | 6,320 km (100%) | 19:08 UTC
+
+[03] BAGGAGE ULD TELEMETRY & TERMINAL TRANSIT
+
+TOTAL 21.6 / 46 KG
+
+TAG NUMBER | WEIGHT | ULD CONTAINER STATUS
+0478-XH-512230 | 21.6 kg | LOADED · ULD AKE-57310XH (AFT HOLD)
+
+NEW YORK JFK (KJFK) ARRIVAL & CUSTOMS
+
+Arrival at Terminal 1 Gate 4. Your priority bag in ULD container AKE-57310XH unloads first to Carousel 6. Mobile Passport Control is open on arrival; keep this dossier to hand.
+
+[04] IATA E-TICKET RECEIPT & SAF CARBON LEDGER
+
+TOTAL CHF 1530.60
+
+CODE | DESCRIPTION | AMOUNT (CHF)
+WXHNAT | Base Fare · Premium Economy (ZRH-JFK OW) | 1180.00
+YQ | Carrier International Operations & Fuel Surcharge | 210.00
+CH | Zurich Airport Passenger & Noise Security Charge | 44.50
+US | US International Transportation Tax (Arrival) | 20.30
+YC | US Customs & Immigration User Fees | 11.80
+SAF15 | Voluntary 15% Sustainable Aviation Fuel (SAF) Blend Credit | 64.00
+TOTAL | PAID · VISA **** 2281 | CHF 1530.60
+
+CARBON LEDGER: Gross 683 kg CO₂ − 82 kg (15% SAF blend × 80% lifecycle cut) = Net 601 kg CO₂ allocated.
