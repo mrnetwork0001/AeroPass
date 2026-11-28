@@ -325,7 +325,7 @@ export default function GateChangeAlertEmail() {
               }}
             >
               <TelemetryMetric
-                label="NET CO2 (15% SAF)"
+                label={`NET CO2 (${d.telemetry.safBlendPct}% SAF)`}
                 value={`${d.telemetry.netCo2Kg} kg`}
                 subvalue={`-${d.telemetry.safReductionKg} kg SAF credit`}
               />
