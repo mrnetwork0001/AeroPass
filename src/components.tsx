@@ -374,61 +374,57 @@ export function PolarGeodesicSvgMap({
 
   const first = pts[0];
   const last = pts[pts.length - 1];
+  const markerIdx = Math.min(2, pts.length - 2);
+  const marker = pts[markerIdx];
+  // The marker points the way the aircraft flies: east on the Tokyo route, west to New York.
+  const dir = pts[markerIdx + 1].x >= marker.x ? 1 : -1;
 
   return (
-    <Svg width={width} height={height} viewBox="0 0 860 250" title="Polar Geodesic Corridor ZRH to HND">
+    <Svg
+      width={width}
+      height={height}
+      viewBox="0 0 860 250"
+      title={`${d.story.routeName} great-circle route ${d.origin.iata} to ${d.destination.iata}`}
+    >
       <Rect x={0} y={0} width={860} height={250} style={{ fill: bg, stroke: ink, strokeWidth: 2 }} />
 
-      {/* Horizontal latitude graticules (40N, 55N, 66.5N Arctic Circle, 75N) */}
-      {[45, 92, 140, 188].map((gy, idx) => (
-        <Line
-          key={`h-${idx}`}
-          x1={20}
-          y1={gy}
-          x2={840}
-          y2={gy}
-          style={{ stroke: idx === 1 ? COLORS.cobalt : gridColor, strokeWidth: idx === 1 ? 1.5 : 1, opacity: idx === 1 ? 0.45 : 0.8 }}
-        />
-      ))}
-
-      {/* Vertical longitude meridian graticules */}
-      {[80, 190, 300, 410, 520, 630, 740].map((gx, idx) => (
-        <Line
-          key={`v-${idx}`}
-          x1={gx}
-          y1={16}
-          x2={gx}
-          y2={234}
-          style={{ stroke: gridColor, strokeWidth: 1 }}
-        />
-      ))}
-
-      {/* Eurasia & Arctic Circle reference landmass dot matrix */}
-      {landmassCoords.map(([lat, lon], idx) => {
-        const p = project(lat, lon);
-        return (
-          <Circle
-            key={`land-${idx}`}
-            cx={p.x}
-            cy={p.y}
-            r={2.5}
-            style={{ fill: landDotColor, opacity: 0.75 }}
-          />
-        );
+      {/* Latitude parallels every 10° */}
+      {parallels.map((lat) => {
+        const y = project(lat, lonMin).y;
+        return <Line key={`lat-${lat}`} x1={20} y1={y} x2={840} y2={y} style={{ stroke: gridColor, strokeWidth: 1, opacity: 0.8 }} />;
       })}
 
-      {/* Direct flat-map rhumb chord ZRH to HND (reference line) */}
-      <Line
-        x1={first.x}
-        y1={first.y}
-        x2={last.x}
-        y2={last.y}
-        style={{ stroke: directLineColor, strokeWidth: 1.5, opacity: 0.55 }}
-      />
+      {/* Longitude meridians */}
+      {meridians.map((lon) => {
+        const x = project(latMin, lon).x;
+        return <Line key={`lon-${lon}`} x1={x} y1={16} x2={x} y2={234} style={{ stroke: gridColor, strokeWidth: 1 }} />;
+      })}
 
-      {/* Area fill under the Polar Great-Circle Corridor */}
+      {/* The scenario's reference parallel (the Arctic Circle on the polar route) */}
+      {ref ? (
+        <Line
+          x1={20}
+          y1={project(ref.lat, lonMin).y}
+          x2={840}
+          y2={project(ref.lat, lonMin).y}
+          style={{ stroke: COLORS.cobalt, strokeWidth: 1.5, opacity: 0.45 }}
+        />
+      ) : null}
+
+      {/* Coastline reference dots */}
+      {d.story.landmass
+        .filter(([lat, lon]) => inFrame(lat, lon))
+        .map(([lat, lon], idx) => {
+          const p = project(lat, lon);
+          return <Circle key={`land-${idx}`} cx={p.x} cy={p.y} r={2.5} style={{ fill: landDotColor, opacity: 0.75 }} />;
+        })}
+
+      {/* Flat chord between the endpoints (reference line) */}
+      <Line x1={first.x} y1={first.y} x2={last.x} y2={last.y} style={{ stroke: directLineColor, strokeWidth: 1.5, opacity: 0.55 }} />
+
+      {/* Area under the flown route */}
       <Path
-        d={`${pathD} L ${last.x} 225 L ${first.x} 225 Z`}
+        d={`${pathD} L ${last.x} ${BASE} L ${first.x} ${BASE} Z`}
         style={{ fill: COLORS.orange, opacity: dark ? 0.14 : 0.1 }}
       />
 
@@ -474,9 +470,9 @@ export function PolarGeodesicSvgMap({
         );
       })}
 
-      {/* Aircraft position marker near Arctic Entry */}
+      {/* Aircraft position marker near the third fix */}
       <Polygon
-        points={`${pts[2].x - 7},${pts[2].y - 16} ${pts[2].x + 9},${pts[2].y - 12} ${pts[2].x - 5},${pts[2].y - 6}`}
+        points={`${marker.x - 7 * dir},${marker.y - 16} ${marker.x + 9 * dir},${marker.y - 12} ${marker.x - 5 * dir},${marker.y - 6}`}
         style={{ fill: COLORS.cobalt }}
       />
     </Svg>
