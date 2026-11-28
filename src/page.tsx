@@ -505,12 +505,12 @@ export default function FlightTelemetryPage() {
               }}
             >
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: COLORS.ink }}>
-                HANEDA (RJTT) ARRIVAL & FAST-TRACK CUSTOMS
+                {d.story.arrivalNote.title}
               </Text>
               <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: COLORS.inkSecondary }}>
-                Arrival at Terminal 3 Gate 108. Priority Star Gold ULD container{" "}
-                <Span style={{ fontFamily: FONTS.mono, fontWeight: 700 }}>AKE-41922LX</Span> unloads first to
-                Carousel B2. Present your Visit Japan Web QR alongside this dossier.
+                {d.story.arrivalNote.beforeContainer}{" "}
+                <Span style={{ fontFamily: FONTS.mono, fontWeight: 700 }}>{d.baggage[0].containerId}</Span>{" "}
+                {d.story.arrivalNote.afterContainer}
               </Text>
             </Column>
           </Column>
