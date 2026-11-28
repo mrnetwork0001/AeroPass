@@ -157,7 +157,10 @@ export default template({
         <Section style={{ padding: 16 }}>
           <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: COLORS.muted }}>
             Helvetia Airlines Operations Control (LSZH).{" "}
-            <Link href="https://aeropass.helvetia.example/alerts/preferences">
+            <Link
+              href="https://aeropass.helvetia.example/alerts/preferences"
+              style={{ color: COLORS.orangeText }}
+            >
               Manage operational flight notifications
             </Link>
             .
