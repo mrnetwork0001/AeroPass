@@ -44,8 +44,8 @@ export default function FlightTelemetryPage() {
       <Section style={{ padding: [28, 24], gap: 22 }}>
         {/* 1. Top Masthead */}
         <AirlineMasthead
-          documentCode="AEROPASS // LIVE FLIGHT TELEMETRY & BOARDING PORTAL"
-          subtitle={`STAR ALLIANCE · ${d.flight.date} · CALLSIGN ${d.airline.callsign}`}
+          documentCode="AEROPASS // LIVE FLIGHT CENTER"
+          subtitle={`${d.airline.alliance} · ${d.flight.date} · CALLSIGN ${d.airline.callsign}`}
         />
 
         {/* 2. Gate Reassignment Banner */}
