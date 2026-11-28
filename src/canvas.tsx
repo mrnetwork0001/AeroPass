@@ -215,8 +215,8 @@ export default function BoardingRouteCanvas() {
           </Row>
 
           <Row stackOnMobile={false} style={{ alignItems: "center", gap: 12 }}>
-            <Column style={{ width: 96 }}>
-              <AztecBarcodeSvg size={96} dark={false} />
+            <Column style={{ width: 112 }}>
+              <AztecBarcodeSvg size={112} dark={false} />
             </Column>
             <Column style={{ flex: 1, gap: 3 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 10, fontWeight: 600, color: COLORS.ink }}>
