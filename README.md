@@ -102,3 +102,37 @@ flowchart LR
 **One computed record per flight.** Every output reads `FLIGHT_DOSSIER` from `src/data.ts` when it renders. It is a live ES module binding, so `selectScenario(id)` switches every output at once, and `render.tsx` and `check.tsx` loop over both flights in one process. The first flight renders into `out/`, the second into `out/scenarios/zrh-jfk/`.
 
 **What the outputs never do.** No output computes a number or holds a story string of its own. Words that differ between routes (the route name, transit directions, the arrival note, the map's coastline) live in each scenario's `story` block. Words that depend on a result (TAILWIND SAVING or HEADWIND PENALTY, "(+1)" for a next-day arrival, N/S/E/W on coordinates) are computed.
+
+### Who decides what
+
+```mermaid
+flowchart LR
+  AGENTX["An AI agent"] -- "values for 7 fields<br/>and one slot" --> CHK{"GateDispatch.check()"}
+  CHK -- "valid" --> HTML["render()<br/>the gate-change email"]
+  CHK -- "invalid" --> REJ["Rejected with<br/>error codes"]
+  BRAND["The airline's<br/>template.tsx"] -- "fixed parts and rules" --> CHK
+```
+
+| Who | Lives in | Can | Can never |
+| --- | --- | --- | --- |
+| **An agent filling the template** | a values object passed to `check()` | set the flight number, route, gates, boarding time and preview text within their lengths; write the advisory with `Column`, `Heading`, `Text`, `Button` and `Link` | change the masthead, banner, footer or styles; add an `Image`, `Html` or any other component; link outside `*.helvetia.example`; ship "click here" link text |
+| **The template** | [`src/template.tsx`](src/template.tsx) | fix the design, declare the fields and rules, and run the lint rules | be bypassed: `check()` decides before `render()` |
+| **A scenario file** | `src/scenarios/*.ts` | supply a booking, gate change, waypoints, fares and route wording | set a computed number: distances, times, totals and the barcode always come from `data.ts` |
+| **The build** | `src/render.tsx` | write files into `out/` | send an email or call a network service: it runs offline |
+
+### From waypoints to every number
+
+```mermaid
+flowchart LR
+  WP["Waypoints<br/>lat, lon, TAS, wind"] --> SEG["Haversine<br/>per leg"]
+  SEG --> GS["Groundspeed<br/>TAS + wind"]
+  GS --> AIR["Airborne time<br/>sum of legs"]
+  SEG --> STILL["Still-air time<br/>legs at TAS"]
+  AIR --> BLOCK["Block time<br/>+ taxi out and in"]
+  BLOCK --> ETA["ETA and<br/>day offset"]
+  AIR & STILL --> WIND["Wind effect<br/>saved or lost"]
+  SEG --> CO2["CO₂ and SAF"]
+  REC["Booking"] --> BC["BCBP v6 string"] --> AZ["Aztec matrix"] --> SVG["Svg Rects"]
+```
+
+Each leg's distance comes from the haversine formula on the waypoints' coordinates. Groundspeed is true airspeed (TAS) plus that leg's wind, so integrating leg by leg gives the time each waypoint is crossed after wheels-up. Flying the same legs at true airspeed alone gives the still-air time; the difference is what the wind saved or cost. The barcode path never touches the design: the BCBP string is built and checked field by field (the fixed part must be exactly 60 characters, and every length field is computed), encoded by bwip-js, and drawn as one `<Rect>` per run of dark modules.
