@@ -12,7 +12,12 @@ import {
 } from "@hyper-elements/react";
 import { renderPdf } from "@hyper-elements/react/pdf";
 import { renderImage } from "@hyper-elements/react/image";
-import { emailClients, renderInEmailClients } from "@hyper-elements/email-clients";
+import {
+  DEFAULT_EMAIL_CLIENTS,
+  emailClients,
+  renderInEmailClients,
+} from "@hyper-elements/email-clients";
+import { readdir, rm } from "node:fs/promises";
 
 import GateChangeAlertEmail from "./email";
 import FlightTelemetryPage from "./page";
@@ -159,9 +164,15 @@ async function main() {
   );
   if (previews) {
     report("email-client previews", previews.diagnostics);
+    // Clear previews from earlier runs (a client list can shrink); keep REPORT.md from email-qa.
+    await mkdir(join(outDir, "email-clients"), { recursive: true });
+    for (const f of await readdir(join(outDir, "email-clients"))) {
+      if (f.endsWith(".html")) await rm(join(outDir, "email-clients", f));
+    }
+    for (const s of previews.skipped ?? []) console.log("skipped preview:", JSON.stringify(s));
     for (const p of previews.previews) {
       await writeFile(join(outDir, "email-clients", p.filename), p.html);
-      console.log("wrote out/email-clients/" + p.filename);
+      console.log(`wrote ${rel}/email-clients/${p.filename}`);
     }
   }
 
