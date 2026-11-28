@@ -97,7 +97,7 @@ export default template({
         <Heading level={2}>Dock E Midfield Transit Advisory</Heading>
         <Text>
           Board the automated Skymetro from the Main Terminal to Dock E (3 minutes). Your Alpine
-          Senator Lounge is located 180 meters east of the reassigned gate.
+          Summit Lounge is located 180 meters east of the reassigned gate.
         </Text>
         <Button href="https://aeropass.helvetia.example/passes/HK9X4M/wallet">
           Download Updated Boarding Pass
