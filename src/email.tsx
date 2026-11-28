@@ -43,8 +43,8 @@ export default function GateChangeAlertEmail() {
       <Section style={{ padding: [20, 12], gap: 16 }}>
         {/* 1. Airline Masthead */}
         <AirlineMasthead
-          documentCode="OPS-BULLETIN // GATE-CHG"
-          subtitle={`${d.airline.alliance} · POLAR CORRIDOR DISPATCH`}
+          documentCode="OPS BULLETIN · GATE"
+          subtitle={`${d.airline.alliance} · ${d.story.routeName} DISPATCH`}
         />
 
         {/* 2. Safety-Orange Gate Change Alert Banner */}
