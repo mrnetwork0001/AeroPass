@@ -253,7 +253,7 @@ export function buildComputedFlightDossier(raw: Scenario) {
     baggageSummary: {
       count: baggage.length,
       totalBaggageKg,
-      allowanceKg: 64.0, // 2 x 32kg Star Gold Business allowance
+      allowanceKg: raw.baggageAllowanceKg,
     },
     bcbpPayload,
     barcodeMatrix,
