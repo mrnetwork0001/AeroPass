@@ -16,7 +16,7 @@ import {
   Text,
 } from "@hyper-elements/react";
 import { aeropassTheme, COLORS, FONTS } from "./theme";
-import { FLIGHT_DOSSIER } from "./data";
+import { FLIGHT_DOSSIER, formatLatLon } from "./data";
 import {
   AirlineMasthead,
   AztecBarcodeSvg,
@@ -374,7 +374,7 @@ export default function FlightTelemetryPage() {
                     border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
                   }}
                 >
-                  {wp.lat.toFixed(2)}°N, {wp.lon.toFixed(2)}°E
+                  {formatLatLon(wp.lat, wp.lon)}
                 </TableCell>
                 <TableCell
                   style={{
