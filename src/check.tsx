@@ -7,6 +7,8 @@ import FlightTelemetryPage from "./page";
 import BoardingDossierDocument from "./document";
 import BoardingRouteCanvas from "./canvas";
 import GateDispatchTemplate from "./template";
+import { DEFAULT_SCENARIO_ID, selectScenario } from "./data";
+import { SCENARIO_IDS } from "./scenarios";
 
 const counts = (ds: readonly Diagnostic[]) => ({
   errors: ds.filter((d) => d.severity === "error").length,
@@ -47,17 +49,34 @@ async function main() {
     },
   ];
 
-  for (const t of targets) {
-    const res = validate(t.el, t.opts);
-    const c = counts(res.diagnostics);
-    totalErrors += c.errors;
-    totalWarnings += c.warnings;
-    console.log(`[${t.label}] errors=${c.errors} warnings=${c.warnings} notes=${c.notes}`);
-    const formatted = formatDiagnostics(res.diagnostics as Diagnostic[]);
-    if (formatted && (c.errors > 0 || c.warnings > 0)) {
-      console.log(formatted);
+  // Every output reads the active scenario when it renders, so the same elements check each flight.
+  for (const id of SCENARIO_IDS) {
+    selectScenario(id);
+    for (const t of targets) {
+      if (t.label.startsWith("Brand Template") && id !== DEFAULT_SCENARIO_ID) continue;
+      const res = validate(t.el, t.opts);
+      const c = counts(res.diagnostics);
+      totalErrors += c.errors;
+      totalWarnings += c.warnings;
+      console.log(`[${id}] [${t.label}] errors=${c.errors} warnings=${c.warnings} notes=${c.notes}`);
+      const formatted = formatDiagnostics(res.diagnostics as Diagnostic[]);
+      if (formatted && (c.errors > 0 || c.warnings > 0)) {
+        console.log(formatted);
+      }
     }
   }
+  selectScenario(DEFAULT_SCENARIO_ID);
+
+  // The brand template's own check: its values, its design, and its required lint rules
+  // (link domains, link text, lang, preview text, contrast) on its example fill.
+  const tpl = GateDispatchTemplate.check({ ...GateDispatchTemplate.example });
+  const tc = counts(tpl.diagnostics);
+  totalErrors += tc.errors + (tpl.valid ? 0 : 1);
+  totalWarnings += tc.warnings;
+  console.log(
+    `[Brand Template check() with lint rules] valid=${tpl.valid} errors=${tc.errors} warnings=${tc.warnings} notes=${tc.notes}`
+  );
+  if (tc.errors > 0 || tc.warnings > 0) console.log(formatDiagnostics(tpl.diagnostics as Diagnostic[]));
 
   console.log("\n--- Structural Outline (Email Root) ---");
   console.log(outline(<GateChangeAlertEmail />).split("\n").slice(0, 18).join("\n") + "\n...");
