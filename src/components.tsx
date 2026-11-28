@@ -139,7 +139,7 @@ export function TelemetryMetric({
 }
 
 /**
- * Helvetia Airlines Swiss Masthead with PNR & Star Gold Status Badge.
+ * Helvetia Airlines Swiss Masthead with PNR & Summit Gold Status Badge.
  */
 export function AirlineMasthead({
   documentCode,
