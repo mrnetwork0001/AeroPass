@@ -25,6 +25,7 @@ import BoardingDossierDocument from "./document";
 import BoardingRouteCanvas from "./canvas";
 import GateDispatchTemplate from "./template";
 import Gallery from "./gallery";
+import DisruptionTemplate, { CANCELLATION_EXAMPLE } from "./template-disruption";
 import { DEFAULT_SCENARIO_ID, FLIGHT_DOSSIER, selectScenario, type ScenarioId } from "./data";
 import { SCENARIO_IDS } from "./scenarios";
 
@@ -123,6 +124,23 @@ async function renderScenario(id: ScenarioId, fonts: Awaited<ReturnType<typeof l
     report("render brand template", tplOut.diagnostics);
     await writeFile(join(outDir, "brand-template-dispatch.html"), tplOut.html);
     console.log(`wrote ${rel}/brand-template-dispatch.html (${tplOut.html.length} bytes)`);
+  }
+
+  // ——— 4b. The second message type: a delay and a cancellation through helvetia.DisruptionDispatch ———
+  if (isDefault) {
+    for (const [name, values] of [
+      ["delay-dispatch.html", DisruptionTemplate.example!],
+      ["cancellation-dispatch.html", CANCELLATION_EXAMPLE],
+    ] as const) {
+      const el = <DisruptionTemplate {...(values as any)} />;
+      report(`validate ${name} (helvetia.DisruptionDispatch)`, validate(el).diagnostics);
+      const out = await step(`render ${name}`, () => render(el));
+      if (out) {
+        report(`render ${name}`, out.diagnostics);
+        await writeFile(join(outDir, name), out.html);
+        console.log(`wrote ${rel}/${name} (${out.html.length} bytes)`);
+      }
+    }
   }
 
   // ——— 5. Render Page → Responsive Web HTML ———
