@@ -291,7 +291,7 @@ npm run screenshots       # regenerate docs/screenshots/ (needs Chrome)
 
 ## Using it for real
 
-Nothing is deployed: the challenge doesn't require it, and the outputs are files. To use AeroPass for a real airline:
+The only deployment is the static gallery on GitHub Pages, which serves the committed files as they are; there is no server. To use AeroPass for a real airline:
 
 1. **Replace the data.** Write a scenario per flight from your operations system, or generate the record at send time.
 2. **Send the email** produced by `render()` (`out/gate-change-email.html` and its `.txt`) through your email service. A preview file isn't an email.
@@ -303,7 +303,8 @@ Nothing is deployed: the challenge doesn't require it, and the outputs are files
 ```text
 AeroPass/
 ├── assets/fonts/              Archivo, Inter and JetBrains Mono (WOFF) for the PDF and PNG
-├── docs/screenshots/          README images: hero, each output, the email-client grid
+├── index.html                 the gallery page GitHub Pages serves (written by npm run build)
+├── docs/screenshots/          README images, gallery thumbnails, the email-client grid
 │   ├── email-clients/         one PNG per client preview
 │   └── zrh-jfk/               the second flight's screenshots
 ├── out/                       everything the scripts generate, committed
@@ -324,12 +325,13 @@ AeroPass/
     ├── document.tsx           <Document>: the 2-page A4 PDF
     ├── canvas.tsx             <Canvas>: the 1200×630 card
     ├── template.tsx           template(): helvetia.GateDispatch
+    ├── gallery.tsx            <Page>: the index.html gallery for GitHub Pages
     ├── render.tsx             the build, for every flight
     ├── check.tsx              validate() everything, plus the template's check()
     ├── agent-demo.tsx         the agent demo
     ├── email-qa.ts            opens the 22 previews and writes the report
     ├── verify-barcodes.ts     decodes the barcodes with ZXing
-    └── screenshots.ts         README images
+    └── screenshots.ts         README images and gallery thumbnails
 ```
 
 ## Brand safety
