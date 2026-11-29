@@ -5,6 +5,7 @@ import {
   Divider,
   Grid,
   Heading,
+  LineBreak,
   Link,
   Page,
   Row,
@@ -16,7 +17,7 @@ import {
   Text,
 } from "@hyper-elements/react";
 import { aeropassTheme, COLORS, FONTS } from "./theme";
-import { FLIGHT_DOSSIER, formatLatLon } from "./data";
+import { FLIGHT_DOSSIER, formatLatLon, signed } from "./data";
 import {
   AirlineMasthead,
   AztecBarcodeSvg,
@@ -75,7 +76,7 @@ export default function FlightTelemetryPage() {
                 <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.muted, fontWeight: 700 }}>
                   DEPARTURE · {d.origin.icao} ({d.origin.terminal})
                 </Text>
-                <Heading level={1} style={{ fontSize: 56, fontWeight: 900, color: COLORS.ink }}>
+                <Heading level={1} style={{ fontSize: 56, fontWeight: 900, color: COLORS.ink, mobile: { fontSize: 34 } }}>
                   {d.origin.iata}
                 </Heading>
                 <Text style={{ fontFamily: FONTS.heading, fontSize: 16, fontWeight: 700 }}>
@@ -135,7 +136,7 @@ export default function FlightTelemetryPage() {
                 </Text>
                 <Heading
                   level={1}
-                  style={{ fontSize: 56, fontWeight: 900, color: COLORS.ink, textAlign: "right" }}
+                  style={{ fontSize: 56, fontWeight: 900, color: COLORS.ink, textAlign: "right", mobile: { fontSize: 34 } }}
                 >
                   {d.destination.iata}
                 </Heading>
@@ -293,7 +294,13 @@ export default function FlightTelemetryPage() {
             accentColor={COLORS.cobalt}
           />
 
-          <PolarGeodesicSvgMap width={1040} height={260} dark={false} />
+          {/* A full-width map on desktop; a phone-width copy on phones, so the page never scrolls sideways. */}
+          <Column hidden={{ mobile: true }}>
+            <PolarGeodesicSvgMap width={1040} height={260} dark={false} />
+          </Column>
+          <Column hidden={{ desktop: true }}>
+            <PolarGeodesicSvgMap width={290} height={84} dark={false} />
+          </Column>
 
           <Row stackOnMobile={false} style={{ justifyContent: "space-between" }}>
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.inkSecondary }}>
@@ -312,7 +319,53 @@ export default function FlightTelemetryPage() {
             </Text>
           </Row>
 
+          {/* Phones get a 3-column flight log; the 7-column one would squeeze to a letter per line. */}
           <Table
+            hidden={{ desktop: true }}
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              cellPadding: [8, 8],
+              border: { width: 2, style: "solid", color: COLORS.ink },
+            }}
+          >
+            <TableRow header style={{ backgroundColor: COLORS.ink, color: COLORS.white }}>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white }}>FIX</TableCell>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white, textAlign: "right" }}>
+                GS (WIND)
+              </TableCell>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.white, textAlign: "right" }}>
+                KM · UTC
+              </TableCell>
+            </TableRow>
+            {d.computedWaypoints.map((wp, idx) => (
+              <TableRow key={`m-${wp.code}`} style={{ backgroundColor: idx % 2 === 0 ? COLORS.surface : "#F8F6EE" }}>
+                <TableCell style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700 }}>
+                  {wp.code}
+                  <LineBreak />
+                  <Span style={{ fontWeight: 400, fontSize: 10, color: COLORS.muted }}>
+                    FL{wp.flightLevel}
+                    {wp.tag ? ` · ${wp.tag}` : ""}
+                  </Span>
+                </TableCell>
+                <TableCell style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: COLORS.emerald, textAlign: "right" }}>
+                  {wp.groundSpeedKt} kt
+                  <LineBreak />
+                  <Span style={{ fontWeight: 400, fontSize: 10 }}>({signed(wp.windComponentKt)})</Span>
+                </TableCell>
+                <TableCell style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, textAlign: "right" }}>
+                  {wp.crossingTimeUtc}
+                  <LineBreak />
+                  <Span style={{ fontWeight: 400, fontSize: 10, color: COLORS.muted }}>
+                    {wp.cumulativeKm.toLocaleString()} km
+                  </Span>
+                </TableCell>
+              </TableRow>
+            ))}
+          </Table>
+
+          <Table
+            hidden={{ mobile: true }}
             style={{
               width: "100%",
               borderCollapse: "collapse",
