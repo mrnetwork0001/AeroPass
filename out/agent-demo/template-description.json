@@ -107,23 +107,29 @@
           }
         ]
       },
-      "guidance": "One short operational advisory block with transit instructions and a single primary CTA button.",
+      "guidance": "One short operational advisory: an optional heading, transit instructions, and a single primary CTA button.",
       "allow": [
-        "Column",
         "Heading",
         "Text",
         "Button",
         "Link"
       ],
       "allowed": [
-        "Column",
         "Heading",
         "Text",
         "Button",
         "Link"
       ],
       "styles": "none",
-      "count": {}
+      "count": {
+        "Heading": {
+          "max": 1
+        },
+        "Button": {
+          "min": 1,
+          "max": 1
+        }
+      }
     }
   ],
   "rules": {

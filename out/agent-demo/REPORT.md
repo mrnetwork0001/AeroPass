@@ -6,7 +6,8 @@ An agent fills the template; `GateDispatch.check(values)` decides what ships.
 | Fill | What the agent did | Result | Why |
 | :--- | :--- | :--- | :--- |
 | Good fill | A gate change for a different flight (XH 22 to JFK), within the slot's limits | ✅ accepted, rendered to `accepted-dispatch.html` | 0 errors, 0 warnings |
-| Off-brand element | The agent adds a promotional banner image to the advisory slot. | 🛑 rejected | `template/slot-element`: A Image isn't one of the elements helvetia.GateDispatch's advisorySlot takes (Column, Heading, Text, Button, Link) |
+| Off-brand element | The agent adds a promotional banner image to the advisory slot. | 🛑 rejected | `template/slot-element`: A Image isn't one of the elements helvetia.GateDispatch's advisorySlot takes (Heading, Text, Button, Link) |
 | Off-domain link | A prompt-injected agent links passengers to a look-alike rebooking site. | 🛑 rejected | `template/link-domain`: helvetia-rebooking.top isn't one of helvetia.GateDispatch's domains (aeropass.helvetia.example, *.helvetia.example) (required by helvetia.GateDispatch) |
 | Field overflow | The agent stuffs urgency copy into the 8-character gate field. | 🛑 rejected | `template/value`: Assigned gate: is longer than 8 characters |
 | Vague link text | The agent writes "click here", which screen-reader users hear out of context. | 🛑 rejected | `email/lint-link-text`: The Link says "click here": a screen reader lists links by their words alone (required by helvetia.GateDispatch) |
+| Two calls to action | The agent adds a second button to upsell the lounge, so the notice no longer has one thing to do. | 🛑 rejected | `template/slot-count`: The slot advisorySlot holds 2 Buttons; helvetia.GateDispatch takes exactly 1 |
