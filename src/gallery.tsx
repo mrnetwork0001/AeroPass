@@ -144,6 +144,35 @@ export default function Gallery() {
         <FlightSection id="zrh-jfk" dir="out/scenarios/zrh-jfk" shots="docs/screenshots/zrh-jfk" />
 
         <Column style={{ gap: 14 }}>
+          <Heading id="second-message-type" level={2} style={{ fontSize: 24, mobile: { fontSize: 20 } }}>
+            A second message type: delays and cancellations
+          </Heading>
+          <Text style={{ fontFamily: FONTS.body, fontSize: 14, color: COLORS.inkSecondary }}>
+            helvetia.DisruptionDispatch shares the gate-change template&apos;s masthead, banner and slot rules, and adds
+            stricter fields: the status is a choice of DELAYED or CANCELLED, times must read like 11:30 CET, and the
+            flight number must be one of the airline&apos;s own.
+          </Text>
+          <Grid columns={2} style={{ gap: 16 }}>
+            <OutputCard
+              kicker="TEMPLATE() · DELAYED"
+              title="XH 22 delayed 45 minutes"
+              text="The same flight as the second scenario, 10:45 to 11:30 CET, with the new boarding time and one call to action."
+              image="docs/screenshots/delay-dispatch.png"
+              href="out/delay-dispatch.html"
+              cta="Open the delay notice"
+            />
+            <OutputCard
+              kicker="TEMPLATE() · CANCELLED"
+              title="XH 22 cancelled and rebooked"
+              text="The same template with status CANCELLED: the banner changes, and the advisory offers the rebooking."
+              image="docs/screenshots/cancellation-dispatch.png"
+              href="out/cancellation-dispatch.html"
+              cta="Open the cancellation"
+            />
+          </Grid>
+        </Column>
+
+        <Column style={{ gap: 14 }}>
           <Heading id="checks-you-can-open" level={2} style={{ fontSize: 24, mobile: { fontSize: 20 } }}>
             Checks you can open
           </Heading>
@@ -159,7 +188,7 @@ export default function Gallery() {
             <OutputCard
               kicker="TEMPLATE() · AGENT-SAFE"
               title="The email an agent wrote"
-              text="helvetia.GateDispatch accepted this fill and rejected five bad ones: an image, a foreign link, an overlong gate, vague link text and a second button."
+              text="The gate-change template accepted this fill and rejected five bad ones (an image, a foreign link, an overlong gate, vague link text, a second button); the delay template rejected three more."
               image="docs/screenshots/agent-accepted.png"
               href="out/agent-demo/accepted-dispatch.html"
               cta="Open the agent's email"
