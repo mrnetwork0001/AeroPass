@@ -116,7 +116,7 @@ flowchart LR
 
 | Who | Lives in | Can | Can never |
 | --- | --- | --- | --- |
-| **An agent filling the template** | a values object passed to `check()` | set the flight number, route, gates, boarding time and preview text within their lengths; write the advisory with `Column`, `Heading`, `Text`, `Button` and `Link` | change the masthead, banner, footer or styles; add an `Image`, `Html` or any other component; link outside `*.helvetia.example`; ship "click here" link text |
+| **An agent filling the template** | a values object passed to `check()` | set the flight number, route, gates, boarding time and preview text within their lengths; write the advisory with `Heading`, `Text`, `Button` and `Link` (one heading at most, exactly one button) | change the masthead, banner, footer, spacing or styles; add an `Image`, `Html` or any other component; add a second call to action; link outside `*.helvetia.example`; ship "click here" link text |
 | **The template** | [`src/template.tsx`](src/template.tsx) | fix the design, declare the fields and rules, and run the lint rules | be bypassed: `check()` decides before `render()` |
 | **A scenario file** | `src/scenarios/*.ts` | supply a booking, gate change, waypoints, fares and route wording | set a computed number: distances, times, totals and the barcode always come from `data.ts` |
 | **The build** | `src/render.tsx` | write files into `out/` | send an email or call a network service: it runs offline |
@@ -187,10 +187,12 @@ sequenceDiagram
     T-->>A: template/value
   else link text "click here"
     T-->>A: email/lint-link-text
+  else a second button
+    T-->>A: template/slot-count
   end
 ```
 
-[`src/agent-demo.tsx`](src/agent-demo.tsx) runs exactly these five cases. The accepted fill is a gate change for XH 22 (A62 → A54), the same flight as the second scenario. The off-domain case is written as a prompt-injected agent linking passengers to a look-alike rebooking site.
+[`src/agent-demo.tsx`](src/agent-demo.tsx) runs exactly these six cases. The accepted fill is a gate change for XH 22 (A62 → A54), the same flight as the second scenario. The off-domain case is written as a prompt-injected agent linking passengers to a look-alike rebooking site.
 
 ### Email-client QA
 
@@ -242,7 +244,7 @@ Reading it with the standard: `M1` one leg, the passenger's name in 20 character
 
 AeroPass sends nothing and spends nothing, so its safety model is about what an agent can put in front of passengers, and about not overclaiming.
 
-- **An agent can't break the brand.** The masthead, banner, footer and styles are fixed in `render()`. The advisory slot accepts 5 components, and `check()` rejects anything else with `template/slot-element`.
+- **An agent can't break the brand.** The masthead, banner, footer, spacing and styles are fixed in `render()`. The advisory slot takes `Heading`, `Text`, `Button` and `Link` (`template/slot-element` for anything else), with at most one heading and exactly one button (`template/slot-count`), so every notice has one thing to do next.
 - **An agent can't redirect passengers.** Every link must be on `aeropass.helvetia.example` or `*.helvetia.example` (`rules.links.domains`); anything else fails with `template/link-domain`.
 - **Hard limits on fields.** The gate fields take at most 8 characters, the flight number 12, the preview line 140, and the preview is required.
 - **Accessibility is enforced, not hoped for.** The template requires `lang`, preview text and descriptive link text. Its lint check found that white text on safety orange `#FF4400` is only 3.45:1 contrast, so buttons now use ink text (5.4:1) and footer links use `#C23400` (4.9:1 on the paper background).
