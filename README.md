@@ -274,20 +274,20 @@ There are no environment variables and no keys. The flights are chosen in code (
 
 ```bash
 npm install
-npm run build             # render both flights into out/ and out/scenarios/zrh-jfk/
+npm run build             # render both flights into out/ and out/scenarios/zrh-jfk/, and the gallery index.html
 npm run check             # validate every output of both flights and the template's check()
-npm run agent-demo        # 1 accepted fill, 4 rejected
+npm run agent-demo        # 1 accepted fill, 5 rejected
 npm run verify-barcodes   # decode the barcode in 5 rendered images
 npm run email-qa          # open the 22 previews in Chrome (needs a network for the clients' fonts)
 npm run screenshots       # regenerate docs/screenshots/ (needs Chrome)
 ```
 
-> **Test status, 2026-11-28 (UTC), Node.js 26.5.0:**
+> **Test status, 2026-11-29 (UTC), on Node.js 26.5.0 and 20.20.2:**
 > `npm run check`: `=== SUMMARY: 0 errors, 0 warnings ===`
 > `npm run agent-demo`: `=== AGENT DEMO: all guardrails held ===`
 > `npm run verify-barcodes`: `=== BARCODES: 5/5 decode to the expected BCBP string ===`
 > `npm run email-qa`: `=== EMAIL QA: 22 previews, 0 issues ===`
-> A fresh `npm ci` and `npm run build` reproduce the committed `out/` byte for byte.
+> On the same Node.js version (26.5.0), a fresh `npm ci` and `npm run build` reproduce the committed `out/` byte for byte. On Node.js 20 the two PDFs differ only in compression: identical text and pixels.
 
 ## Using it for real
 
