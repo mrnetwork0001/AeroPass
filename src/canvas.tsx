@@ -56,8 +56,9 @@ export default function BoardingRouteCanvas() {
                 fontWeight: 600,
               }}
             >
-              {" + "}
-            </Span>{" "}
+              {"\u00a0+\u00a0"}
+            </Span>
+            {"\u00a0\u00a0"}
             {d.airline.name} · {d.flight.number} · {d.flight.aircraftType}
           </Text>
           <Text style={{ fontFamily: FONTS.mono, fontSize: 12, color: "#94A3B8" }}>
