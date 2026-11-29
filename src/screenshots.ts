@@ -217,6 +217,33 @@ async function main() {
     console.log(`wrote docs/screenshots/zrh-jfk/${shot}`);
   }
 
+  // Same-shaped thumbnails (top of each output) for the gallery page's cards
+  for (const [dir, shots] of [
+    [outDir, shotsDir],
+    [s2, s2Shots],
+  ] as const) {
+    for (const [file, thumb, width] of [
+      ["gate-change-email.html", "thumb-email.png", 680],
+      ["flight-telemetry-page.html", "thumb-page.png", 1220],
+      ["boarding-dossier.html", "thumb-document.png", 900],
+    ] as const) {
+      const p = await context.newPage();
+      await p.setViewportSize({ width, height: Math.round(width * 1.1) });
+      await p.goto(`file://${join(dir, file)}`, { waitUntil: "networkidle" });
+      await p.screenshot({ path: join(shots, thumb) });
+      await p.close();
+    }
+  }
+  console.log("wrote gallery thumbnails");
+
+  // The email the agent demo's accepted fill produced, for the gallery page
+  const agentPage = await context.newPage();
+  await agentPage.setViewportSize({ width: 680, height: 600 });
+  await agentPage.goto(`file://${join(outDir, "agent-demo", "accepted-dispatch.html")}`, { waitUntil: "networkidle" });
+  await agentPage.screenshot({ path: join(shotsDir, "agent-accepted.png"), fullPage: true });
+  await agentPage.close();
+  console.log("wrote docs/screenshots/agent-accepted.png");
+
   const b64 = async (path: string) => (await readFile(path)).toString("base64");
   const caption = (id: "zrh-hnd" | "zrh-jfk") => {
     const f = selectScenario(id);
