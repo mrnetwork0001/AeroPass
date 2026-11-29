@@ -8,6 +8,10 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Ai
 
 **Judges, start here:** the **[rendered gallery](https://mrnetwork0001.github.io/AeroPass/)** (GitHub Pages) opens every output as a reader sees it: both flights' emails, pages, PDFs and cards, all 22 email-client previews and the email an agent wrote. Then scan the Aztec code in [`out/boarding-dossier.pdf`](out/boarding-dossier.pdf) with a scanner that reads Aztec (Google Lens does; some phone camera apps read only QR codes), and read the two generated reports: [22 email-client previews, 0 issues](out/email-clients/REPORT.md) and the [agent demo](out/agent-demo/REPORT.md). Everything is committed, so you don't need to install anything.
 
+![20-second tour: the gallery, the flight page shrinking to phone width, and the boarding pass barcode decoded](docs/demo.gif)
+
+*The 20-second tour above is recorded by `npm run demo-gif`: the gallery, the flight page going from desktop to phone width, and the share card's barcode decoded by ZXing.*
+
 ![AeroPass: one flight record to email, web page, A4 PDF and share card](docs/screenshots/hero-composite.png)
 
 ---
