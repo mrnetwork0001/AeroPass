@@ -90,9 +90,45 @@ INITIAL TRUE BEARING 295.9° · PEAK LAT 52°N (52N30W)
 
 [NORTH ATLANTIC TRACK great-circle route ZRH to JFK]
 
+[NORTH ATLANTIC TRACK great-circle route ZRH to JFK]
+
 ■ SOLID ARC: Flown route (6,320 km via Shanwick & Gander, NAT Track C)
 
 ─ GREY CHORD: Flat chart chord
+
+FIX | GS (WIND) | KM · UTC
+ZRH
+FL180 | 371 kt
+(−14) | 09:59 UTC
+0 km
+LIZRD
+FL340 | 426 kt
+(−48) | 11:18 UTC
+1,045 km
+BALIX
+FL360 · OCEANIC | 412 kt
+(−66) | 12:14 UTC
+1,748 km
+52N30W
+FL360 · OCEANIC | 402 kt
+(−78) | 13:38 UTC
+2,790 km
+51N40W
+FL380 · OCEANIC | 412 kt
+(−70) | 14:33 UTC
+3,490 km
+49N50W
+FL380 · OCEANIC | 428 kt
+(−54) | 15:29 UTC
+4,238 km
+YHZ
+FL380 | 442 kt
+(−38) | 16:52 UTC
+5,359 km
+JFK
+FL40 | 228 kt
+(−12) | 19:08 UTC
+6,320 km
 
 WAYPOINT | FIR / CONTROL SECTOR | COORDINATES | LEVEL / OAT | TAS / WIND / GS | CUMULATIVE / PROGRESS | EST. CROSSING
 ZRH | Zurich Kloten Departure · LSAS SWITZERLAND FIR | 47.46°N, 8.56°E | FL180 (-24°C) | 385 − 14 = 371 kt | 0 km (0%) | 09:59 UTC

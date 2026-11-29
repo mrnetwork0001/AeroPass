@@ -83,11 +83,47 @@ Page 1140px: background #f4f2ea
             Text 693px "[02] POLAR CORRIDOR VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG"
           Column 347px
             Text 347px "INITIAL TRUE BEARING 37.8° · PEAK LAT 73.8°N (NOVYA)"
-      Svg 1040px (80 shapes)
+      Column 1040px: desktop only
+        Svg 1040px (80 shapes)
+      Column 1040px: phones only
+        Svg 290px (80 shapes)
       Row 1040px: 2 side by side
         Text 520px "■ SOLID ARC: Flown route (10,146 km via Novaya Zemlya & Yakutsk FIR)"
         Text 520px "─ GREY CHORD: Flat chart chord · ─ COBALT LINE: 66.5°N Arctic Circle"
-      Table 1040px
+      Table 1040px: phones only
+        TableRow 1036px: background #0d1117
+          TableCell 346px "FIX"
+          TableCell 345px "GS (WIND)"
+          TableCell 345px "KM · UTC"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "ZRH / FL180"
+          TableCell 345px "402 kt / (+12)"
+          TableCell 345px "12:16 UTC / 0 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "HEL / FL350"
+          TableCell 345px "516 kt / (+28)"
+          TableCell 345px "14:08 UTC / 1,779 km"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "BAREN / FL370 · ARCTIC"
+          TableCell 345px "534 kt / (+42)"
+          TableCell 345px "15:37 UTC / 3,250 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "NOVYA / FL390 · ARCTIC"
+          TableCell 345px "548 kt / (+54)"
+          TableCell 345px "16:28 UTC / 4,117 km"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "TIKSI / FL390 · ARCTIC"
+          TableCell 345px "538 kt / (+48)"
+          TableCell 345px "18:24 UTC / 6,039 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "COMET / FL410"
+          TableCell 345px "522 kt / (+36)"
+          TableCell 345px "21:20 UTC / 8,883 km"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "HND / FL40"
+          TableCell 345px "248 kt / (+8)"
+          TableCell 345px "00:05 UTC / 10,146 km"
+      Table 1040px: desktop only
         TableRow 1036px: background #0d1117
           TableCell 148px "WAYPOINT"
           TableCell 148px "FIR / CONTROL SECTOR"

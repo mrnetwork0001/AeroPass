@@ -90,9 +90,41 @@ INITIAL TRUE BEARING 37.8° · PEAK LAT 73.8°N (NOVYA)
 
 [POLAR CORRIDOR great-circle route ZRH to HND]
 
+[POLAR CORRIDOR great-circle route ZRH to HND]
+
 ■ SOLID ARC: Flown route (10,146 km via Novaya Zemlya & Yakutsk FIR)
 
 ─ GREY CHORD: Flat chart chord · ─ COBALT LINE: 66.5°N Arctic Circle
+
+FIX | GS (WIND) | KM · UTC
+ZRH
+FL180 | 402 kt
+(+12) | 12:16 UTC
+0 km
+HEL
+FL350 | 516 kt
+(+28) | 14:08 UTC
+1,779 km
+BAREN
+FL370 · ARCTIC | 534 kt
+(+42) | 15:37 UTC
+3,250 km
+NOVYA
+FL390 · ARCTIC | 548 kt
+(+54) | 16:28 UTC
+4,117 km
+TIKSI
+FL390 · ARCTIC | 538 kt
+(+48) | 18:24 UTC
+6,039 km
+COMET
+FL410 | 522 kt
+(+36) | 21:20 UTC
+8,883 km
+HND
+FL40 | 248 kt
+(+8) | 00:05 UTC
+10,146 km
 
 WAYPOINT | FIR / CONTROL SECTOR | COORDINATES | LEVEL / OAT | TAS / WIND / GS | CUMULATIVE / PROGRESS | EST. CROSSING
 ZRH | Zurich Kloten Departure · LSAS SWITZERLAND FIR | 47.46°N, 8.56°E | FL180 (-22°C) | 390 + 12 = 402 kt | 0 km (0%) | 12:16 UTC

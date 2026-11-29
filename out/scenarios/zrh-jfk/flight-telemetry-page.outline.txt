@@ -83,11 +83,51 @@ Page 1140px: background #f4f2ea
             Text 693px "[02] NORTH ATLANTIC TRACK VECTOR TRAJECTORY & WAYPOINT NAVIGATION LOG"
           Column 347px
             Text 347px "INITIAL TRUE BEARING 295.9° · PEAK LAT 52°N (52N30W)"
-      Svg 1040px (94 shapes)
+      Column 1040px: desktop only
+        Svg 1040px (94 shapes)
+      Column 1040px: phones only
+        Svg 290px (94 shapes)
       Row 1040px: 2 side by side
         Text 520px "■ SOLID ARC: Flown route (6,320 km via Shanwick & Gander, NAT Track C)"
         Text 520px "─ GREY CHORD: Flat chart chord"
-      Table 1040px
+      Table 1040px: phones only
+        TableRow 1036px: background #0d1117
+          TableCell 346px "FIX"
+          TableCell 345px "GS (WIND)"
+          TableCell 345px "KM · UTC"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "ZRH / FL180"
+          TableCell 345px "371 kt / (−14)"
+          TableCell 345px "09:59 UTC / 0 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "LIZRD / FL340"
+          TableCell 345px "426 kt / (−48)"
+          TableCell 345px "11:18 UTC / 1,045 km"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "BALIX / FL360 · OCEANIC"
+          TableCell 345px "412 kt / (−66)"
+          TableCell 345px "12:14 UTC / 1,748 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "52N30W / FL360 · OCEANIC"
+          TableCell 345px "402 kt / (−78)"
+          TableCell 345px "13:38 UTC / 2,790 km"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "51N40W / FL380 · OCEANIC"
+          TableCell 345px "412 kt / (−70)"
+          TableCell 345px "14:33 UTC / 3,490 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "49N50W / FL380 · OCEANIC"
+          TableCell 345px "428 kt / (−54)"
+          TableCell 345px "15:29 UTC / 4,238 km"
+        TableRow 1036px: background #ffffff
+          TableCell 346px "YHZ / FL380"
+          TableCell 345px "442 kt / (−38)"
+          TableCell 345px "16:52 UTC / 5,359 km"
+        TableRow 1036px: background #f8f6ee
+          TableCell 346px "JFK / FL40"
+          TableCell 345px "228 kt / (−12)"
+          TableCell 345px "19:08 UTC / 6,320 km"
+      Table 1040px: desktop only
         TableRow 1036px: background #0d1117
           TableCell 148px "WAYPOINT"
           TableCell 148px "FIR / CONTROL SECTOR"
