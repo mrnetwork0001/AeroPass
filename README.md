@@ -34,8 +34,9 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Ai
 | **A second flight** | XH 22 Zurich → New York JFK. Westbound, it flies into the jet stream, so every output shows a headwind penalty where the Tokyo flight shows a tailwind saving. No output code changes. | [`src/scenarios/zrh-jfk.ts`](src/scenarios/zrh-jfk.ts) · [rendered email](https://mrnetwork0001.github.io/AeroPass/out/scenarios/zrh-jfk/gate-change-email.html) · [page](https://mrnetwork0001.github.io/AeroPass/out/scenarios/zrh-jfk/flight-telemetry-page.html) |
 | **A barcode that scans** | The boarding pass data string follows the IATA (International Air Transport Association) Bar Coded Boarding Pass (BCBP) standard, version 6. It is encoded as a real Aztec symbol, the symbology on mobile boarding passes. `npm run verify-barcodes` decodes 5 rendered images with a separate decoder. | `npm run verify-barcodes` |
 | **Email-client QA** | 22 previews: classic Outlook, Outlook.com, Outlook for Mac, Gmail (web, Android, iPhone), Apple Mail (Mac, iPhone), Yahoo and AOL, light and dark. A script opens each in Chrome and reads what that client changed. | [`out/email-clients/REPORT.md`](out/email-clients/REPORT.md) |
-| **Agent demo** | One accepted fill and five rejected ones, each with the exact error code. It doubles as a test. | [`out/agent-demo/REPORT.md`](out/agent-demo/REPORT.md) |
+| **Agent demo** | Two accepted fills (a gate change and a delay) and eight rejected ones, each with the exact error code. It doubles as a test. | [`out/agent-demo/REPORT.md`](out/agent-demo/REPORT.md) |
 | **Gallery page** | `index.html`, the landing page served by GitHub Pages: every output and check, rendered. It is itself a Hyper Elements `<Page>` ([`src/gallery.tsx`](src/gallery.tsx)), built from the same theme and both scenarios. | [mrnetwork0001.github.io/AeroPass](https://mrnetwork0001.github.io/AeroPass/) |
+| **Demo GIF and social preview** | `npm run demo-gif` records the 20-second tour above; `npm run screenshots` also writes [`docs/social-preview.png`](docs/social-preview.png), the share card at GitHub's 1280×640 social-preview size. | [`docs/demo.gif`](docs/demo.gif) |
 | **Outlines for agents** | `outline()` writes the structure of the email and page as text, with every block's width, so an agent can check a layout without a browser. | [`out/gate-change-email.outline.txt`](out/gate-change-email.outline.txt) |
 
 ![The gate-change email in 22 email-client previews](docs/screenshots/email-clients-grid.png)
@@ -113,10 +114,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  AGENTX["An AI agent"] -- "values for 7 fields<br/>and one slot" --> CHK{"GateDispatch.check()"}
-  CHK -- "valid" --> HTML["render()<br/>the gate-change email"]
+  AGENTX["An AI agent"] -- "values for typed fields<br/>and one slot" --> CHK{"GateDispatch or<br/>DisruptionDispatch<br/>check()"}
+  CHK -- "valid" --> HTML["render()<br/>the notice"]
   CHK -- "invalid" --> REJ["Rejected with<br/>error codes"]
-  BRAND["The airline's<br/>template.tsx"] -- "fixed parts and rules" --> CHK
+  BRAND["The airline's<br/>brand-chrome.tsx"] -- "fixed parts and rules" --> CHK
 ```
 
 | Who | Lives in | Can | Can never |
@@ -197,7 +198,7 @@ sequenceDiagram
   end
 ```
 
-[`src/agent-demo.tsx`](src/agent-demo.tsx) runs exactly these six cases. The accepted fill is a gate change for XH 22 (A62 → A54), the same flight as the second scenario. The off-domain case is written as a prompt-injected agent linking passengers to a look-alike rebooking site.
+[`src/agent-demo.tsx`](src/agent-demo.tsx) runs exactly these six cases for the gate-change template. The accepted fill is a gate change for XH 22 (A62 → A54), the same flight as the second scenario. The off-domain case is written as a prompt-injected agent linking passengers to a look-alike rebooking site. It then runs four more against `helvetia.DisruptionDispatch`: a delay notice for the same flight is accepted, and three fills only that template's stricter fields catch are rejected with `template/value`: a status outside the choice (DIVERTED), a time written as "around half eleven", and another airline's flight number.
 
 ### Email-client QA
 
@@ -251,7 +252,8 @@ AeroPass sends nothing and spends nothing, so its safety model is about what an 
 
 - **An agent can't break the brand.** The masthead, banner, footer, spacing and styles are fixed in `render()`. The advisory slot takes `Heading`, `Text`, `Button` and `Link` (`template/slot-element` for anything else), with at most one heading and exactly one button (`template/slot-count`), so every notice has one thing to do next.
 - **An agent can't redirect passengers.** Every link must be on `aeropass.helvetia.example` or `*.helvetia.example` (`rules.links.domains`); anything else fails with `template/link-domain`.
-- **Hard limits on fields.** The gate fields take at most 8 characters, the flight number 12, the preview line 140, and the preview is required.
+- **Hard limits on fields.** The gate fields take at most 8 characters, the flight number 12, the preview line 140, and the preview is required. The delay and cancellation template goes further: `status` is a `prop.choice` (DELAYED or CANCELLED), times must match `^[0-2][0-9]:[0-5][0-9] [A-Z]{3,4}$`, the flight number must match `^XH [0-9]{1,4}$`, and the delay is a number from 5 to 720.
+- **One design, shared.** Both templates render through [`src/brand-chrome.tsx`](src/brand-chrome.tsx), which also holds the shared rules (`BRAND_RULES`) and the advisory slot's limits, so a fix there reaches every notice an agent can send.
 - **Accessibility is enforced, not hoped for.** The template requires `lang`, preview text and descriptive link text. Its lint check found that white text on safety orange `#FF4400` is only 3.45:1 contrast, so buttons now use ink text (5.4:1) and footer links use `#C23400` (4.9:1 on the paper background).
 - **The build is offline.** No API keys and no network calls; the fonts are bundled, and `verify-barcodes` loads its decoder from `node_modules`. Only `email-qa` (which loads the clients' fonts from jsDelivr) and `screenshots` need a browser.
 - **Checks that fail loudly.** `npm run check`, `npm run email-qa`, `npm run agent-demo` and `npm run verify-barcodes` each exit non-zero when something is wrong. See the test status under [Run it locally](#run-it-locally).
