@@ -312,13 +312,17 @@ The only deployment is the static gallery on GitHub Pages, which serves the comm
 AeroPass/
 ├── assets/fonts/              Archivo, Inter and JetBrains Mono (WOFF) for the PDF and PNG
 ├── index.html                 the gallery page GitHub Pages serves (written by npm run build)
+├── docs/demo.gif               the 20-second tour (npm run demo-gif)
+├── docs/social-preview.png    the share card at 1280×640 for GitHub's social preview
 ├── docs/screenshots/          README images, gallery thumbnails, the email-client grid
 │   ├── email-clients/         one PNG per client preview
 │   └── zrh-jfk/               the second flight's screenshots
 ├── out/                       everything the scripts generate, committed
 │   ├── email-clients/         22 previews and REPORT.md
 │   ├── scenarios/zrh-jfk/     the second flight's email, page, PDF and card
-│   └── agent-demo/            REPORT.md, describe() output, the accepted email
+│   ├── delay-dispatch.html    the delay notice (helvetia.DisruptionDispatch)
+│   ├── cancellation-dispatch.html  the cancellation notice, same template
+│   └── agent-demo/            REPORT.md, describe() output, the accepted emails
 └── src/
     ├── scenarios/
     │   ├── types.ts           the Scenario type and the fictional airline
@@ -332,14 +336,17 @@ AeroPass/
     ├── page.tsx               <Page>: the 1140px flight page
     ├── document.tsx           <Document>: the 2-page A4 PDF
     ├── canvas.tsx             <Canvas>: the 1200×630 card
+    ├── brand-chrome.tsx       the masthead, banner, slot rules and template rules both templates share
     ├── template.tsx           template(): helvetia.GateDispatch
+    ├── template-disruption.tsx  template(): helvetia.DisruptionDispatch, delays and cancellations
     ├── gallery.tsx            <Page>: the index.html gallery for GitHub Pages
     ├── render.tsx             the build, for every flight
     ├── check.tsx              validate() everything, plus the template's check()
     ├── agent-demo.tsx         the agent demo
     ├── email-qa.ts            opens the 22 previews and writes the report
     ├── verify-barcodes.ts     decodes the barcodes with ZXing
-    └── screenshots.ts         README images and gallery thumbnails
+    ├── screenshots.ts         README images, gallery thumbnails and the social preview
+    └── demo-gif.ts            records docs/demo.gif
 ```
 
 ## Brand safety
