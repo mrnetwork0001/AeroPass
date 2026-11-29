@@ -46,7 +46,7 @@ export const ZRH_HND: Scenario = {
     bookingClass: "C",
     seat: "04A",
     seatPosition: "WINDOW · SINGLE THRONE · FORWARD CABIN",
-    seatLabel: "WINDOW THRONE",
+    seatLabel: "WINDOW",
     boardingGroup: "GROUP 1",
     mealCode: "PRE-ORDER (ALPINE TASTING MENU)",
   },

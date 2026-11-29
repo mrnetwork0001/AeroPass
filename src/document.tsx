@@ -170,16 +170,16 @@ export default function BoardingDossierDocument() {
                   border: { width: 1, style: "solid", color: COLORS.ink },
                 }}
               >
-                <Column style={{ flex: 1.7 }}>
+                <Column style={{ flex: 1.6 }}>
                   <TelemetryMetric compact label="PASSENGER" value={d.passengerShortName} subvalue={d.passenger.cabinClass} />
                 </Column>
-                <Column style={{ flex: 1 }}>
+                <Column style={{ flex: 0.9 }}>
                   <TelemetryMetric compact label="NEW GATE" value={d.gateDispatch.assignedGate} subvalue={`Was ${d.gateDispatch.previousGate}`} highlight />
                 </Column>
-                <Column style={{ flex: 1.2 }}>
+                <Column style={{ flex: 1 }}>
                   <TelemetryMetric compact label="SEAT" value={d.passenger.seat} subvalue={d.passenger.seatLabel} />
                 </Column>
-                <Column style={{ flex: 1.2 }}>
+                <Column style={{ flex: 1.5 }}>
                   <TelemetryMetric compact label="GROUP" value={d.passenger.boardingGroup} subvalue={`Close ${d.gateDispatch.gateClosesLocal}`} />
                 </Column>
               </Row>
