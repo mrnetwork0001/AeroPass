@@ -2,7 +2,7 @@
 
 **A Hyper Elements template that turns one flight record into everything an airline sends when a gate changes: the passenger email, a live web page, a printable A4 boarding PDF and a share card.**
 
-You give AeroPass one record: a booking, a gate change and the flight's waypoints. It computes the rest (distances, the time each waypoint is crossed, the jet stream's effect, the arrival time, CO₂, fares and a scannable boarding-pass barcode) and renders four formats from one theme. A locked brand template also lets an AI agent write the gate-change email without breaking the brand. Everything is measured by one result: **`npm run check` reports 0 errors and 0 warnings for every output of both flights.**
+You give AeroPass one record: a booking, a gate change and the flight's waypoints. It computes the rest (distances, the time each waypoint is crossed, the jet stream's effect, the arrival time, CO₂, fares and a scannable boarding-pass barcode) and renders four formats from one theme. Two locked brand templates let an AI agent write the gate-change email, or a delay or cancellation notice, without breaking the brand. Everything is measured by one result: **`npm run check` reports 0 errors and 0 warnings for every output of both flights.**
 
 Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Airlines is fictional** · Gallery: [mrnetwork0001.github.io/AeroPass](https://mrnetwork0001.github.io/AeroPass/) · Code: [github.com/mrnetwork0001/AeroPass](https://github.com/mrnetwork0001/AeroPass)
 
@@ -16,7 +16,7 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Ai
 
 ---
 
-## Four outputs and a template, nothing to install
+## Four outputs and two templates, nothing to install
 
 | Output | What it is | See it without installing |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Helvetia Ai
 | **`<Document>`**, A4, 2 pages | Page 1 is the boarding pass and route brief; page 2 is the itemized fare receipt (CHF 3,365.00) and the CO₂ and sustainable aviation fuel (SAF) statement. Rendered to PDF by `renderPdf()` with bundled fonts. | [`out/boarding-dossier.pdf`](out/boarding-dossier.pdf) |
 | **`<Canvas>`**, 1200×630 | A dark share card with the route map, the boarding coupon and the barcode, rendered to PNG and SVG by `renderImage()`. | [`out/boarding-route-card.png`](out/boarding-route-card.png) |
 | **`template()`** | **`helvetia.GateDispatch`**, the brand template an agent fills. It fixes the masthead, banner, footer and styles, and opens 7 typed fields and one slot that takes only `Heading`, `Text`, `Button` and `Link`, with at most one heading and exactly one button. *The agent can write the email. It can't change the brand or link anywhere else.* | [rendered](https://mrnetwork0001.github.io/AeroPass/out/brand-template-dispatch.html) · [the agent's email](https://mrnetwork0001.github.io/AeroPass/out/agent-demo/accepted-dispatch.html) · [agent demo](out/agent-demo/REPORT.md) |
+| **`template()`**, second message type | **`helvetia.DisruptionDispatch`**, a delay or cancellation notice through the same brand design ([`src/brand-chrome.tsx`](src/brand-chrome.tsx)) and slot rules. Its fields are stricter: `status` is a `prop.choice` of DELAYED or CANCELLED, times must match `HH:MM ZONE`, the flight number must be one of the airline's own (`XH` and digits), and the delay is 5 to 720 minutes. | [delay](https://mrnetwork0001.github.io/AeroPass/out/delay-dispatch.html) · [cancellation](https://mrnetwork0001.github.io/AeroPass/out/cancellation-dispatch.html) |
 
 ### More to explore
 
