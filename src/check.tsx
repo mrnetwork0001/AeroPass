@@ -8,6 +8,7 @@ import BoardingDossierDocument from "./document";
 import BoardingRouteCanvas from "./canvas";
 import GateDispatchTemplate from "./template";
 import Gallery from "./gallery";
+import DisruptionTemplate, { CANCELLATION_EXAMPLE } from "./template-disruption";
 import { DEFAULT_SCENARIO_ID, selectScenario } from "./data";
 import { SCENARIO_IDS } from "./scenarios";
 
@@ -75,14 +76,18 @@ async function main() {
 
   // The brand template's own check: its values, its design, and its required lint rules
   // (link domains, link text, lang, preview text, contrast) on its example fill.
-  const tpl = GateDispatchTemplate.check({ ...GateDispatchTemplate.example });
-  const tc = counts(tpl.diagnostics);
-  totalErrors += tc.errors + (tpl.valid ? 0 : 1);
-  totalWarnings += tc.warnings;
-  console.log(
-    `[Brand Template check() with lint rules] valid=${tpl.valid} errors=${tc.errors} warnings=${tc.warnings} notes=${tc.notes}`
-  );
-  if (tc.errors > 0 || tc.warnings > 0) console.log(formatDiagnostics(tpl.diagnostics as Diagnostic[]));
+  for (const [label, T, values] of [
+    ["helvetia.GateDispatch example", GateDispatchTemplate, GateDispatchTemplate.example],
+    ["helvetia.DisruptionDispatch delay", DisruptionTemplate, DisruptionTemplate.example],
+    ["helvetia.DisruptionDispatch cancellation", DisruptionTemplate, CANCELLATION_EXAMPLE],
+  ] as const) {
+    const tpl = (T as typeof GateDispatchTemplate).check({ ...(values as object) });
+    const tc = counts(tpl.diagnostics);
+    totalErrors += tc.errors + (tpl.valid ? 0 : 1);
+    totalWarnings += tc.warnings;
+    console.log(`[check() with lint rules: ${label}] valid=${tpl.valid} errors=${tc.errors} warnings=${tc.warnings} notes=${tc.notes}`);
+    if (tc.errors > 0 || tc.warnings > 0) console.log(formatDiagnostics(tpl.diagnostics as Diagnostic[]));
+  }
 
   console.log("\n--- Structural Outline (Email Root) ---");
   console.log(outline(<GateChangeAlertEmail />).split("\n").slice(0, 18).join("\n") + "\n...");
