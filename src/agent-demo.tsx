@@ -2,13 +2,13 @@
  * AeroPass agent demo: can an AI agent write airline gate-change emails without breaking the brand?
  *
  * The `helvetia.GateDispatch` brand template (src/template.tsx) fixes the masthead, banner, footer
- * and styling, and opens only typed fields plus one `advisorySlot` that accepts Column, Heading, Text,
- * Button and Link. Its rules require links on the airline's domains, descriptive link text, a preview
+ * and styling, and opens only typed fields plus one `advisorySlot` that accepts Heading, Text, Button and
+ * Link, with at most one heading and exactly one button. Its rules require links on the airline's domains, descriptive link text, a preview
  * line and `lang`. This script plays the agent:
  *
  *   1. reads what the template tells a filler (`describe()`),
  *   2. submits one good fill for a different flight, which `check()` accepts and `render()` renders,
- *   3. submits four bad fills, each of which `check()` must reject with the expected error code.
+ *   3. submits five bad fills, each of which `check()` must reject with the expected error code.
  *
  * Writes out/agent-demo/ (REPORT.md, template-description.json, accepted-dispatch.html).
  * Exits non-zero if the good fill is not clean or a bad fill gets through, so it doubles as a test.
@@ -17,7 +17,7 @@ import React from "react";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Button, Column, Heading, Image, Link, Text, render } from "@hyper-elements/react";
+import { Button, Heading, Image, Link, Text, render } from "@hyper-elements/react";
 import GateDispatch from "./template";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,7 +32,7 @@ const goodFill = {
   assignedGate: "A54",
   boardingOpens: "10:05 CET",
   advisorySlot: (
-    <Column>
+    <>
       <Heading level={2}>Dock A transit advisory</Heading>
       <Text>
         Gate A54 is a 6-minute walk from security, past the Dock A duty-free plaza. Boarding is by
@@ -41,7 +41,7 @@ const goodFill = {
       <Button href="https://aeropass.helvetia.example/passes/XH22/wallet">
         Open your updated boarding pass
       </Button>
-    </Column>
+    </>
   ),
 };
 
@@ -59,10 +59,11 @@ const badFills: Case[] = [
     values: {
       ...goodFill,
       advisorySlot: (
-        <Column>
+        <>
           <Image src="https://placehold.co/552x180/png?text=Upgrade+now" alt="Upgrade offer" />
           <Text>Upgrade to First for CHF 990.</Text>
-        </Column>
+          <Button href="https://aeropass.helvetia.example/upgrade/XH22">Upgrade your seat</Button>
+        </>
       ),
     },
     expectCode: "template/slot-element",
@@ -73,10 +74,10 @@ const badFills: Case[] = [
     values: {
       ...goodFill,
       advisorySlot: (
-        <Column>
+        <>
           <Text>Your booking needs to be re-verified before boarding.</Text>
           <Button href="https://helvetia-rebooking.top/login">Verify your booking</Button>
-        </Column>
+        </>
       ),
     },
     expectCode: "template/link-domain",
@@ -93,15 +94,31 @@ const badFills: Case[] = [
     values: {
       ...goodFill,
       advisorySlot: (
-        <Column>
+        <>
           <Text>
             Walking directions to Gate A54:{" "}
             <Link href="https://aeropass.helvetia.example/maps/dock-a">click here</Link>.
           </Text>
-        </Column>
+          <Button href="https://aeropass.helvetia.example/passes/XH22/wallet">Open your updated boarding pass</Button>
+        </>
       ),
     },
     expectCode: "email/lint-link-text",
+  },
+  {
+    name: "Two calls to action",
+    what: "The agent adds a second button to upsell the lounge, so the notice no longer has one thing to do.",
+    values: {
+      ...goodFill,
+      advisorySlot: (
+        <>
+          <Text>Gate A54 is a 6-minute walk from security.</Text>
+          <Button href="https://aeropass.helvetia.example/passes/XH22/wallet">Open your updated boarding pass</Button>
+          <Button href="https://aeropass.helvetia.example/lounge/day-pass">Buy a lounge day pass</Button>
+        </>
+      ),
+    },
+    expectCode: "template/slot-count",
   },
 ];
 
