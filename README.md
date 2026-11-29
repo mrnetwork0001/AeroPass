@@ -271,7 +271,7 @@ AeroPass sends nothing and spends nothing, so its safety model is about what an 
 
 ## Tech stack
 
-TypeScript 5.9 on Node.js (tested on 26.5), React 18.3, `@hyper-elements/react` 0.5.2 (with its `/template`, `/pdf` and `/image` entry points), `@hyper-elements/email-clients` 0.5.3 with `@hyper-elements/email-client-models` 1.12.5, `@hyper-elements/lint` 0.1.11, `@react-pdf/renderer` 4.9, satori 0.33 and `@resvg/resvg-js` 2.6 (Hyper Elements' PDF and image peers), bwip-js 4.11 (Aztec encoding), zxing-wasm 3.1 (decoding, dev only), Playwright 1.65 with Google Chrome (QA and screenshots), tsx 4.23.
+TypeScript 5.9 on Node.js (tested on 26.5), React 18.3, `@hyper-elements/react` 0.5.2 (with its `/template`, `/pdf` and `/image` entry points), `@hyper-elements/email-clients` 0.5.3 with `@hyper-elements/email-client-models` 1.12.5, `@hyper-elements/lint` 0.1.11, `@react-pdf/renderer` 4.9, satori 0.33 and `@resvg/resvg-js` 2.6 (Hyper Elements' PDF and image peers), bwip-js 4.11 (Aztec encoding), ImageMagick 7 (joins the demo GIF's frames; only for `demo-gif`), zxing-wasm 3.1 (decoding, dev only), Playwright 1.65 with Google Chrome (QA and screenshots), tsx 4.23.
 
 ## Run it locally
 
@@ -282,11 +282,12 @@ There are no environment variables and no keys. The flights are chosen in code (
 ```bash
 npm install
 npm run build             # render both flights into out/ and out/scenarios/zrh-jfk/, and the gallery index.html
-npm run check             # validate every output of both flights and the template's check()
-npm run agent-demo        # 1 accepted fill, 5 rejected
+npm run check             # validate every output of both flights and both templates' check()
+npm run agent-demo        # 2 accepted fills, 8 rejected, across both templates
 npm run verify-barcodes   # decode the barcode in 5 rendered images
 npm run email-qa          # open the 22 previews in Chrome (needs a network for the clients' fonts)
-npm run screenshots       # regenerate docs/screenshots/ (needs Chrome)
+npm run screenshots       # regenerate docs/screenshots/ and docs/social-preview.png (needs Chrome)
+npm run demo-gif          # record docs/demo.gif (needs Chrome and ImageMagick)
 ```
 
 > **Test status, 2026-11-29 (UTC), on Node.js 26.5.0 and 20.20.2:**
@@ -303,7 +304,7 @@ The only deployment is the static gallery on GitHub Pages, which serves the comm
 1. **Replace the data.** Write a scenario per flight from your operations system, or generate the record at send time.
 2. **Send the email** produced by `render()` (`out/gate-change-email.html` and its `.txt`) through your email service. A preview file isn't an email.
 3. **Host the page** (`flight-telemetry-page.html`) as static HTML, and attach or link the PDF.
-4. **Hand the template to your agent.** Give it `GateDispatch.describe()` ([example output](out/agent-demo/template-description.json)) and render only what `check()` accepts. Change `rules.links.domains` to your own domains.
+4. **Hand the templates to your agent.** Give it `GateDispatch.describe()` (and `DisruptionDispatch.describe()`) ([example output](out/agent-demo/template-description.json)) and render only what `check()` accepts. Change `rules.links.domains` to your own domains.
 
 ## Repository map
 
