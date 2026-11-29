@@ -9,7 +9,8 @@
     "email-qa": "tsx src/email-qa.ts",
     "agent-demo": "tsx src/agent-demo.tsx",
     "verify-barcodes": "tsx src/verify-barcodes.ts",
-    "screenshots": "tsx src/screenshots.ts"
+    "screenshots": "tsx src/screenshots.ts",
+    "demo-gif": "tsx src/demo-gif.ts"
   },
   "keywords": [
     "hyper-elements",
