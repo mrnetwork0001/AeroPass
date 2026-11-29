@@ -24,6 +24,7 @@ import FlightTelemetryPage from "./page";
 import BoardingDossierDocument from "./document";
 import BoardingRouteCanvas from "./canvas";
 import GateDispatchTemplate from "./template";
+import Gallery from "./gallery";
 import { DEFAULT_SCENARIO_ID, FLIGHT_DOSSIER, selectScenario, type ScenarioId } from "./data";
 import { SCENARIO_IDS } from "./scenarios";
 
@@ -200,6 +201,16 @@ async function main() {
   const fonts = await loadFonts();
   for (const id of SCENARIO_IDS) await renderScenario(id, fonts);
   selectScenario(DEFAULT_SCENARIO_ID);
+
+  // The repository's landing page for GitHub Pages: every output, rendered, one click away.
+  const gallery = <Gallery />;
+  report("validate gallery (index.html)", validate(gallery).diagnostics);
+  const galleryOut = await step("render gallery", () => render(gallery));
+  if (galleryOut) {
+    report("render gallery", galleryOut.diagnostics);
+    await writeFile(join(root, "index.html"), galleryOut.html);
+    console.log(`wrote index.html (${galleryOut.html.length} bytes)`);
+  }
 
   console.log(`\n=== AEROPASS BUILD COMPLETE: ${totalErrors} errors, ${totalWarnings} warnings ===`);
   if (totalErrors > 0) process.exitCode = 1;

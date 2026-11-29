@@ -7,6 +7,7 @@ import FlightTelemetryPage from "./page";
 import BoardingDossierDocument from "./document";
 import BoardingRouteCanvas from "./canvas";
 import GateDispatchTemplate from "./template";
+import Gallery from "./gallery";
 import { DEFAULT_SCENARIO_ID, selectScenario } from "./data";
 import { SCENARIO_IDS } from "./scenarios";
 
@@ -43,6 +44,11 @@ async function main() {
       opts: undefined,
     },
     {
+      label: "Gallery (index.html for GitHub Pages)",
+      el: <Gallery />,
+      opts: undefined,
+    },
+    {
       label: "Brand Template (helvetia.GateDispatch example)",
       el: <GateDispatchTemplate {...GateDispatchTemplate.example!} />,
       opts: undefined,
@@ -53,7 +59,7 @@ async function main() {
   for (const id of SCENARIO_IDS) {
     selectScenario(id);
     for (const t of targets) {
-      if (t.label.startsWith("Brand Template") && id !== DEFAULT_SCENARIO_ID) continue;
+      if ((t.label.startsWith("Brand Template") || t.label.startsWith("Gallery")) && id !== DEFAULT_SCENARIO_ID) continue;
       const res = validate(t.el, t.opts);
       const c = counts(res.diagnostics);
       totalErrors += c.errors;
