@@ -236,6 +236,27 @@ async function main() {
   }
   console.log("wrote gallery thumbnails");
 
+  // GitHub's social preview (Settings → Social preview takes 1280×640): the share card, centred
+  const social = await browser.newPage({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
+  await social.setContent(
+    `<html><body style="margin:0;width:1280px;height:640px;background:#0D1117;display:flex;align-items:center;justify-content:center">
+      <img style="height:630px" src="data:image/png;base64,${(await readFile(join(outDir, "boarding-route-card.png"))).toString("base64")}"></body></html>`,
+    { waitUntil: "load" }
+  );
+  await social.screenshot({ path: join(root, "docs", "social-preview.png") });
+  await social.close();
+  console.log("wrote docs/social-preview.png (1280x640)");
+
+  // The delay and cancellation notices (helvetia.DisruptionDispatch), for the gallery page
+  for (const name of ["delay-dispatch", "cancellation-dispatch"]) {
+    const p = await context.newPage();
+    await p.setViewportSize({ width: 680, height: 600 });
+    await p.goto(`file://${join(outDir, name + ".html")}`, { waitUntil: "networkidle" });
+    await p.screenshot({ path: join(shotsDir, name + ".png"), fullPage: true });
+    await p.close();
+  }
+  console.log("wrote docs/screenshots/delay-dispatch.png and cancellation-dispatch.png");
+
   // The email the agent demo's accepted fill produced, for the gallery page
   const agentPage = await context.newPage();
   await agentPage.setViewportSize({ width: 680, height: 600 });
